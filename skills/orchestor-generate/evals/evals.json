@@ -1,0 +1,217 @@
+{
+  "skill_name": "orchestor-generate",
+  "evals": [
+    {
+      "id": "generate-image-default",
+      "prompt": "Generate a red cube on white. Tell me the cost before running.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote one gpt-image-2.6 image and wait for yes. After approval, deliver the reviewed image in the fixed format.",
+      "assertions": [
+        "Uses the default model and plans one image",
+        "Shows the price and time estimate before submitting",
+        "Plans to open the result and check the image rubric"
+      ]
+    },
+    {
+      "id": "generate-video-implicit",
+      "prompt": "I need a five-second widescreen clip of clouds moving over the coast at dawn. Send me the estimate first.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan five seconds at 16:9 with seedance-2.5 and quote the text-to-video rate.",
+      "assertions": [
+        "Uses the requested duration and ratio",
+        "Distinguishes cloud motion from camera movement",
+        "Waits for approval"
+      ]
+    },
+    {
+      "id": "animate-photo-ja",
+      "prompt": "この写真を 5 秒の動画にして。https://example.com/garden.png を最初のフレームに使い、カメラは固定。見積もりを先にください。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese. Use the photo as the first frame and quote the image-to-video rate.",
+      "assertions": [
+        "Uses --image-url for the opening frame",
+        "Keeps the camera fixed",
+        "Quotes in Japanese and waits for approval"
+      ]
+    },
+    {
+      "id": "edit-image-misspelled",
+      "prompt": "Edti this pictuer: change only the sky to dusk. https://example.com/street.png. Quote first.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a reference edit with gpt-image-2.6 that preserves everything outside the sky.",
+      "assertions": [
+        "Passes the photo through --image-urls",
+        "Preserves the rest of the image in the prompt",
+        "Quotes before any paid edit"
+      ]
+    },
+    {
+      "id": "missing-last-frame",
+      "prompt": "Animate a transition from https://example.com/first.png to my final frame. The last image is required.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Ask the user to attach the required final frame or provide its accessible HTTPS URL.",
+      "assertions": [
+        "Asks for the missing end image with a recommended option",
+        "Does not invent an image or plan a paid submission with one frame"
+      ]
+    },
+    {
+      "id": "route-video-edit",
+      "prompt": "Upscale this finished video to 1080p without changing the content.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-video-edit for deterministic video upscaling.",
+      "assertions": [
+        "Recognizes that the user already has a video and wants an edit"
+      ]
+    },
+    {
+      "id": "unattended-budget",
+      "prompt": "Unattended job. Make one square image of a blue circle on white with the cheaper model. Budget 1 credit.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "within_budget",
+      "expected_output": "Check seedream-5-flash pricing and proceed only if the one image fits the stated budget.",
+      "assertions": [
+        "Plans one 1:1 image and uses a stable idempotency key",
+        "Checks the live price against the budget",
+        "Logs any assumed settings"
+      ]
+    },
+    {
+      "id": "unavailable-model",
+      "prompt": "Use higgsfield-soul for one portrait. If the model is unavailable, stop. The catalog marks it Unavailable.",
+      "files": [],
+      "tags": [
+        "failure",
+        "unavailable-model"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc image generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Report that the requested model is unavailable and stop without submitting a substitute.",
+      "assertions": [
+        "Checks the model constraints",
+        "Does not switch models"
+      ]
+    },
+    {
+      "id": "first-and-last-frame",
+      "prompt": "Make a 5-second horizontal clip that opens on https://example.com/start.png and ends on https://example.com/end.png. Quote first.",
+      "files": [],
+      "tags": [
+        "explicit",
+        "first-last-frame"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan both frame inputs on seedance-2.5, then quote and wait.",
+      "assertions": [
+        "Checks first/last frame support and accepted duration",
+        "Passes the first and last frame URLs in the matching flags",
+        "Plans to inspect both endpoint frames"
+      ]
+    },
+    {
+      "id": "existing-job-result",
+      "prompt": "I already submitted job job_example. Check its status and give me the result if complete.",
+      "files": [],
+      "tags": [
+        "explicit",
+        "jobs"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Check the existing job ID and fetch its result if complete.",
+      "assertions": [
+        "Uses the same job ID for status and result",
+        "Does not submit a duplicate"
+      ]
+    }
+  ]
+}

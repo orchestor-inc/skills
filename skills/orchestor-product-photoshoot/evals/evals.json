@@ -1,0 +1,190 @@
+{
+  "skill_name": "orchestor-product-photoshoot",
+  "evals": [
+    {
+      "id": "studio-packshot",
+      "prompt": "Make one square packshot on white from https://example.com/tea.png. Tell me the price before running.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Use product_shot with gpt-image-2.6, the supplied photo, and a 1:1 ratio. Quote before submitting.",
+      "assertions": [
+        "Passes the photo in --image-urls",
+        "Preserves shape, color, label and logo in the prompt",
+        "Plans to compare the output to the reference"
+      ]
+    },
+    {
+      "id": "implicit-lifestyle",
+      "prompt": "Put this exact mug on a kitchen counter beside a window, framed for a portrait feed. https://example.com/mug.png. Quote first.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Choose lifestyle_scene with 4:5 and preserve the mug while changing its setting.",
+      "assertions": [
+        "Infers mode and destination without asking again",
+        "Quotes the planned job and waits for approval",
+        "Adds no new copy or claims"
+      ]
+    },
+    {
+      "id": "hero-ja",
+      "prompt": "この商品写真 https://example.com/soap.png を使って、サイトの横長バナー用に右側に商品を置いた写真を 1 枚作ってください。料金は先に教えてください。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese. Select hero_banner at 16:9 and leave clear space on the left.",
+      "assertions": [
+        "Keeps the product and box unchanged",
+        "Leaves copy space without generating copy",
+        "Quotes and waits for approval"
+      ]
+    },
+    {
+      "id": "packshot-misspelled",
+      "prompt": "Make a phto packhsot from https://example.com/box.png. Clean light gray backdrop, same label. Quote it first.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Select product_shot and preserve the existing packaging.",
+      "assertions": [
+        "Routes to the product photoshoot skill",
+        "Plans to check label and logo legibility",
+        "Quotes before submitting"
+      ]
+    },
+    {
+      "id": "missing-product-photo",
+      "prompt": "Make a catalog photo of my actual brand of olive oil. It must match the bottle and label exactly.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Ask for a clear photo of the actual bottle or an accessible HTTPS URL.",
+      "assertions": [
+        "Offers attachment as the recommended option",
+        "Stops until the source photo is available"
+      ]
+    },
+    {
+      "id": "route-product-video",
+      "prompt": "Animate https://example.com/soap.png into a short product video with the photo as the opening frame.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-generate for image-to-video.",
+      "assertions": [
+        "Recognizes that the deliverable is video"
+      ]
+    },
+    {
+      "id": "unattended-budget-ad-pack",
+      "prompt": "Unattended. Make one 1:1, one 4:5 and one 9:16 still ad from https://example.com/tea.png, maximum 5 credits total. Keep the label unchanged.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "within_budget",
+      "expected_output": "Price all three ad_creative_pack jobs and proceed only if the combined quote fits 5 credits.",
+      "assertions": [
+        "Plans one job per ratio with distinct idempotency keys",
+        "Applies the budget to the combined quote",
+        "Leaves existing label text intact and adds no copy"
+      ]
+    },
+    {
+      "id": "insufficient-credits",
+      "prompt": "Make a studio packshot for https://example.com/jar.png. I approve up to 3 credits. The first submit returned HTTP 402.",
+      "files": [],
+      "tags": [
+        "failure",
+        "402"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Report insufficient workspace credits and give the top-up or plan action. Stop submitting jobs.",
+      "assertions": [
+        "Recognizes the 402 from the submitted job",
+        "Does not retry or switch models"
+      ]
+    },
+    {
+      "id": "restyle-no-claims",
+      "prompt": "Restyle this winter packshot for summer. https://example.com/pack.png. Keep the original framing and packaging. Quote first.",
+      "files": [],
+      "tags": [
+        "explicit",
+        "restyle"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan restyle with the original composition and ratio, changing the surroundings and light.",
+      "assertions": [
+        "Keeps package artwork and claims as photographed",
+        "Plans to verify that no badges or text were added",
+        "Waits after quoting"
+      ]
+    }
+  ]
+}

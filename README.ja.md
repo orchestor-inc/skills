@@ -1,20 +1,26 @@
 [English](README.md) | 日本語
 
-# Orchestor のスキル
+# Orchestor Agent Skills — Claude Code・Codex・Cursor で AI 動画と画像を生成する
 
-Orchestor で画像、動画、音声を生成・編集するためのエージェント向けスキルです。ホスト型 MCP または `orc` CLI を使います。
+Orchestor のエージェント向けスキルです。テキストから動画（text-to-video）、画像から動画（image-to-video）、AI 画像生成、商品写真、動画編集（高解像度化、字幕、縦横比の変更、リップシンク）、読み上げ（text-to-speech）、音楽、吹き替え、動きの転写による Remix、タイムラインでの動画の組み立てを扱います。Seedance 2.5、Kling、Veo 3.1、Nano Banana 2.1、GPT Image 2.6、Seedream、MAGI-2 などのモデルを `orc` CLI またはホスト型 MCP で使い、有料の生成の前に必ずクレジットを見積もり、結果を確認してから返します。
+
+```bash
+npx skills@latest add orchestor-inc/skills
+```
+
+[エージェントの設定](https://www.orchestor.io/docs/agent-setup) · [スキルのリファレンス](https://www.orchestor.io/docs/agent-resources/skills) · [llms.txt](https://www.orchestor.io/llms.txt) · [インストールガイド](INSTALL.ja.md) · [クックブック](COOKBOOK.ja.md)
 
 ## スキルを選ぶ
 
 | スキル | 使う場面 |
 | --- | --- |
-| [orchestor-generate](skills/orchestor-generate/SKILL.ja.md) | 画像や動画を生成する、参考画像を使って編集する、最初と最後の画像を指定して動画にする。 |
-| [orchestor-product-photoshoot](skills/orchestor-product-photoshoot/SKILL.ja.md) | 商品写真をもとに、商品の細部を変えずに白背景や使用シーンの画像を作る。 |
-| [orchestor-video-edit](skills/orchestor-video-edit/SKILL.ja.md) | 動画のトリミング、高解像度化、縦横比の変更、字幕やフィルターの追加、背景除去、人物写真の動画化を行う。 |
-| [orchestor-audio](skills/orchestor-audio/SKILL.ja.md) | 読み上げ、声の変換、文字起こし、音楽生成、吹き替えを行う。 |
-| [orchestor-remix](skills/orchestor-remix/SKILL.ja.md) | 参考動画を取り込む、別の被写体に動きを移す、スタイル変換用のプリセットを探す。 |
-| [orchestor-timeline](skills/orchestor-timeline/SKILL.ja.md) | クリップ、ナレーション、音楽をまとめる、音声の区間を編集する、動画を小窓で重ねる。 |
-| [orchestor-setup](skills/orchestor-setup/SKILL.ja.md) | スキルの導入・更新、サインイン、ワークスペースの選択、MCP の接続を行う。 |
+| [orchestor-generate](skills/orchestor-generate/SKILL.ja.md)<br>画像生成・画像編集・text-to-video・image-to-video | 画像や動画を生成する、参考画像を使って編集する、最初と最後の画像を指定して動画にする。 |
+| [orchestor-product-photoshoot](skills/orchestor-product-photoshoot/SKILL.ja.md)<br>AI 商品写真 | 商品写真をもとに、商品の細部を変えずに白背景や使用シーンの画像を作る。 |
+| [orchestor-video-edit](skills/orchestor-video-edit/SKILL.ja.md)<br>AI 動画編集・高解像度化・字幕・リップシンク | 動画のトリミング、高解像度化、縦横比の変更、字幕やフィルターの追加、背景除去、人物写真の動画化を行う。 |
+| [orchestor-audio](skills/orchestor-audio/SKILL.ja.md)<br>読み上げ・声の変換・文字起こし・音楽・吹き替え | 読み上げ、声の変換、文字起こし、音楽生成、吹き替えを行う。 |
+| [orchestor-remix](skills/orchestor-remix/SKILL.ja.md)<br>動きの転写と動画の Remix | 参考動画を取り込む、別の被写体に動きを移す、スタイル変換用のプリセットを探す。 |
+| [orchestor-timeline](skills/orchestor-timeline/SKILL.ja.md)<br>動画の組み立てと音声編集 | クリップ、ナレーション、音楽をまとめる、音声の区間を編集する、動画を小窓で重ねる。 |
+| [orchestor-setup](skills/orchestor-setup/SKILL.ja.md)<br>CLI・MCP・スキルの設定 | スキルの導入・更新、サインイン、ワークスペースの選択、MCP の接続を行う。 |
 
 ## インストール
 

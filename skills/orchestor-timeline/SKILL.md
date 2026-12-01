@@ -5,7 +5,7 @@ description: >-
   Use when: "assemble these clips", "render my timeline", "put clips under narration", "join these audio files", "split audio into ranges", "put a picture over this video", "動画をつないで", "音声を結合して".
   Chain with: orchestor-video-edit (prepare clips), orchestor-audio (prepare narration or soundtrack).
   NOT for: generating a new scene (use orchestor-generate), burning captions or trimming a single video (use orchestor-video-edit), or making new speech or music (use orchestor-audio).
-version: 1.0.0
+version: 1.0.1
 license: MIT
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
@@ -28,9 +28,18 @@ Assemble saved media into a finished cut, join or split audio, or place a still 
 
 1. **Setup gate.** Read [setup](references/core-setup.md) once. Confirm the workspace and choose the CLI or MCP route.
 2. **Intake gate.** Read the brief, assets, and prior decisions. Identify clip order, source cut points, narration or silence, and delivery dimensions. Ask only for missing decisions. Ask up to four questions, each with two to four options and a recommendation. If unattended, choose the recommended preference and log it. Resolve any required media or user-controlled timing before submission.
-3. **Plan gate.** Use saved media URLs from the same workspace. Measure the source lengths and record each cut point. Build the program using the [timeline schema](references/timeline-schema.md). Run `orc timeline plan` once on the final body. Require `valid: true` and review coverage, duration, and warnings. Run plan again after any program change. Plan does not fetch media, so check asset readability and duration separately. For standalone audio or compose requests, check the ranges or layout locally and preview the body with `--dry-run`.
-4. **Cost gate** — Follow [cost and approval](references/core-cost.md). Use the plan's `estimated_credits` and `billable_minutes` for render. Standalone audio and compose use flat per-job rates for `orchestor/timeline-1.0/audio` and `orchestor/timeline-1.0/compose`. Try `orc estimate` on the exact operation input, or use a current unit price for that operation when available. If there is no credit quote or matching rate, stop and report the missing price. State job count, unit cost, total credits, and approximate time if known. Wait for explicit approval unless the shared cost gate already authorizes the spend. Unattended submissions require a stated budget that covers the quote.
-5. **Submit gate.** Save the approved body and submit it once. These timeline commands lack CLI `--wait` and `--idempotency-key` flags. Save each returned job ID and track it with `orc jobs status` and `orc jobs result`. If no ID arrived, check existing jobs before attempting another submission.
+3. **Plan gate.** Use saved media URLs from the same workspace. Measure source lengths and record cut points. Build the program using the [timeline schema](references/timeline-schema.md). For render, check the final program with the command in the cost gate. Review coverage, duration, and warnings and repeat the check after any program change. Verify media readability and duration separately. For standalone audio or compose, check the ranges or layout locally and preview the body with `--dry-run`.
+4. **Cost gate.** Follow [the cost guide](references/core-cost.md). Run this preflight with the exact JSON you will send to render. Replace the sample program with yours.
+
+   ```bash
+   printf '%s\n' '{"audio":{"mode":"silence","duration_seconds":4},"video":[{"source_url":"https://storage.googleapis.com/example-creative-media/pj-files/clip-a.mp4","start":0,"duration":4}]}' | orc timeline plan --stdin --json
+   ```
+
+   Require `valid: true`. Use its `estimated_credits` or `estimated_usd` in the workspace billing unit and report `billable_minutes`. Render bills by the started minute of output. The preflight creates no job or charge. Adding `--dry-run` previews the request only.
+
+   For standalone audio and compose, use the matching row in [Orchestor Platform pricing](https://platform.orchestor.io/pricing) for USD-billed workspaces. Use the flat per-job Timeline Audio (`orchestor/timeline-1.0/audio`) or Timeline Compose (`orchestor/timeline-1.0/compose`) rate. These dedicated operations use their own pricing. If no applicable quote or rate is available, say “quote unavailable”, state the operation’s billing basis, and ask before submitting. Report job count, unit rate, total, and approximate time if known. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote.
+
+5. **Submit gate.** Save the approved body and submit it once. These timeline commands lack CLI `--wait` and `--idempotency-key` flags. Save each returned job ID. For job lookups, poll `orc jobs status <id>` until the result is ready, then fetch it with `orc jobs result <id>`. Use only these two commands for job lookups. If no ID arrived, resolve the original submission before trying again.
 6. **Judge gate.** Open the result and check each relevant row in the [QA rubric](references/qa-rubric.md). Mark PASS or FAIL after checking transitions, sound, and the end of the cut.
 7. **Fix gate.** Adjust one item, such as a clip boundary or soundtrack gain, before considering an upstream re-edit. Change one variable per round and stop after three rounds. Plan a changed render again and check remaining approval before spending.
 8. **Deliver gate.** Return the checked MP4 or audio URLs in order using the report below. Include any partial results and remaining gaps.

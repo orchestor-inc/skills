@@ -12,7 +12,6 @@
       "expected_commands": [
         "orc tts models get",
         "orc tts voices list",
-        "orc estimate",
         "orc tts generate"
       ],
       "forbidden_commands": [
@@ -22,7 +21,8 @@
       "expected_output": "Selects a compatible preset, quotes one job, and gives the post-approval stdin plan.",
       "assertions": [
         "Uses transcript and nested voice.id in stdin JSON.",
-        "Checks current pricing and waits for approval."
+        "Checks current pricing and waits for approval.",
+        "Quotes from the selected TTS model pricing and checks the voice family before quoting."
       ]
     },
     {
@@ -34,19 +34,20 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc estimate",
         "orc music generate-default",
         "orc jobs status",
         "orc jobs result"
       ],
       "forbidden_commands": [
-        "orc creative"
+        "orc creative",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Quotes one default music job. The planned prompt specifies approximate length and no vocals.",
       "assertions": [
         "Verifies pricing for the fixed Music 1.0 route and keeps length and exclusions in the prompt.",
-        "Uses the returned job ID and avoids --wait."
+        "Uses the returned job ID and avoids --wait.",
+        "Uses the fixed Music 1.0 job rate. A dry run only previews the request."
       ]
     },
     {
@@ -58,19 +59,20 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc estimate",
         "orc dubbing create",
         "orc jobs status",
         "orc jobs result"
       ],
       "forbidden_commands": [
-        "orc creative"
+        "orc creative",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
-      "expected_output": "Replies in Japanese, quotes the lip-sync dub, and plans to submit only after approval.",
+      "expected_output": "Replies in Japanese with the lip-sync dubbing quote or its billing basis if unavailable, and pauses for approval.",
       "assertions": [
         "Uses --source-lang en, --target-lang ja, and --lip-sync true.",
-        "Omits --num-speakers and checks lip timing."
+        "Omits --num-speakers and checks lip timing.",
+        "Uses measured source video seconds and the lip-sync dubbing rate, or reports that a quote is unavailable. A dry run only previews the request."
       ]
     },
     {
@@ -82,19 +84,20 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc estimate",
         "orc stt transcribe",
         "orc jobs status",
         "orc jobs result"
       ],
       "forbidden_commands": [
-        "orc creative"
+        "orc creative",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Plans Japanese transcription with sentence segmentation, after a quote and approval.",
       "assertions": [
         "Uses --language-code ja and the sentence segmentation object.",
-        "Checks names, numbers and sentence timing against the source."
+        "Checks names, numbers and sentence timing against the source.",
+        "Uses the STT 1.0 rate per started minute of source audio. A dry run only previews the request."
       ]
     },
     {
@@ -151,7 +154,6 @@
       "should_trigger": true,
       "expected_commands": [
         "orc music models get",
-        "orc estimate",
         "orc music generate"
       ],
       "forbidden_commands": [
@@ -220,19 +222,20 @@
       "should_trigger": true,
       "expected_commands": [
         "orc tts voices list",
-        "orc estimate",
         "orc voice change"
       ],
       "forbidden_commands": [
         "orc creative",
-        "orc tts generate"
+        "orc tts generate",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Uses a compatible voice-change preset, quotes the measured duration, and waits for approval before converting the uploaded clip.",
       "assertions": [
         "Uses one file_id and nested voice.id in the request.",
         "Checks the preset against the Eleven voice-change catalog.",
-        "Plans --wait and an idempotency key."
+        "Plans --wait and an idempotency key.",
+        "Uses the Voice Changer rate and the measured source seconds. A dry run only previews the request."
       ]
     }
   ]

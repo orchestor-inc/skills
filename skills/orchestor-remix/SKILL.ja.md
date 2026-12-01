@@ -5,13 +5,13 @@ description: >-
   使う場面: 「import this TikTok」「import this Instagram Reel」「show restyle presets」「copy this dance onto my character」「use Remix Lite」「use Kling motion control」「この動画の動きを移して」「リールを取り込んで」。
   組み合わせ: orchestor-video-edit（参照動画の切り出しや仕上げ）、orchestor-timeline（完成動画の組み立て）。
   使わない場面: 単一クリップの切り出しや字幕付け（orchestor-video-edit）、プロンプトから新しいシーンを生成する作業（orchestor-generate）。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
 ---
 
-<!-- translation-source-sha256: 4b0f585838da7ec35aed40165657551ba8dea2f6279664423ae3ed7a5bcf2293 -->
+<!-- translation-source-sha256: 128118a28a751084f6dbb0cfefe253daa5a0fa27f4ec090d2180962b78fafba3 -->
 
 # Orchestor リミックス
 
@@ -31,9 +31,19 @@ allowed-tools: Bash
 
 1. **準備と確認**。[セットアップ](references/core-setup.md) を一度読みます。対象のワークスペースを確認し、CLI または MCP を選びます。
 2. **依頼内容の確認**。依頼文、素材、決定済みの内容を先に読みます。利用者に参照映像と再利用する音声の権利があるか確認します。キャラクター画像や音声を残すかどうかなど、未確定の情報だけを聞きます。質問は最大 4 問とし、各問に 2～4 個の選択肢と推奨案を添えます。無人実行では仕上がりの好みに関する推奨案を採用し、仮定を記録します。権利を確認できない場合や必須素材がない場合は送信しません。
-3. **計画と確認**。必要に応じて対応する投稿を取り込みます。取得可能な動画ファイルの HTTPS URL があれば直接使います。参照動画を見て長さを測り、動きが見え続ける区間と、姿勢を表現しやすいキャラクター画像を選びます。経路ごとの制限は [リミックスの手順](references/remix-recipes.ja.md) で確認します。必要に応じて `--dry-run` でリクエストを確認します。
-4. **費用の確認**。[費用と承認](references/core-cost.md) に従います。プリセット一覧の取得と参照動画の取り込みでは、有料の動き転写ジョブを実行しません。動き転写ではモデルと実際の入力で `orc estimate` を試します。失敗したら `orc video models get` の料金を調べ、選んだ経路と解像度に該当する単価だけを使います。参照元の課金対象時間は手順書の条件に従います。見積もりも該当単価も得られなければ、その旨を伝えて停止します。件数、単価、合計クレジットと、分かる場合は所要時間の目安を示します。共通の費用ルールですでに承認されている場合を除き、明示的な返答を待ちます。無人実行では、提示された予算内でのみ動き転写を実行します。
-5. **送信と確認**。承認済みのリクエストを一度だけ送信します。動き転写のコマンドには固定の `--idempotency-key` を使います。ここで扱う操作には `--wait` がありません。取り込みは `orc media-imports get`、動き転写は `orc jobs status` で追跡します。動き転写の出力が準備できたら `orc jobs result` で取得します。取り込みが受け付けられたか分からない場合は、再送前に既存のジョブを確認します。
+3. **計画と確認。** プリセットを探す場合は一覧を `orc remix restyle-presets --json` で取得します。対応する投稿は `orc media-imports create --url <post-url> --json` で取り込み、保存済み URL が使えるまで `orc media-imports get <media_import_id> --json` で確認します。直接取得できる動画ファイルの HTTPS URL があれば使います。動き転写の見積もり前に `ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$MEDIA"` で元動画の尺を測り、課金時間と尺のフラグに反映します。動きが見える区間と、その姿勢を表現しやすいキャラクター画像を選びます。各経路の制限は [リミックスの手順](references/remix-recipes.ja.md) を参照します。依頼と同じ言語で答えます。
+4. **費用の確認。** [費用と承認](references/core-cost.md) に従います。プリセット一覧の取得と `orc media-imports create` は 0 クレジットです。動き転写の料金は専用操作ごとに確認します。USD 建てのワークスペースでは、[Orchestor Platform の料金表](https://platform.orchestor.io/pricing) の該当行を使います。
+
+   | 操作 | 料金表の項目と課金単位 |
+   | --- | --- |
+   | `orc remix motion-transfer` | Remix Motion Transfer（`orchestor-remix`）。選んだ 480p または 720p の単価。 |
+   | `orc remix-lite motion-transfer` | Remix Lite Motion Transfer（`orchestor-remix-lite`）。480p の単価。 |
+   | `orc kling motion-control` | Kling 3 Motion Control（`kling-3-motion-control`）。元動画の実測秒数を整数に切り上げます。 |
+
+   Remix と Lite では、元動画の実測秒数を `s` とし、プロバイダーのフレーム数の丸めを含めて `max(ceil(s), max(81, 4 × ceil(s × 16 / 4) + 1) / 16)` 秒を課金対象にします。選んだ操作と解像度の単価を掛けます。公開の `orc estimate` は画像と動画の生成入力に対応し、動き転写の `--dry-run` はリクエストを確認するだけです。Kling のモデル機能は `orc video models get kling-3-motion-control --json` で確認します。見積もりには上の専用操作の単価を使います。
+
+   適用できる見積もりや単価がなければ、見積もりを出せない旨と操作の課金基準を伝え、送信前に確認を求めます。件数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。
+5. **送信と確認。** 承認済みのリクエストを一度だけ送信します。動き転写には固定の `--idempotency-key` を使います。ここで扱う操作には `--wait` がありません。取り込みは `orc media-imports get <media_import_id> --json` で確認します。結果が準備できるまで `orc jobs status <id>` で状態を確認し、`orc jobs result <id>` で取得します。ジョブの照会にはこの 2 つのコマンドだけを使います。送信できたか分からない場合は、再送前に元のリクエストを確認します。
 6. **結果の判定**。保存した参照動画または生成した動画を開き、[品質チェック表](references/qa-rubric.ja.md) の該当項目を PASS または FAIL で判定します。キャラクターの見た目と動きを動画全体で比較します。
 7. **修正と確認**。モデル変更を検討する前に、参照区間、切り抜き、動きの指示を見直します。1 回につき 1 項目だけ変更し、最大 3 回で止めます。有料の修正は再見積もりし、承認範囲を確認します。失敗した有料ジョブを別モデルで再実行する場合は同意を得ます。
 8. **納品と確認**。確認した URL と結果を下記の形式で返し、残っている問題も記載します。

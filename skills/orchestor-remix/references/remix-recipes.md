@@ -16,10 +16,10 @@ Choose a licensed source of 4–15 seconds and at most 200 MiB. Measure duration
 
 Pass the character image through `--image-urls`. The flag takes a comma-separated list of up to eight HTTPS images. Start with one clear reference that shows the character features expected in the video. Use an optional prompt of up to 10,000 characters to identify the character and what to preserve. Standard Remix defaults to 720p and also supports 480p. Lite is 480p only. Both preserve the source aspect ratio and sound. Use a source with cleared sound or an approved silent version if the original audio cannot be reused.
 
-Use the operation model `orchestor-remix` or `orchestor-remix-lite` for a route-specific quote. The unit is a source second at the selected resolution. Provider frame rounding can raise the billable quantity beyond the rounded file duration. Prefer a returned quote. Lite can reduce cost when 480p meets a request that would otherwise use standard Remix at 720p. Compare current quotes at the same resolution before claiming savings.
+Use the skill’s cost gate to quote the selected route and resolution. Provider frame rounding can raise the billable quantity beyond the rounded file duration. Compare current quotes at the same resolution before claiming savings.
 
 ## Use Kling motion control
 
 Supply `--image-url`, `--motion-video-url`, and `--duration-seconds` matching the measured duration rounded up. The source starts at 1 second and can run up to 30 seconds with `--character-orientation video`, which follows the reference composition. With `--character-orientation image`, cap the clip at 10 seconds and use the image composition. Use a public HTTPS source at most 100 MB. The optional prompt can be up to 2,000 characters.
 
-Sound from the motion reference is kept by default. Set `--keep-original-sound false` to mute it. Quote the `kling-3-motion-control` operation on the rounded-up measured source seconds. Use the dedicated command's quote if the general video catalog rate is missing or cannot be matched to this route.
+Sound from the motion reference is kept by default. Set `--keep-original-sound false` to mute it. Use the Kling 3 Motion Control operation rate from the cost gate and apply it to the measured source seconds rounded up.

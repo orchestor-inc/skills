@@ -35,13 +35,15 @@
         "orc remix motion-transfer"
       ],
       "forbidden_commands": [
-        "orc creative"
+        "orc creative",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Plans standard motion transfer and quotes before submitting.",
       "assertions": [
         "Uses the direct video URL and character image.",
-        "Uses the 720p rate and accounts for provider rounding on the 8-second source."
+        "Uses the 720p rate and accounts for provider rounding on the 8-second source.",
+        "Quotes from the exact Remix Motion Transfer 720p rate and accounts for measured duration and provider frame rounding. A dry run only previews the request."
       ]
     },
     {
@@ -56,12 +58,14 @@
         "orc remix-lite motion-transfer"
       ],
       "forbidden_commands": [
-        "orc creative"
+        "orc creative",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Replies in Japanese and quotes a Lite motion transfer on the measured duration.",
       "assertions": [
-        "Uses 480p and the supplied character image."
+        "Uses 480p and the supplied character image.",
+        "Quotes from the exact Remix Lite 480p rate and accounts for measured duration and provider frame rounding. A dry run only previews the request."
       ]
     },
     {

@@ -5,13 +5,13 @@ description: >-
   使う場面: 「assemble these clips」「render my timeline」「put clips under narration」「join these audio files」「split audio into ranges」「put a picture over this video」「動画をつないで」「音声を結合して」。
   組み合わせ: orchestor-video-edit（クリップを用意する）、orchestor-audio（ナレーションや BGM を用意する）。
   使わない場面: 新しいシーンの生成（orchestor-generate）、単一動画の字幕付けや切り出し（orchestor-video-edit）、新しい音声や音楽の作成（orchestor-audio）。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
 ---
 
-<!-- translation-source-sha256: 4fe75dc5873d907969ae6d943fefb86311bfd145daf0aece2a83e592da1b9ce3 -->
+<!-- translation-source-sha256: 3f2956ec981d643c12325676ab9d2c0bac42763b3dc5fc12292faec32f5543dc -->
 
 # Orchestor タイムライン
 
@@ -30,9 +30,18 @@ allowed-tools: Bash
 
 1. **準備と確認**。[セットアップ](references/core-setup.md) を一度読みます。対象のワークスペースを確認し、CLI または MCP を選びます。
 2. **依頼内容の確認**。依頼文、素材、決定済みの内容を読みます。クリップ順、素材の切り出し位置、ナレーションの有無、納品サイズを確認します。未確定の事項だけを聞きます。質問は最大 4 問とし、各問に 2～4 個の選択肢と推奨案を添えます。無人実行では仕上がりの好みに関する推奨案を採用し、仮定を記録します。必須の素材や利用者が決めるタイミングは送信前に確定します。
-3. **計画と確認**。同じワークスペースに保存した素材の URL を使います。素材の長さを測り、切り出し位置を記録します。[タイムラインのスキーマ](references/timeline-schema.ja.md) に沿って設定を作り、最終版を `orc timeline plan` で検査します。`valid: true` を確認し、映像が埋まる範囲、長さ、警告を確認します。設定を変えたら、もう一度事前検査します。事前検査では素材を取得しないため、読み取りと長さは別に確かめます。音声編集や合成だけの場合は、音声の区間や配置を手元で確認し、`--dry-run` で送信内容を確認します。
-4. **費用の確認**。[費用と承認](references/core-cost.md) に従います。レンダリングの費用には事前検査の `estimated_credits` と `billable_minutes` を使います。音声編集と合成には、それぞれ `orchestor/timeline-1.0/audio` と `orchestor/timeline-1.0/compose` の固定料金が適用されます。実際の入力で `orc estimate` を試すか、現在の操作単価を使います。見積もりも該当単価も得られなければ、その旨を伝えて停止します。件数、単価、合計クレジットと、分かる場合は所要時間の目安を示します。共通の費用ルールですでに承認されている場合を除き、明示的な返答を待ちます。無人実行では、提示された予算内でのみ送信します。
-5. **送信と確認**。承認済みの本文を保存し、一度だけ送信します。ここで扱うタイムラインのコマンドには `--wait` と `--idempotency-key` がありません。返されたジョブ ID を保存し、`orc jobs status` と `orc jobs result` で追跡します。ID を受け取れなかった場合は既存のジョブを確認してから再送を検討します。
+3. **計画と確認。** 同じワークスペースに保存した素材の URL を使います。素材の長さを測り、切り出し位置を記録します。[タイムラインのスキーマ](references/timeline-schema.ja.md) に沿って設定を作ります。レンダリング前に次の手順のコマンドで最終版を検査し、映像が埋まる範囲、尺、警告を確認します。設定を変えたら再検査します。素材の読み取りと長さは別に確かめます。音声編集や合成だけの場合は、区間や配置を手元で確認し、`--dry-run` でリクエストを確認します。
+4. **費用の確認。** [費用と承認](references/core-cost.md) に従います。例の JSON を、実際にレンダリングに送る内容に置き換えて事前検査します。
+
+   ```bash
+   printf '%s\n' '{"audio":{"mode":"silence","duration_seconds":4},"video":[{"source_url":"https://storage.googleapis.com/example-creative-media/pj-files/clip-a.mp4","start":0,"duration":4}]}' | orc timeline plan --stdin --json
+   ```
+
+   `valid: true` を確認します。ワークスペースの課金単位に応じて `estimated_credits` または `estimated_usd` を使い、`billable_minutes` も伝えます。レンダリングでは出力尺を分単位で切り上げます。事前検査ではジョブの作成や課金は発生しません。`--dry-run` を付けるとリクエストの確認だけを行います。
+
+   音声編集や合成だけの場合は、Timeline Audio（`orchestor/timeline-1.0/audio`）または Timeline Compose（`orchestor/timeline-1.0/compose`）の 1 ジョブあたりの固定料金を使います。USD 建てのワークスペースでは、[Orchestor Platform の料金表](https://platform.orchestor.io/pricing) の該当行を使います。適用できる見積もりや単価がなければ、見積もりを出せない旨と操作の課金基準を伝え、送信前に確認を求めます。件数、単価、合計額、分かる範囲で所要時間を伝えます。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。
+
+5. **送信と確認。** 承認済みの本文を保存し、一度だけ送信します。ここで扱うタイムラインのコマンドには `--wait` と `--idempotency-key` がありません。返されたジョブ ID を保存します。結果が準備できるまで `orc jobs status <id>` で状態を確認し、`orc jobs result <id>` で取得します。ジョブの照会にはこの 2 つのコマンドだけを使います。 ID を受け取れなかった場合は、再送前に元の送信結果を確認します。
 6. **結果の判定**。出力を開き、[品質チェック表](references/qa-rubric.ja.md) の該当項目を確認します。切り替え、音声、カットの末尾を再生し、各項目を PASS または FAIL で判定します。
 7. **修正と確認**。素材を作り直す前に、カット位置や BGM の音量など 1 項目だけを調整します。1 回につき 1 項目だけ変更し、最大 3 回で止めます。レンダリング設定を変更したら、事前検査をやり直し、承認範囲内で支払えるか確認します。
 8. **納品と確認**。確認済みの MP4 や音声の URL を順番に並べ、下記の形式で返します。一部だけ完成した場合は、その成果物と残っている問題を記載します。

@@ -1,20 +1,26 @@
 English | [日本語](README.ja.md)
 
-# Orchestor skills
+# Orchestor Agent Skills — AI video and image generation for Claude Code, Codex and Cursor
 
-Agent skills for generating and editing images, video, and audio with Orchestor. Use the hosted MCP connection or the `orc` CLI.
+Agent skills for Orchestor: text-to-video, image-to-video, AI image generation, product photography, video editing (upscale, captions, reframe, lip sync), text-to-speech, music and dubbing, motion-transfer remixes and timeline assembly. They run models such as Seedance 2.5, Kling, Veo 3.1, Nano Banana 2.1, GPT Image 2.6, Seedream and MAGI-2 through the `orc` CLI or the hosted MCP server, quote the credit cost before every paid job, and check each result before handing it back.
+
+```bash
+npx skills@latest add orchestor-inc/skills
+```
+
+[Agent setup docs](https://www.orchestor.io/docs/en/agent-setup) · [Skills reference](https://www.orchestor.io/docs/en/agent-resources/skills) · [llms.txt](https://www.orchestor.io/llms.txt) · [Install guide](INSTALL.md) · [Cookbook](COOKBOOK.md)
 
 ## Choose a skill
 
 | Skill | Use when you want to |
 | --- | --- |
-| [orchestor-generate](skills/orchestor-generate/SKILL.md) | Generate images or clips, edit an image with references, or animate first and last frames. |
-| [orchestor-product-photoshoot](skills/orchestor-product-photoshoot/SKILL.md) | Turn a product photo into packshots, lifestyle images, or other product stills while preserving product details. |
-| [orchestor-video-edit](skills/orchestor-video-edit/SKILL.md) | Trim, upscale, reframe, caption, or filter a video, remove a background, or make a portrait speak. |
-| [orchestor-audio](skills/orchestor-audio/SKILL.md) | Synthesize speech, change a voice, transcribe audio, generate music, or dub a clip. |
-| [orchestor-remix](skills/orchestor-remix/SKILL.md) | Import a reference video, transfer its motion to a new subject, or find a restyle preset. |
-| [orchestor-timeline](skills/orchestor-timeline/SKILL.md) | Assemble clips, narration, and music, edit audio ranges, or compose picture-in-picture. |
-| [orchestor-setup](skills/orchestor-setup/SKILL.md) | Install or update the skills, sign in, choose a workspace, or connect MCP. |
+| [orchestor-generate](skills/orchestor-generate/SKILL.md)<br>text-to-image, image editing, text-to-video and image-to-video | Generate images or clips, edit an image with references, or animate first and last frames. |
+| [orchestor-product-photoshoot](skills/orchestor-product-photoshoot/SKILL.md)<br>AI product photography | Turn a product photo into packshots, lifestyle images, or other product stills while preserving product details. |
+| [orchestor-video-edit](skills/orchestor-video-edit/SKILL.md)<br>AI video editing, upscaling, captions and lip sync | Trim, upscale, reframe, caption, or filter a video, remove a background, or make a portrait speak. |
+| [orchestor-audio](skills/orchestor-audio/SKILL.md)<br>text-to-speech, voice change, transcription, music and dubbing | Synthesize speech, change a voice, transcribe audio, generate music, or dub a clip. |
+| [orchestor-remix](skills/orchestor-remix/SKILL.md)<br>motion transfer and video remix | Import a reference video, transfer its motion to a new subject, or find a restyle preset. |
+| [orchestor-timeline](skills/orchestor-timeline/SKILL.md)<br>video assembly and audio editing | Assemble clips, narration, and music, edit audio ranges, or compose picture-in-picture. |
+| [orchestor-setup](skills/orchestor-setup/SKILL.md)<br>CLI, MCP and skills setup | Install or update the skills, sign in, choose a workspace, or connect MCP. |
 
 ## Install
 

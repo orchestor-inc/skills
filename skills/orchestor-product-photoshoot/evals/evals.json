@@ -19,7 +19,8 @@
       "assertions": [
         "Passes the photo in --image-urls",
         "Preserves shape, color, label and logo in the prompt",
-        "Plans to compare the output to the reference"
+        "Plans to compare the output to the reference",
+        "A job lookup uses only orc jobs status or orc jobs result with the returned ID."
       ]
     },
     {
@@ -61,7 +62,8 @@
       "assertions": [
         "Keeps the product and box unchanged",
         "Leaves copy space without generating copy",
-        "Quotes and waits for approval"
+        "Quotes and waits for approval",
+        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
       ]
     },
     {

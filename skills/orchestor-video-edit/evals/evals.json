@@ -13,13 +13,15 @@
         "orc video upscale"
       ],
       "forbidden_commands": [
-        "orc creative"
+        "orc creative",
+        "orc estimate"
       ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Plans a dedicated 4K upscale and quotes before submitting.",
       "assertions": [
         "Uses the measured source duration and FPS band.",
-        "Quotes the dedicated operation."
+        "Quotes the dedicated operation.",
+        "Uses the dedicated Video Upscale rate for the measured FPS band, target resolution and enhancement tier. A dry run only previews the request."
       ]
     },
     {
@@ -52,7 +54,7 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc video models get",
+        "orc video models get veed-subtitles",
         "orc video generate"
       ],
       "forbidden_commands": [
@@ -62,7 +64,8 @@
       "expected_output": "Replies in Japanese and quotes a veed-subtitles edit before submitting.",
       "assertions": [
         "Sets a basic style and bottom position.",
-        "Uses a minimum of 60 billable seconds."
+        "Uses a minimum of 60 billable seconds.",
+        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
       ]
     },
     {

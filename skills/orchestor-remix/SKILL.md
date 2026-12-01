@@ -5,7 +5,7 @@ description: >-
   Use when: "import this TikTok", "import this Instagram Reel", "show restyle presets", "copy this dance onto my character", "use Remix Lite", "use Kling motion control", "この動画の動きを移して", "リールを取り込んで".
   Chain with: orchestor-video-edit (trim the reference or finish the output), orchestor-timeline (assemble the finished cut).
   NOT for: trimming or captioning a single clip (use orchestor-video-edit), or generating a scene from a prompt (use orchestor-generate).
-version: 1.0.0
+version: 1.0.1
 license: MIT
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
@@ -29,9 +29,19 @@ Import a reference, look up restyle presets, or apply reference motion to a char
 
 1. **Setup gate.** Read [setup](references/core-setup.md) once. Confirm the workspace and choose the CLI or MCP route.
 2. **Intake gate.** Read the brief, supplied media, and prior decisions first. Confirm the user has rights to the reference and any audio they intend to reuse. Ask only for missing inputs or decisions, such as a character image or whether to keep sound. Ask up to four questions with two to four choices and a recommendation each. If unattended, use recommended preferences and log the assumption. Missing rights or required media stop submission.
-3. **Plan gate.** Import a supported post when needed. Use a fetchable HTTPS video file directly when available. Review the reference and measure its duration before choosing a route. Select a segment where the motion stays visible and the character image supports the pose. Use the [recipes](references/remix-recipes.md) for route limits. Run a request preview with `--dry-run` when useful.
-4. **Cost gate** — Follow [cost and approval](references/core-cost.md). Preset listing and reference import do not run a paid motion job. For motion, try `orc estimate` with the exact operation model and inputs. If it fails, check catalog pricing with `orc video models get` and use the rate only if it applies to the exact route and resolution. Use the source billing basis in the recipes. If no quote or matching rate is available, stop and report the missing price. State job count, unit cost, total credits, and approximate time if known. Wait for explicit approval unless the shared cost gate already authorizes the spend. Unattended motion jobs require a stated budget that covers the quote.
-5. **Submit gate.** Send the approved request once. Use a stable `--idempotency-key` on motion commands. These operations lack `--wait`. Poll the existing import with `orc media-imports get` and motion jobs with `orc jobs status`. Read the motion output with `orc jobs result` when ready. If an import submission is uncertain, check existing jobs before attempting another.
+3. **Plan gate.** When browsing presets, run `orc remix restyle-presets --json`. For a supported post, use `orc media-imports create --url <post-url> --json` and poll `orc media-imports get <media_import_id> --json` until the saved URL is ready. Use a fetchable HTTPS video file directly when available. Before quoting motion, measure the source with `ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$MEDIA"`. Use the measured value for billing and the duration flag. Select a segment with visible motion and a character image that supports the pose. See [the recipes](references/remix-recipes.md) for route limits. Reply in the language of the request.
+4. **Cost gate.** Follow [the cost guide](references/core-cost.md). Preset listing and `orc media-imports create` cost 0 credits. For dedicated motion, use the matching row in [Orchestor Platform pricing](https://platform.orchestor.io/pricing) for USD-billed workspaces.
+
+   | Route | Rate row and quantity |
+   | --- | --- |
+   | `orc remix motion-transfer` | Remix Motion Transfer (`orchestor-remix`) at the selected 480p or 720p resolution. |
+   | `orc remix-lite motion-transfer` | Remix Lite Motion Transfer (`orchestor-remix-lite`) at 480p. |
+   | `orc kling motion-control` | Kling 3 Motion Control (`kling-3-motion-control`), per measured source second rounded up. |
+
+   For Remix and Lite, let `s` be measured source seconds. Use `max(ceil(s), max(81, 4 × ceil(s × 16 / 4) + 1) / 16)` billable seconds to account for provider frame rounding. Multiply by the rate for the selected route and resolution. The public `orc estimate` endpoint accepts image and video generation inputs, and a dedicated motion `--dry-run` previews the request only. For Kling model capabilities, use `orc video models get kling-3-motion-control --json`. For pricing, use the dedicated rate above.
+
+   If no applicable quote or rate is available, say “quote unavailable”, state the operation’s billing basis, and ask before submitting. State the job count, unit rate, total in the workspace billing unit, and approximate time if known. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote.
+5. **Submit gate.** Send the approved request once. Use a stable `--idempotency-key` on motion commands. These operations lack `--wait`. Poll an existing import with `orc media-imports get <media_import_id> --json`. For job lookups, poll `orc jobs status <id>` until the result is ready, then fetch it with `orc jobs result <id>`. Use only these two commands for job lookups. If submission is uncertain, resolve the original request before trying again.
 6. **Judge gate.** Open the saved reference or generated video. Use the [QA rubric](references/qa-rubric.md) and mark applicable rows PASS or FAIL. Compare the character and motion across the whole clip.
 7. **Fix gate.** Fix source selection, cropping, or the motion prompt before considering a model change. Change one variable per round and stop after three rounds. Requote any paid fix and confirm approval. Get agreement before retrying a failed paid job with another model.
 8. **Deliver gate.** Return the checked URLs, outcome, and any remaining issues using the report below.

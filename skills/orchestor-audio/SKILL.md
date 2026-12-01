@@ -4,7 +4,7 @@ description: >-
   Generate speech and music, change a recorded voice, transcribe audio, or dub a video with Orchestor.
   Use when: "read this aloud", "make a voiceover", "text to speech", "change my voice", "transcribe this recording", "make background music", "dub this video", "日本語で読み上げて", "文字起こしして".
   Chain with: orchestor-timeline (place audio in a cut). NOT for: syncing a face to existing audio (use orchestor-video-edit) or generating a new video (use orchestor-generate).
-version: 1.0.0
+version: 1.0.1
 license: MIT
 argument-hint: "[tts|voice-change|transcribe|music|dub] [text-or-media]"
 allowed-tools: Bash
@@ -26,12 +26,30 @@ Use Orchestor to make narration, convert a recording to another voice, obtain a 
 
 ## Workflow
 
-1. **Set up.** Read [setup](references/core-setup.md) once and choose the CLI or MCP route. For MCP, use the exposed audio tools such as `tts_generate`, `voice_change`, `stt_transcribe`, and `music_generate`. Check the tool schema for its inputs. Use `estimate`, `jobs_wait`, and `jobs_result` on MCP when available. Check for a dubbing tool and use the CLI if unavailable. **Gate** — Confirm the workspace and access for the chosen route.
+1. **Set up.** Read [setup](references/core-setup.md) once and choose the CLI or MCP route. For MCP, use the exposed audio tools such as `tts_generate`, `voice_change`, `stt_transcribe`, and `music_generate`. Check the tool schema for its inputs. Use `jobs_wait` and `jobs_result` on MCP when available. Check for a dubbing tool and use the CLI if unavailable. **Gate** — Confirm the workspace and access for the chosen route.
 2. **Review the brief.** Read the prior conversation and available script or media first. Ask at most four questions about missing decisions. Give two to four options and a recommendation per question. For example, offer explicit source language or auto-detection for transcription, and recommend an explicit hint when the language is known. In unattended runs, use recommended defaults and record them. **Gate** — Obtain required input and any voice permission. If either is unavailable, stop.
-3. **Plan one take.** Record the operation, source, model or fixed route, language, expected length, and acceptance checks. Verify the voice family and supported models. Measure supplied media and follow the [media input requirements](references/core-media-inputs.md). **Gate** — Verify the source is accessible for processing and the model accepts the planned input.
-4. **Cost gate.** Follow the [cost guide](references/core-cost.md). Try `orc estimate` with the model and planned input, then use current model `pricing` if estimation fails. Apply the price unit and any minimum billable characters or duration. For fixed routes without model lookup, verify the current operation rate for the workspace and use the measured source duration where applicable. Quote “<n> job(s) × <unit> = <total> credits, ~<time>. Proceed?” Mark unknown timing as unknown. **Gate** — Wait for explicit approval unless the user already authorized spending or provided a budget that covers the quote. When unattended, proceed only within a stated budget. If the price is unknown, stop without submitting.
-5. **Submit once.** Use a fresh idempotency key for each distinct approved take. Use `--wait` with TTS and voice change. For transcription, music, and dubbing, save the returned job ID and poll with `orc jobs status`, then use `orc jobs result` when the result is ready. On timeout, resume the original job using the [jobs guide](references/core-jobs.md). **Gate** — Fetch a successful result before judging it. Reuse the same key only for an identical request when recovering from an ambiguous submission.
-6. **Judge.** Open the output and listen to it or compare the transcript against the original recording. Use the [audio rubric](references/qa-rubric.md) and record PASS or FAIL for each applicable check. **Gate** — Mark any check you cannot perform as unverified.
+3. **Plan one take.** Record the operation, source, model or dedicated route, language, expected length, and acceptance checks. For TTS, run `orc tts models list --json` if you need to choose a model. Run `orc tts models get <model> --json`, then `orc tts voices list --family <family> --json` using its `voice_family` (for example, `qwen` for `qwen-audio-3.0-tts`). Check language and `supported_models`. For voice change, run `orc tts voices list --family eleven --purpose voice_change --json`. For named music, run `orc music models list --json` when choosing and `orc music models get <model> --json` for the selected model. Measure source media per the [media input requirements](references/core-media-inputs.md). Reply in the language of the request. **Gate** — The source is accessible and the model supports the planned input.
+4. **Cost gate.** Follow [the cost guide](references/core-cost.md). The public `orc estimate` endpoint handles image and video generation inputs. This TTS example previews the estimate syntax only.
+
+   ```bash
+   orc estimate qwen-audio-3.0-tts --input '{"model":"qwen-audio-3.0-tts","transcript":"ご利用ありがとうございます。","voice":{"id":"Ono_Anna"},"language":"ja"}' --json --dry-run
+   ```
+
+   The model ID is the only positional argument. Put all request fields, including `model`, in `--input` JSON using API field names. Estimate accepts no other request flags. For TTS, get the quote from `data.model.pricing` with `orc tts models get <model> --json`. Apply the documented rate and character minimum. For named music, read `data.model.pricing` with `orc music models get <model> --json` and apply its per-audio rate.
+
+   For the dedicated routes, use the matching row in [Orchestor Platform pricing](https://platform.orchestor.io/pricing) for USD-billed workspaces. Use these billing quantities:
+
+   | Route | Rate row and quantity |
+   | --- | --- |
+   | `orc music generate-default` | Music 1.0 (`orchestor/music-1.0`), flat per audio job. |
+   | `orc stt transcribe` | STT 1.0 (`orchestor/stt-1.0`), per started minute of measured source audio. |
+   | `orc voice change` | Voice Changer (`orchestor/voice-change-1.0`), per measured source second. |
+   | `orc dubbing create` | Dubbing 1.0 with lip sync (`orchestor/dubbing-1.0`), per measured source video second. The duration flag is a hint. |
+
+   If no applicable quote or rate is available, say “quote unavailable”, state the operation’s billing basis, and ask before submitting. Report the job count, unit rate, total in the workspace billing unit, and approximate time if known. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote.
+
+5. **Submit once.** Use a fresh idempotency key for each distinct approved take. Use `--wait` with TTS and voice change. Save the returned job ID for all routes. For job lookups, poll `orc jobs status <id>` until the result is ready, then fetch it with `orc jobs result <id>`. Use only these two commands for job lookups. On timeout, resume the original job using the [jobs guide](references/core-jobs.md). **Gate** — Fetch a successful result before judging it. Reuse the same key only for identical input when recovering from an ambiguous submission.
+6. **Judge.** Open the output and listen to it or compare the transcript against the original recording. For transcription, check names, numbers, and sentence timing. Use the [audio rubric](references/qa-rubric.md) and record PASS or FAIL for each applicable check. **Gate** — Mark any check you cannot perform as unverified.
 7. **Fix.** Correct a transcript or adjust the edit locally when that resolves the issue. For regeneration, change one variable at a time and apply the cost gate again. Get approval before retrying a failed paid job with a different model. **Gate** — Stop when the checks pass or after three correction rounds. Keep the best verified take and report remaining gaps.
 8. **Deliver.** Use the format below. **Gate** — Include the verified artifact, actual reported cost, job ID, and any missing checks or unfinished items.
 
@@ -59,7 +77,12 @@ orc stt transcribe --audio-url https://example.com/take.mp3 --language-code ja -
 
 ## Music and dubbing
 
-Read [music](references/music.md) to choose the default route or a named model and describe the arrangement. Read [dubbing](references/dubbing.md) for source requirements, language flags, and the restriction on speaker count. Use dubbing for translation. For lip sync to an existing recording, use `orchestor-video-edit`.
+Read [music](references/music.md) to choose the default route or a named model and describe the arrangement. Read [dubbing](references/dubbing.md) for source requirements, language flags, and the restriction on speaker count. For lip-sync translation, pass the known source language, the target language, and `--lip-sync true`. Omit `--num-speakers`. For lip sync to an existing recording, use `orchestor-video-edit`.
+
+```bash
+orc music generate-default --prompt 'About 20 seconds of quiet piano. No vocals.' --idempotency-key music-take-1 --json --dry-run
+orc dubbing create --video-url https://example.com/clip.mp4 --source-lang en --target-lang ja --lip-sync true --idempotency-key dub-take-1 --json --dry-run
+```
 
 ## Deliver
 

@@ -5,13 +5,13 @@ description: >-
   使う場面: 「upscale this video」「trim this clip」「extract the audio」「dim the video」「remove the background」「burn in subtitles」「make it 9:16」「lip sync this clip」「make this portrait talk」「動画を切り出して」「字幕を焼き付けて」。
   組み合わせ: orchestor-audio（音声を用意する）、orchestor-timeline（編集済みのクリップをつなぐ）。
   使わない場面: 新しいシーンの生成（orchestor-generate）、動きの転写（orchestor-remix）、音声の翻訳（orchestor-audio）。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 argument-hint: "<media> <edit> [target settings]"
 allowed-tools: Bash
 ---
 
-<!-- translation-source-sha256: ca60bfca91fc91d49862ec574eccdb7f5487ad883a81290f867b123c39fa6e98 -->
+<!-- translation-source-sha256: f1d86b5c2212fe0340498ae1798b35267b582d17ec3aa0c1e79b00ff229120d0 -->
 
 # Orchestor 動画編集
 
@@ -36,9 +36,30 @@ allowed-tools: Bash
 
 1. **準備と確認**。[セットアップ](references/core-setup.md) を一度読みます。対象のワークスペースを確認し、記載の手順で CLI または MCP を選びます。
 2. **依頼内容の確認**。依頼文、添付、決定済みの内容を先に読みます。切り出し位置、字幕の元データ、納品時の縦横比など、編集に必要な未確定事項だけを聞きます。質問は最大 4 問とし、各問に 2～4 個の選択肢と推奨案を添えます。無人実行では仕上がりの好みに関する推奨案を採用し、仮定を記録します。作業に必須の素材はそろえてください。
-3. **計画と確認**。URL を確定し、後述の方法で素材の長さを測ります。早見表に専用コマンドがある場合はそれを選び、モデルとオプションの制限を確認します。切り出し、音声抽出、フィルターには同じワークスペースに保存した URL を使います。フィルターは実行する設定を事前検査し、診断に従って修正します。
-4. **費用の確認**。[費用と承認](references/core-cost.md) に従います。実際のモデルと入力で `orc estimate` を試します。失敗したら、該当する `orc video models get` または `orc image models get` の単価と課金条件から算出します。フィルター作成には事前検査の `estimate.credits` を使います。専用コマンドにはその操作の料金を適用します。クレジットの見積もりも該当単価も得られない場合は、その旨を伝えて停止します。件数、単価、合計クレジットと、分かる場合は所要時間の目安を示します。共通の費用ルールですでに承認されている場合を除き、明示的な返答を待ちます。無人実行では、提示された予算内でのみ実行します。
-5. **送信と確認**。承認後に一度だけ送信します。`video generate` では `--wait` と固定の `--idempotency-key` を使います。高解像度化、画像の背景除去、Fabric にも固定キーを使います。ここで扱う専用コマンドには `--wait` がありません。返された ID を `orc jobs status` と `orc jobs result` で追跡します。再送してよいか判断できるよう、対応する操作ではキーと元のリクエスト本文を保存します。キーを指定できない場合は、元の送信結果を確認してから再送を検討します。
+3. **計画と確認。** URL を確定し、素材の尺を測ります。モデルを選ぶときは `orc video models list --json` を使い、見積もり前には `orc video models get <model> --json` で詳細を確認します。字幕では `orc video models get veed-subtitles --json`、リフレームでは `orc video models get luma-ray-3.2-reframe --json` を実行します。機能とオプションの制限を確認します。切り出し、音声抽出、フィルターには同じワークスペースに保存した URL を使います。フィルターは次の手順で事前検査し、診断に従って修正します。依頼と同じ言語で答えます。
+4. **費用の確認。** [費用と承認](references/core-cost.md) に従います。カタログにあるモデルは実際の入力で見積もります。以下は画面下部にシンプルな字幕を付ける例です。
+
+   ```bash
+   orc estimate veed-subtitles --input '{"model":"veed-subtitles","video_url":"https://example.com/clip.mp4","duration_seconds":8,"captions":{"style":"simple","position":"bottom"}}' --json
+   ```
+
+   位置引数はモデル ID のみです。`model` を含むリクエスト項目はすべて API のフィールド名で `--input` の JSON に入れます。`orc estimate` に指定できるリクエスト用フラグは `--input` のみです。エラー時は `orc video models get <model> --json` で `data.model.pricing` を取得します。字幕には元動画の実測秒数を整数に切り上げて渡します。見積もりには 60 秒の最低課金時間と、選んだスタイルの単価を適用します。ジョブ数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。クレジット建てで見積もりが USD のみの場合は、カタログのクレジット単価を使います。
+
+   フィルターの作成は 1 ジョブあたりの固定料金です。作成時と同じ JSON を `filter.json` に保存し、`orc video filter check --stdin --json < filter.json` を実行します。`valid: true` を確認し、ワークスペースの課金単位に応じて `estimate.credits` または `estimate.usd` を使います。`--dry-run` ではリクエストの確認だけを行います。
+
+   その他の専用操作は、以下の基準で計算します。USD 建てのワークスペースでは、[Orchestor Platform の料金表](https://platform.orchestor.io/pricing) の該当行を使います。
+
+   | 操作 | 料金表の項目と課金単位 |
+   | --- | --- |
+   | `orc video upscale` | Video Upscale（`orchestor/video-upscale-1.0`）。元動画の実測秒数を切り上げ、出力解像度、処理の品質設定、実測 FPS の区分（30 以下、30 超〜60 以下、60 超）に合う単価を掛けます。 |
+   | `orc video trim` | Video Trim（`orchestor/video-trim-1.0`）。1 ジョブあたりの固定料金。 |
+   | `orc video audio-detach` | Audio Detach（`orchestor/audio-detach-1.0`）。1 ジョブあたりの固定料金。 |
+   | `orc image remove-background` | Remove Background（`orchestor/rmbg-1.0`）。画像 1 枚あたりの料金。 |
+   | `orc veed fabric` | 専用操作の VEED Fabric 1.0（`orchestor/veed-fabric-1.0`）。音声の実測秒数を切り上げ、480p または 720p の単価を掛けます。 |
+
+   専用操作の `--dry-run` ではリクエストの確認だけを行います。適用できる見積もりや単価がなければ、見積もりを出せない旨と操作の課金基準を伝え、送信前に確認を求めます。件数、単価、合計額、分かる範囲で所要時間を伝えます。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。
+
+5. **送信と確認。** 承認後に一度だけ送信します。`orc video generate` では `--wait` と固定の `--idempotency-key` を使います。高解像度化、画像の背景除去、Fabric にも固定キーを使います。ここで扱う専用コマンドには `--wait` がありません。結果が準備できるまで `orc jobs status <id>` で状態を確認し、`orc jobs result <id>` で取得します。ジョブの照会にはこの 2 つのコマンドだけを使います。対応する操作ではキーと元のリクエスト本文を保存します。キーを指定できない場合は、再送前に元の送信結果を確認します。
 6. **結果の判定**。出力を開き、[品質チェック表](references/qa-rubric.ja.md) の該当項目を PASS または FAIL で判定します。必要に応じて動きのある区間を再生し、音声も聞きます。
 7. **修正と確認**。問題の箇所を絞り、最も安い方法から直します。1 回につき 1 項目だけ変更し、最大 3 回で止めます。追加の支払い前に費用と承認範囲を確認します。失敗した有料編集を別モデルで再実行する場合は同意を得ます。
 8. **納品と確認**。確認した成果物の URL と、下記の形式で結果を渡します。基準を満たせなかった項目や未確認の項目も記載します。
@@ -51,7 +72,7 @@ allowed-tools: Bash
 ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$MEDIA"
 ```
 
-高解像度化の見積もりでは素材のフレームレートも調べます。リフレームではモデルのトップレベルの `--aspect-ratio` と `--resolution` を使います。背景除去、字幕、モデル固有の高解像度化には [編集オプション](references/options.ja.md) のオブジェクトを使います。
+高解像度化の見積もりでは `ffprobe -v error -select_streams v:0 -show_entries format=duration:stream=avg_frame_rate -of json "$MEDIA"` で元動画の尺と平均フレームレートを測り、課金秒数と FPS の区分を求めます。リフレームではモデルのトップレベルの `--aspect-ratio` と `--resolution` を使います。背景除去、字幕、モデル固有の高解像度化には [編集オプション](references/options.ja.md) のオブジェクトを使います。
 
 ## 実行例
 

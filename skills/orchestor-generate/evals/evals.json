@@ -40,7 +40,8 @@
       "assertions": [
         "Uses the requested duration and ratio",
         "Distinguishes cloud motion from camera movement",
-        "Waits for approval"
+        "Waits for approval",
+        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
       ]
     },
     {

@@ -1,0 +1,8 @@
+[
+  {"prompt":"Make a captioned talking avatar from my headshot and my approved speech recording.","expected_skill":"orchestor-talking-avatar"},
+  {"prompt":"Could this photo of me say the three lines I wrote for onboarding? I approve this use.","expected_skill":"orchestor-talking-avatar"},
+  {"prompt":"本人の許可を得た顔写真と台本で、字幕付きの話すアバター動画を作って。","expected_skill":"orchestor-talking-avatar"},
+  {"prompt":"Make a talkng avatr from this approved portrait and recording.","expected_skill":"orchestor-talking-avatar"},
+  {"prompt":"Add subtitles to this finished interview and leave the footage and sound the same.","expected_skill":"orchestor-video-edit"},
+  {"prompt":"Synthesize the approved script to audio. I only need a narration file.","expected_skill":"orchestor-text-to-speech"}
+]

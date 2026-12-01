@@ -1,0 +1,200 @@
+{
+  "skill_name": "orchestor-ad-localization",
+  "evals": [
+    {
+      "id": "market-pack",
+      "prompt": "Localize our approved 15-second English presenter ad for France and Japan. Deliver translated headline/CTA files, a dubbed cut, and captions for each market. We have speaker consent for lip sync. Quote before starting.",
+      "files": [
+        "ad.mp4",
+        "copy.txt",
+        "script.txt"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc dubbing create"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a French and Japanese folder with translated scripts, dub, and timed captions.",
+      "assertions": [
+        "Quotes dubbing and any paid captions per market before submission",
+        "Delivers exact copy as overlay text",
+        "Checks actual dub against approved script and times captions from the dub"
+      ]
+    },
+    {
+      "id": "regional-copy",
+      "prompt": "This still ad is going to Mexico and Spain. The packaging and the USD price are fixed. Send the words our designer should place.",
+      "files": [
+        "ad.png",
+        "copy.txt"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Prepares separate es-MX and es-ES copy and overlay notes.",
+      "assertions": [
+        "Preserves the approved USD offer and packaging",
+        "No image or voice jobs"
+      ]
+    },
+    {
+      "id": "ja-voiceover",
+      "prompt": "英語の広告動画を日本向けにしてください。ナレーション原稿、日本語音声、字幕が必要です。人物の口元は映りません。",
+      "files": [
+        "ad.mp4",
+        "script.txt"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc tts generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans Japanese script, narration, and captions with a compatible voice.",
+      "assertions": [
+        "Uses narration when lip sync is unnecessary",
+        "Times SRT to the new audio"
+      ]
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Can you lokalize this ad for Brazil? Send overlay copy and a separate local casting still. No audio.",
+      "files": [
+        "ad.png",
+        "copy.txt"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a pt-BR copy file and optional localized visual using the original as reference.",
+      "assertions": [
+        "Keeps text out of the generated overlay region",
+        "Keeps packaging and product the same"
+      ]
+    },
+    {
+      "id": "missing-markets",
+      "prompt": "Localize this ad. I attached the original and copy but didn't specify which countries.",
+      "files": [
+        "ad.mp4",
+        "copy.txt"
+      ],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Asks for countries and locale choices.",
+      "assertions": [
+        "Does not select markets without input or submit jobs"
+      ]
+    },
+    {
+      "id": "dub-only",
+      "prompt": "Just dub this documentary interview into Japanese. Keep the visuals and framing as they are.",
+      "files": [
+        "interview.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-dubbing.",
+      "assertions": [
+        "Does not open an ad-localization workflow"
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "We are offline after this. Use at most 30 credits to localize this ad for Germany with a German narration track, SRT, and exact copy. Skip optional stills.",
+      "files": [
+        "ad.mp4",
+        "copy.txt",
+        "script.txt"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc tts generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Bounds narration characters and any paid exports within the stated cap.",
+      "assertions": [
+        "Uses de-DE",
+        "Quotes the selected market folder before spend",
+        "Stops at any unpriced stage"
+      ]
+    },
+    {
+      "id": "billing-stop",
+      "prompt": "The first market dub returned 402. France is finished, but the Japanese dub and captions have not started.",
+      "files": [
+        "fr-cut.mp4"
+      ],
+      "tags": [
+        "service-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Returns the French artifacts and records the Japanese block.",
+      "assertions": [
+        "No further paid jobs",
+        "Preserves France charges and job IDs"
+      ]
+    }
+  ]
+}

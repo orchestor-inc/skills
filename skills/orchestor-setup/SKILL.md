@@ -4,9 +4,9 @@ description: >-
   Install and connect the Orchestor CLI, MCP server, and agent skills, or diagnose their setup.
   Use when: "install the Orchestor CLI", "sign in to Orchestor", "select a workspace", "connect Orchestor MCP", "install Orchestor skills", "fix orc status", "Orchestor をセットアップして", "ワークスペースを切り替えて".
   Chain with: orchestor-text-to-speech (use the connection for audio work). NOT for: generating images or video (use orchestor-generate) or editing existing video (use orchestor-video-edit).
-version: 1.1.1
+version: 1.1.2
 metadata:
-  version: 1.1.1
+  version: 1.1.2
 license: MIT
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
@@ -21,10 +21,10 @@ Install the Orchestor CLI, connect an agent to the hosted MCP server, install sk
 | User wants | Command or method | Note |
 | --- | --- | --- |
 | Install the CLI | Official installer | Use the published installer for the operating system. |
-| Set up everything in one step | `orc init` | Signs in, saves the workspace, installs skills and configures hosted MCP for detected agents. |
+| Set up everything in one step | `orc init --skills --mcp` | Signs in, saves the workspace, installs skills and configures hosted MCP for supported agents. |
 | Sign in or check the CLI | `orc auth login`, `orc status` | Use browser login locally and `ORCHESTOR_API_KEY` in CI. |
 | Choose a workspace | `orc workspaces list`, `orc workspace use` | Confirm the effective workspace with `orc status`. |
-| Connect an agent to MCP | Hosted HTTPS with OAuth | Use the agent-specific configuration. |
+| Connect an agent to MCP | `orc setup mcp` | Adds hosted HTTP to `.mcp.json`. For Claude Desktop, add the URL from `--target claude-desktop` under Settings → Connectors. |
 | Install public skills | `npx skills@latest add orchestor-inc/skills` | Use `--skill` for one skill and `npx skills update` for updates. |
 | Manage CLI-bundled skills | `orc setup skills` | Use `--status` to inspect the bundle and installed state. |
 
@@ -34,7 +34,7 @@ Install the Orchestor CLI, connect an agent to the hosted MCP server, install sk
 2. **Review the context.** Check the requested client, project, workspace, and existing non-secret status. Ask at most four questions about decisions you cannot infer. Give two to four options and a recommendation per question. For example, recommend project scope for a repository-only skill install and offer user scope for multiple projects. For unattended work, record any recommended defaults you use. **Gate** — Confirm scope before changing a default workspace or replacing a configuration entry. Leave interactive sign-in pending in unattended work.
 3. **Plan.** Identify the configuration or installation scope. For CLI and workspace setup, use `orc status --json` and `orc workspaces list --json`. For the bundled skill inventory, use `orc setup skills --agent claude-code --status` with the requested agent. Preserve existing entries. **Gate** — Use the documented path for the chosen client and skip steps already complete.
 4. **Cost gate.** Setup is free. **Gate** — Verify CLI access with `orc status --json` or verify the hosted MCP connection with `image_models_list`.
-5. **Apply.** Install, authenticate, select a workspace, or change skills as requested. Use the hosted MCP settings for OAuth. **Gate** — Confirm that each requested step completed or identify the browser or admin step that is pending.
+5. **Apply.** Install, authenticate, select a workspace, or change skills as requested. Run `orc setup mcp` for Claude Code project MCP setup. Use `orc init --skills --mcp` for combined setup. **Gate** — Confirm that each requested step completed or identify the browser or admin step that is pending.
 6. **Judge.** Check `orc status` after CLI setup. For hosted MCP, list image models through the agent after OAuth. For skills, confirm the agent can discover the requested skill in the chosen scope. **Gate** — Mark each requested check as passed, failed, or pending.
 7. **Fix.** Use the diagnosis table and change the setting responsible for the failure. Recheck after each change and stop after three attempts. **Gate** — Keep confirmed results and report any remaining blocker.
 8. **Deliver.** Use the format below. **Gate** — Include the selected workspace, checks that ran, and any pending steps. Keep credentials and raw status JSON out of the report.
@@ -49,10 +49,12 @@ curl -fsSL https://orchestor.io/install | sh
 
 On Windows, use the release for your architecture. See the [CLI installation guide](https://www.orchestor.io/docs/en/cli/installation).
 
-The shortest path is `orc init`: it signs in (reusing valid credentials), saves the default workspace, and with `--skills --mcp` installs the skills and configures hosted MCP for the chosen agents. The second command is the non-interactive form; replace `wks_example` with the chosen ID.
+You can run the npm package directly with `npx @orchestor-inc/cli --version`. Its single executable is `orc`.
+
+For combined setup, `orc init --skills --mcp` signs in, saves the default workspace, installs skills, and configures hosted MCP for supported agents. For the non-interactive form, replace `wks_example` with the chosen ID.
 
 ```bash
-orc init
+orc init --skills --mcp
 orc init --workspace wks_example --agent claude-code --skills --mcp --non-interactive
 ```
 
@@ -69,7 +71,15 @@ For CI, have the CI secret store inject `ORCHESTOR_API_KEY` into the job environ
 
 ## MCP and skills
 
-For hosted MCP, use `https://mcp.orchestor.io/mcp` and complete OAuth in the client. Follow the [agent configuration reference](references/agents.md) for Claude Code, Codex, Cursor, and other clients. The OAuth workspace is selected in the browser. The CLI workspace setting applies to CLI calls.
+With CLI 0.7.1 or later, run this from the Claude Code project directory.
+
+```bash
+orc setup mcp
+```
+
+The default `--target project` adds `{"type":"http","url":"https://mcp.orchestor.io/mcp"}` at `mcpServers.orchestor` in `.mcp.json`. Run it even if an older entry might exist. On a conflict, the command exits with code `1` and preserves the file. Show a diff for the `orchestor` entry with secrets redacted, then ask for approval. After approval, manually edit only that entry.
+
+For Claude Desktop, `orc setup mcp --target claude-desktop` prints the URL to add under Settings → Connectors. For Codex and Cursor, use `orc init --skills --mcp` for combined setup or follow the [manual configuration for your agent](references/agents.md). Complete OAuth in the client and select the MCP workspace in the browser. The CLI workspace setting applies to CLI calls.
 
 To install skills from the public repository, run the first command for the full selection or the second for a single skill. Use the update command for an existing public installation.
 

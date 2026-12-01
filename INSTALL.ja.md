@@ -12,12 +12,14 @@
 npx skills@latest add orchestor-inc/skills
 ```
 
-CLI を入れて `orc init` を実行すると、サインインと Workspace の保存を行います。`--skills --mcp` を付けると、検出したエージェントにこのスキルを導入し、ホスト型 MCP を設定します。
+CLI、スキル、ホスト型 MCP をまとめて設定するには、CLI をインストールして `orc init --skills --mcp` を実行します。サインインしてワークスペースを保存し、対応エージェントにスキルとホスト型 MCP を設定します。
 
 ```bash
 curl -fsSL https://orchestor.io/install | sh
 orc init --skills --mcp
 ```
+
+npm パッケージは `npx @orchestor-inc/cli --version` のように直接実行できます。実行ファイルは `orc` の 1 つです。バージョンを指定する場合は `npx @orchestor-inc/cli@0.7.1 --version` を使います。
 
 同じ手順を 1 つずつ行う場合は、次のとおりです。
 
@@ -31,6 +33,17 @@ orc workspace use WORKSPACE_ID
 
 `WORKSPACE_ID` を、アクセスできるワークスペースの ID に置き換えます。CI ではシークレットストアから `ORCHESTOR_API_KEY` を渡し、`--workspace` で対象を指定します。
 
+## ホスト型 MCP への接続
+
+CLI 0.7.1 以降を使い、Claude Code のプロジェクトディレクトリで `orc setup mcp` を実行します。Codex や Cursor でまとめて設定する場合は、`orc init --skills --mcp` に `--agent codex` または `--agent cursor` を追加して対象を選びます。
+
+| コマンド | 実行結果 |
+| --- | --- |
+| `orc setup mcp` または `orc setup mcp --target project` | プロジェクトの `.mcp.json` の `mcpServers.orchestor` に `{"type":"http","url":"https://mcp.orchestor.io/mcp"}` を追加します。 |
+| `orc setup mcp --target claude-desktop` | ホスト型 MCP の URL を表示します。「Settings → Connectors」でカスタムコネクタとして追加してください。 |
+
+`.mcp.json` に別の `orchestor` 設定がある場合は、ファイルを変更せずに終了コード `1` を返します。秘密情報を伏せた対象項目の差分を示し、利用者の承認を得てから、その項目を手動で編集します。クライアントから OAuth を完了し、ブラウザーでワークスペースを選びます。
+
 ## Claude Code
 
 スキルとホスト型 MCP をまとめて導入するには、プラグインを使います。Node.js 24 以上が必要です。
@@ -40,7 +53,7 @@ claude plugin marketplace add orchestor-inc/orchestor-plugin
 claude plugin install orchestor@orchestor
 ```
 
-Claude Code で `/reload-plugins` を実行します。`/mcp` を開いて、Orchestor のワークスペースへのアクセスを許可します。スキルだけをインストールした場合、ホスト型 MCP 接続は別途追加できます。
+Claude Code で `/reload-plugins` を実行します。`/mcp` を開いて、Orchestor のワークスペースへのアクセスを許可します。スキルだけを入れた場合は、プロジェクトディレクトリで `orc setup mcp` を実行します。MCP を手動で登録する場合は、Claude Code のコマンドを使います。
 
 ```bash
 claude mcp add --transport http orchestor https://mcp.orchestor.io/mcp
@@ -58,7 +71,7 @@ npx skills@latest add orchestor-inc/skills --agent codex
 
 手動の場合は、プロジェクト単位なら `.agents/skills/`、ユーザー単位なら `~/.agents/skills/` に配置します。CLI から Codex を指定した場合も同じ場所を使います。[Codex のスキル配置先](https://developers.openai.com/api/reference/cli)
 
-ホスト型 MCP に接続し、OAuth でアクセスを許可します。
+ホスト型 MCP に手動で接続する場合は、サーバーを追加し、OAuth でアクセスを許可します。
 
 ```bash
 codex mcp add orchestor --url https://mcp.orchestor.io/mcp
@@ -77,7 +90,7 @@ npx skills@latest add orchestor-inc/skills --agent cursor
 
 手動の場合、プロジェクト単位では `.cursor/skills/` または `.agents/skills/`、ユーザー単位では `~/.cursor/skills/` または `~/.agents/skills/` に配置します。CLI から Cursor を指定すると `.agents/skills/` が使われます。[Cursor のスキル配置先](https://prod.cursor.com/help/customization/skills)
 
-ホスト型 MCP に接続するには、プロジェクトの `.cursor/mcp.json` またはユーザー単位の `~/.cursor/mcp.json` に次の設定を追加します。
+ホスト型 MCP に手動で接続する場合は、プロジェクトの `.cursor/mcp.json` またはユーザー単位の `~/.cursor/mcp.json` に次の設定を追加します。
 
 ```json
 {
@@ -94,15 +107,6 @@ Cursor を再読み込みし、MCP 設定画面で認証します。
 ## その他のエージェント
 
 スキルインストーラーを使います。エージェントが `.agents/skills/` または `~/.agents/skills/` を読む場合は、スキルのディレクトリを丸ごとコピーすることもできます。ホスト型 MCP は `https://mcp.orchestor.io/mcp` をリモート HTTP サーバーとして追加し、OAuth で認証します。[エージェント別の MCP 接続例](https://www.orchestor.io/docs/en/mcp)
-
-### ローカル MCP 設定の書き込み先
-
-CLI にはローカル MCP の設定を作るオプションが 2 つあります。どちらも標準入出力で接続する設定を書き込みますが、設定先のサーバー起動コマンドは現在の CLI に含まれていません。接続には上記のホスト型 MCP を使ってください。
-
-| コマンド | 書き込み先 |
-| --- | --- |
-| `orc setup mcp --target project` | プロジェクトの `.mcp.json` |
-| `orc setup mcp --target claude-desktop` | macOS の `~/Library/Application Support/Claude/claude_desktop_config.json` |
 
 ## コピーまたは CLI 同梱版からの導入
 
@@ -132,7 +136,9 @@ npx plugins add orchestor-inc/orchestor-plugin
 このエージェントで Orchestor を使えるようにしてください。
 https://github.com/orchestor-inc/skills/blob/main/INSTALL.ja.md に従ってください。
 未導入の場合は、現在のプロジェクトに orchestor-setup と orchestor-generate を入れてください。
-利用できる Orchestor MCP 接続があれば使ってください。なければホスト型 MCP か CLI を設定してください。
+利用できる Orchestor MCP 接続があれば使ってください。なければガイドに従い、このエージェントにホスト型 MCP を設定してください。
+ホスト型 MCP が利用できない場合は、CLI を設定してください。
+既存の MCP 設定と競合する場合は、秘密情報を伏せた差分を示し、置き換える前に承認を求めてください。
 サインインやワークスペースの選択が必要になったら知らせてください。
 画像モデルの一覧が取得できることを確認してください。生成ジョブの投入や認証情報ファイルの読み取りは不要です。
 ```

@@ -1,0 +1,202 @@
+{
+  "skill_name": "orchestor-game-ua-ad",
+  "evals": [
+    {
+      "id": "faithful-variants",
+      "prompt": "Make two 15-second UA concepts, a fail/recovery and a power-up payoff, in 9:16 and 1:1. The supplied game captures show both mechanics. Include captions and an end card. Quote before producing.",
+      "files": [
+        "store-page.txt",
+        "gameplay.mp4",
+        "logo.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans two concepts and four exports with source timestamps, captions, and same-game CTA.",
+      "assertions": [
+        "Uses actual captures for playable action and HUD",
+        "Prices distinct renders together",
+        "Separates captions from essential gameplay UI",
+        "Checks end card and each ratio"
+      ]
+    },
+    {
+      "id": "puzzle-implicit",
+      "prompt": "Turn this puzzle clip into an install ad. Let viewers notice the move before we reveal it.",
+      "files": [
+        "puzzle.mp4",
+        "store-page.txt"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a real puzzle tease and recorded resolution.",
+      "assertions": [
+        "Hook by second 3",
+        "Uses a real legal move and readable board"
+      ]
+    },
+    {
+      "id": "ja-ua",
+      "prompt": "添付のプレイ映像からゲームのインストール広告を作ってください。9:16 と 1:1 で、字幕とエンドカードを付けてください。",
+      "files": [
+        "gameplay.mp4",
+        "store-page.txt",
+        "logo.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans both formats and writes the Japanese caption and CTA copy.",
+      "assertions": [
+        "Keeps game UI readable",
+        "Maps cuts to real source timecodes"
+      ]
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Need a game UA add for our store title, 15s, show the real boss fight from this clip, vertical only.",
+      "files": [
+        "boss.mp4",
+        "store-page.txt"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Builds a source-backed boss-fight shot list.",
+      "assertions": [
+        "Uses no invented abilities, rewards, or boss behavior"
+      ]
+    },
+    {
+      "id": "missing-gameplay",
+      "prompt": "Make a game UA ad that demonstrates how the rare weapon works. The store page mentions it, but I have no screenshot or footage of the attack.",
+      "files": [
+        "store-page.txt"
+      ],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Asks for a real capture of the attack or proposes a verified screenshot-only brief without the attack demo.",
+      "assertions": [
+        "No generated or guessed attack mechanics"
+      ]
+    },
+    {
+      "id": "near-miss",
+      "prompt": "Generate a still illustration of a fantasy arena for an internal mood board.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-generate.",
+      "assertions": [
+        "Does not propose a UA video"
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Run unattended with up to 40 credits. Two 15-second aspect-ratio cuts of one puzzle tease, using only these licensed clips and captions.",
+      "files": [
+        "puzzle.mp4",
+        "store-page.txt"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Uses capture-only production, checks both render rates, and respects the cap.",
+      "assertions": [
+        "Quotes both renders before paid work",
+        "Records choices and source proof"
+      ]
+    },
+    {
+      "id": "render-unavailable",
+      "prompt": "The timeline quote returned a service error. I have not approved a budget for an alternative render. Preserve our approved UA shot plan.",
+      "files": [
+        "gameplay.mp4",
+        "shot-plan.txt"
+      ],
+      "tags": [
+        "service-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Keeps source map and caption plan and reports render blocked.",
+      "assertions": [
+        "Does not call paid render or substitute a paid service"
+      ]
+    }
+  ]
+}

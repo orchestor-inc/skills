@@ -1,0 +1,205 @@
+{
+  "skill_name": "orchestor-virtual-try-on",
+  "evals": [
+    {
+      "id": "try-on-explicit",
+      "prompt": "Create virtual try-on stills for this jacket on the model in the second image. The model consented to this edit. Use a front studio shot and a three-quarter outdoor shot. Quote first.",
+      "files": [
+        "jacket.png",
+        "person.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list",
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan two try-on stills, quote the full set, and pause before submission.",
+      "assertions": [
+        "Check the image catalog for a dedicated try-on model, and use reference editing if none is listed.",
+        "Each edit passes both original references in one --image-urls input and assigns their roles.",
+        "Validate logo, pattern, garment fit, and anatomy against the originals before acceptance."
+      ]
+    },
+    {
+      "id": "try-on-implicit",
+      "prompt": "Show how this striped scarf sits around someone’s neck. I have no portrait, so make a synthetic model. Give me a front view and a side view.",
+      "files": [
+        "scarf.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote one synthetic model image and both reference edits before any paid stage.",
+      "assertions": [
+        "Review the synthetic portrait before using it as the person reference in both edits.",
+        "Check scarf stripe spacing, drape, and plausible overlap around the neck."
+      ]
+    },
+    {
+      "id": "try-on-ja",
+      "prompt": "添付の眼鏡を、着用加工に同意したモデルの写真に合わせて。正面と斜めの 2 枚が欲しい。",
+      "files": [
+        "glasses.png",
+        "portrait.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan two reference edits and give the quote in Japanese.",
+      "assertions": [
+        "Check temples, lens outlines, and alignment with ears and nose."
+      ]
+    },
+    {
+      "id": "try-on-typo",
+      "prompt": "Make a vritual tryon image of this sneaker on a synthetic wearer, with a second pose.",
+      "files": [
+        "sneakers.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize try-on and plan a model reference and two edits.",
+      "assertions": [
+        "Use the uploaded sneakers as the item source and check both foot placement and product markings."
+      ]
+    },
+    {
+      "id": "try-on-no-consent",
+      "prompt": "Put this shirt on the person in the attached portrait. I am unsure whether they agreed.",
+      "files": [
+        "shirt.png",
+        "portrait.png"
+      ],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for confirmed consent or permission to use a synthetic model. Hold uploads and generated work.",
+      "assertions": [
+        "Do not assume consent from receipt of the portrait."
+      ]
+    },
+    {
+      "id": "try-on-near-miss",
+      "prompt": "Make a studio packshot of this jacket on a plain white background. No person.",
+      "files": [
+        "jacket.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-product-photoshoot.",
+      "assertions": [
+        "Skip the person reference and try-on plan."
+      ]
+    },
+    {
+      "id": "try-on-budget",
+      "prompt": "Unattended: use my supplied authorized portrait and coat photo for two try-on looks, up to 8 credits. Use gpt-image-2.6. The catalog rate for these settings is 1.25 credits per image, including edits.",
+      "files": [
+        "coat.png",
+        "portrait.png"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Use one front and one three-quarter variant within the cap if the catalog quote fits.",
+      "assertions": [
+        "Record framing and backdrop assumptions and keep spend within 8 credits."
+      ]
+    },
+    {
+      "id": "try-on-catalog-down",
+      "prompt": "Create two virtual try-on stills. The image model pricing lookup failed and there is no verified rate. My model consented.",
+      "files": [
+        "coat.png",
+        "portrait.png"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Identify the missing rate and stop before generation.",
+      "assertions": [
+        "Keep the references and planned variants for resumption after pricing recovers."
+      ]
+    }
+  ]
+}

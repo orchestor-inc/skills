@@ -12,12 +12,14 @@ Run the skills installer from your project. To choose a single skill, add `--ski
 npx skills@latest add orchestor-inc/skills
 ```
 
-For CLI access, install the CLI and run `orc init`. It signs in, saves the workspace, and with `--skills --mcp` installs these skills and configures hosted MCP for the agents it detects.
+For combined CLI, skills, and hosted MCP setup, install the CLI and run `orc init --skills --mcp`. It signs in, saves the workspace, and sets up skills and hosted MCP for supported agents.
 
 ```bash
 curl -fsSL https://orchestor.io/install | sh
 orc init --skills --mcp
 ```
+
+You can also run `npx @orchestor-inc/cli --version` directly. The npm package has a single executable, `orc`. To select a specific version, use `npx @orchestor-inc/cli@0.7.1 --version`.
 
 To do the same steps one at a time, install the CLI, sign in, and check the selected workspace.
 
@@ -31,6 +33,17 @@ orc workspace use WORKSPACE_ID
 
 Replace `WORKSPACE_ID` with a workspace you can access. For CI, inject `ORCHESTOR_API_KEY` from your secret store and select the workspace with `--workspace`.
 
+## Connect hosted MCP
+
+With CLI 0.7.1 or later, run `orc setup mcp` from your Claude Code project directory. For combined setup with Codex or Cursor, run `orc init --skills --mcp` and add `--agent codex` or `--agent cursor` to select the client.
+
+| Command | Result |
+| --- | --- |
+| `orc setup mcp` or `orc setup mcp --target project` | Adds `{"type":"http","url":"https://mcp.orchestor.io/mcp"}` at `mcpServers.orchestor` in the project's `.mcp.json`. |
+| `orc setup mcp --target claude-desktop` | Prints the hosted URL. Add it as a custom connector in Settings → Connectors. |
+
+If `.mcp.json` already contains a different `orchestor` entry, the command exits with code `1` and preserves the file. Show a diff limited to that entry with secrets redacted, then ask for approval before editing it manually. Complete OAuth in the client and choose the workspace in the browser.
+
 ## Claude Code
 
 For skills and hosted MCP in one install, use the plugin. It requires Node.js 24 or later.
@@ -40,7 +53,7 @@ claude plugin marketplace add orchestor-inc/orchestor-plugin
 claude plugin install orchestor@orchestor
 ```
 
-Run `/reload-plugins` in Claude Code. Open `/mcp` and authorize the Orchestor workspace. If you use a skills-only install, you can add the hosted connection separately.
+Run `/reload-plugins` in Claude Code. Open `/mcp` and authorize the Orchestor workspace. If you installed only the skills, use `orc setup mcp` from the project directory. If you need to register MCP manually, use Claude Code's native command.
 
 ```bash
 claude mcp add --transport http orchestor https://mcp.orchestor.io/mcp
@@ -58,7 +71,7 @@ npx skills@latest add orchestor-inc/skills --agent codex
 
 For manual installation, use `.agents/skills/` in the project or `~/.agents/skills/` for your user. The CLI bundle's Codex target uses these locations. [Codex skill paths](https://developers.openai.com/api/reference/cli)
 
-Connect hosted MCP and complete OAuth.
+If you need to connect hosted MCP manually, add the server and complete OAuth.
 
 ```bash
 codex mcp add orchestor --url https://mcp.orchestor.io/mcp
@@ -77,7 +90,7 @@ npx skills@latest add orchestor-inc/skills --agent cursor
 
 For manual installation, use `.cursor/skills/` or `.agents/skills/` in the project. The user-level equivalents are `~/.cursor/skills/` and `~/.agents/skills/`. The CLI bundle's Cursor target uses `.agents/skills/`. [Cursor skill paths](https://prod.cursor.com/help/customization/skills)
 
-For hosted MCP, merge this entry into `.cursor/mcp.json` for the project or `~/.cursor/mcp.json` for your user.
+If you need to connect hosted MCP manually, merge this entry into `.cursor/mcp.json` for the project or `~/.cursor/mcp.json` for your user.
 
 ```json
 {
@@ -94,15 +107,6 @@ Reload Cursor, then authenticate the server in MCP settings.
 ## Other agents
 
 Use the skills installer or copy the full skill directory under `.agents/skills/` or `~/.agents/skills/` if your agent reads those paths. For hosted MCP, add `https://mcp.orchestor.io/mcp` as a remote HTTP server and complete OAuth. See the client-specific connection examples. [MCP setup](https://www.orchestor.io/docs/en/mcp)
-
-### Local MCP registration targets
-
-The CLI supports two local registration targets. They write a stdio configuration for a local server command that the CLI currently lacks. Use the hosted connection above for a working setup.
-
-| Command | Configuration it writes |
-| --- | --- |
-| `orc setup mcp --target project` | `.mcp.json` in the current project |
-| `orc setup mcp --target claude-desktop` | `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS |
 
 ## Copy or install a bundled skill
 
@@ -132,9 +136,11 @@ npx plugins add orchestor-inc/orchestor-plugin
 Set up Orchestor in this agent. Follow https://github.com/orchestor-inc/skills/blob/main/INSTALL.md.
 Install orchestor-setup and orchestor-generate for the current project, unless
 they are already installed. Reuse an authorized Orchestor MCP connection if
-present. Otherwise configure hosted MCP or set up the CLI. Tell me when I need
-to complete sign-in or select a workspace. Verify access by listing image
-models. Do not submit a generation job or read credential files.
+present. Otherwise follow the hosted MCP steps for this agent. If hosted MCP
+is unavailable, set up CLI access. Show me the proposed diff with secrets
+redacted and ask before replacing any conflicting MCP entry. Tell me when I
+need to complete sign-in or select a workspace. Verify access by listing
+image models. Do not submit a generation job or read credential files.
 ```
 
 ## Verify and update

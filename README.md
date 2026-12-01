@@ -39,6 +39,18 @@ Finish one job, from brief to checked deliverables.
 | [orchestor-ad-creative-review](skills/orchestor-ad-creative-review/SKILL.md) | Score an existing ad and get ranked fixes. |
 | [orchestor-ad-reverse-engineer](skills/orchestor-ad-reverse-engineer/SKILL.md) | Break down an ad's structure and write an original brief for your product. |
 | [orchestor-trend-remix](skills/orchestor-trend-remix/SKILL.md) | Recreate a trending video's motion with your own character or mascot. |
+| [orchestor-ad-resize-pack](skills/orchestor-ad-resize-pack/SKILL.md) | Turn one approved ad into every placement size. |
+| [orchestor-ad-localization](skills/orchestor-ad-localization/SKILL.md) | Adapt an ad for other markets: copy, voice, captions. |
+| [orchestor-game-ua-ad](skills/orchestor-game-ua-ad/SKILL.md) | Make user-acquisition video ads from real gameplay. |
+| [orchestor-virtual-try-on](skills/orchestor-virtual-try-on/SKILL.md) | Show a garment or accessory on a model. |
+| [orchestor-social-carousel](skills/orchestor-social-carousel/SKILL.md) | Make a 5–10 slide carousel with matching artwork and copy. |
+| [orchestor-article-cover-image](skills/orchestor-article-cover-image/SKILL.md) | Make a cover and social preview image for an article. |
+| [orchestor-music-video](skills/orchestor-music-video/SKILL.md) | Make a video cut to a song you own or licensed. |
+| [orchestor-picture-story](skills/orchestor-picture-story/SKILL.md) | Make an illustrated story with consistent characters, optionally narrated. |
+| [orchestor-podcast-clip-recut](skills/orchestor-podcast-clip-recut/SKILL.md) | Cut short captioned vertical clips from a podcast or interview. |
+| [orchestor-character-identity-kit](skills/orchestor-character-identity-kit/SKILL.md) | Build a reference sheet that keeps a character consistent. |
+| [orchestor-product-launch-video](skills/orchestor-product-launch-video/SKILL.md) | Make a 30–60 second launch film and vertical cutdowns. |
+| [orchestor-campaign-mockup-set](skills/orchestor-campaign-mockup-set/SKILL.md) | Show a campaign visual on billboards, screens and packaging. |
 
 ## Core skills
 

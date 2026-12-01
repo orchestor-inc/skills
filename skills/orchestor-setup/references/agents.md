@@ -1,16 +1,24 @@
 # Agent configuration and skill paths
 
-Use hosted HTTP at `https://mcp.orchestor.io/mcp`. Merge the new server into the existing client configuration. If an `orchestor` entry already exists, review its non-secret settings and confirm the change before replacing it. Use the client's settings UI or have the user merge the snippet if the config contains credentials. Keep authentication tokens out of config snippets.
+## CLI setup
+
+Use Orchestor CLI 0.7.1 or later. Run `orc setup mcp` from the Claude Code project directory. The default `--target project` adds `mcpServers.orchestor` to `.mcp.json` and leaves an identical hosted entry in place. Run it when ready to write the file. This command does not implement a `--dry-run` preview.
+
+For combined CLI, skills, and hosted MCP setup, run `orc init --skills --mcp`. Use `--agent` to select a specific agent, such as `codex` or `cursor`. Those clients use their own configuration paths. The `orc setup mcp` targets are `project` and `claude-desktop`.
+
+For Claude Desktop, run `orc setup mcp --target claude-desktop` to print the URL, then add it in Settings → Connectors.
+
+A different `orchestor` entry makes `orc setup mcp` exit with code `1` and leave `.mcp.json` untouched. If the CLI reports a conflict or you find one during manual setup, show a diff limited to the `orchestor` entry with secrets redacted, then ask for approval. After approval, manually edit only that entry. If the config contains credentials, use the client's settings UI or have the user merge the snippet. Keep authentication tokens out of config snippets.
 
 ## Claude Code
 
-From the project directory, register the hosted server. Then open `/mcp` in Claude Code, select `orchestor`, and authenticate in the browser.
+After `orc setup mcp`, open `/mcp` in Claude Code, select `orchestor`, and authenticate in the browser. If you need to register the server manually, use Claude Code's native command from the project directory.
 
 ```bash
 claude mcp add --transport http orchestor https://mcp.orchestor.io/mcp
 ```
 
-For a shared project configuration, the equivalent HTTP entry in `.mcp.json` is:
+To configure the shared project manually, merge this entry into `.mcp.json`.
 
 ```json
 {
@@ -25,7 +33,7 @@ For a shared project configuration, the equivalent HTTP entry in `.mcp.json` is:
 
 ## Codex
 
-Merge this entry into `~/.codex/config.toml`.
+If you set up Codex manually, merge this entry into `~/.codex/config.toml`.
 
 ```toml
 [mcp_servers.orchestor]
@@ -41,7 +49,7 @@ codex mcp list
 
 ## Cursor
 
-Merge this entry into `.cursor/mcp.json` for the project or `~/.cursor/mcp.json` for your user. Reload Cursor and start OAuth from MCP settings.
+If you set up Cursor manually, merge this entry into `.cursor/mcp.json` for the project or `~/.cursor/mcp.json` for your user. Reload Cursor and start OAuth from MCP settings.
 
 ```json
 {
@@ -55,7 +63,7 @@ Merge this entry into `.cursor/mcp.json` for the project or `~/.cursor/mcp.json`
 
 ## Claude.ai and Claude Desktop
 
-In **Customize** or **Settings**, open **Connectors** and add a custom connector. Use the name `Orchestor` and the hosted URL. Grant access in the browser and enable the connector in the chat. An organization administrator may be required.
+In **Customize** or **Settings**, open **Connectors** and add a custom connector named `Orchestor` with `https://mcp.orchestor.io/mcp`. Grant access in the browser and enable the connector in the chat. An organization administrator may be required.
 
 ## VS Code
 
@@ -105,10 +113,6 @@ Merge the server into `opencode.json` in the project or `~/.config/opencode/open
 ## Verify hosted access
 
 Select the workspace and access level in the OAuth browser flow. In the agent, ask for the workspace's image models using `image_models_list`. This read-only check works with the default Read-only grant. If a later task needs write access, grant Read and write in the OAuth connection.
-
-## Local MCP registration
-
-The dev CLI exposes `orc setup mcp --target project` (default), which writes `.mcp.json`, and `orc setup mcp --target claude-desktop`, which writes `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS. Both write a local stdio registration. This CLI has no executable `mcp serve` command for that registration. Use the hosted configuration above for a working connection. Codex and Cursor use their own config paths and are outside the `--target` choices.
 
 ## Skill discovery
 

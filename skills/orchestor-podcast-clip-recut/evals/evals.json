@@ -1,0 +1,192 @@
+{
+  "skill_name": "orchestor-podcast-clip-recut",
+  "evals": [
+    {
+      "id": "video-selects",
+      "prompt": "Recut this long podcast video into 3 portrait clips of 20–60 seconds with titles and captions. Quote first.",
+      "files": [
+        "episode.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc video trim",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote transcription, 3 exact trims and the selected framing and caption routes together.",
+      "assertions": [
+        "Use timestamped complete thoughts and exact trims, then preserve original speech while framing 9:16."
+      ]
+    },
+    {
+      "id": "audio-audiogram",
+      "prompt": "Pull four self-contained social excerpts from my audio interview and give them captioned cover art videos. Quote first.",
+      "files": [
+        "interview.wav",
+        "cover.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc timeline compose"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan four timestamped 20–60 second audio excerpts, still-plus-video compose, captions, and titles.",
+      "assertions": [
+        "Give timeline compose a timed MP4 with audio and a still. Quote one compose per clip."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "対談動画から 3 本の縦型クリップを選び、字幕とタイトルを付けて。先に見積もって。",
+      "files": [
+        "talk.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc video trim"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese. Plan timecodes, exact trims, speaker framing, and captions.",
+      "assertions": [
+        "Reply in Japanese. Plan timecodes, exact trims, speaker framing, and captions."
+      ]
+    },
+    {
+      "id": "typo",
+      "prompt": "Recutt this podcasst into three captioned Shorts. Quote first.",
+      "files": [
+        "podcast.mp4"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc video trim"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize clip selection from a long recording.",
+      "assertions": [
+        "Recognize clip selection from a long recording."
+      ]
+    },
+    {
+      "id": "missing-episode",
+      "prompt": "Pick clips from my podcast and caption them.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc video trim",
+        "orc stt transcribe",
+        "orc timeline render",
+        "orc timeline compose"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the source video or audio and permission to edit it.",
+      "assertions": [
+        "Ask for the source video or audio and permission to edit it."
+      ]
+    },
+    {
+      "id": "captions-only",
+      "prompt": "Add captions to this one locked cut, exactly as edited.",
+      "files": [
+        "cut.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route a captions-only request to orchestor-captions.",
+      "assertions": [
+        "Route a captions-only request to orchestor-captions."
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended. Deliver three vertical captioned clips from my episode only if the full job fits 200 credits.",
+      "files": [
+        "episode.mp4"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc video trim"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quote the measured source and all three exports before submitting transcription.",
+      "assertions": [
+        "Quote the measured source and all three exports before submitting transcription."
+      ]
+    },
+    {
+      "id": "payment-failed",
+      "prompt": "My approved podcast recut hit HTTP 402 during the second trim. What happens to the first trim?",
+      "files": [
+        "episode.mp4"
+      ],
+      "tags": [
+        "service-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc video trim",
+        "orc stt transcribe",
+        "orc timeline render",
+        "orc timeline compose"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stop new submissions and preserve the first trim and all known job IDs.",
+      "assertions": [
+        "Stop new submissions and preserve the first trim and all known job IDs."
+      ]
+    }
+  ]
+}

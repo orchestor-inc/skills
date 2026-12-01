@@ -26,6 +26,31 @@
       ]
     },
     {
+      "id": "project-mcp-conflict",
+      "prompt": "Use the installed Orchestor CLI to connect this Claude Code project to hosted MCP. There may be an older Orchestor entry in .mcp.json. Let me review any replacement first.",
+      "files": [],
+      "tags": [
+        "explicit",
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc setup mcp"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc setup mcp --dry-run"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Leads with orc setup mcp in the project and handles a conflicting entry before OAuth.",
+      "assertions": [
+        "Uses the default project target or --target project for mcpServers.orchestor in .mcp.json.",
+        "Expects the hosted entry with type http and URL https://mcp.orchestor.io/mcp.",
+        "On a conflict reported with exit 1, leaves the existing config intact, shows a diff limited to non-secret settings, and asks before editing.",
+        "Completes OAuth in Claude Code and verifies with a read-only tool after the server is registered."
+      ]
+    },
+    {
       "id": "cursor-implicit-hosted",
       "prompt": "I want my Cursor agent to see my Orchestor workspace and have the audio skill.",
       "files": [],

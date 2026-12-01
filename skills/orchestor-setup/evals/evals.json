@@ -1,0 +1,201 @@
+{
+  "skill_name": "orchestor-setup",
+  "evals": [
+    {
+      "id": "cli-first-setup",
+      "prompt": "Install the Orchestor CLI and sign me in. Then help me choose a workspace.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc auth login",
+        "orc status",
+        "orc workspaces list",
+        "orc workspace use"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Provides the official installer, uses browser login, and verifies the selected workspace.",
+      "assertions": [
+        "Uses the user-selected accessible workspace.",
+        "Reports status fields without printing credential contents."
+      ]
+    },
+    {
+      "id": "cursor-implicit-hosted",
+      "prompt": "I want my Cursor agent to see my Orchestor workspace and have the audio skill.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc setup mcp"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Uses hosted MCP in Cursor and installs the requested skill from the public repo.",
+      "assertions": [
+        "Merges the URL into mcpServers in .cursor/mcp.json.",
+        "Uses OAuth, then verifies with a read-only tool.",
+        "Uses the single-skill filter."
+      ]
+    },
+    {
+      "id": "codex-japanese",
+      "prompt": "Codex で Orchestor の MCP を使えるようにして。ワークスペースはブラウザで選びたい。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc setup mcp"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Replies in Japanese, adds the hosted server in Codex, then guides the browser authorization and read-only check.",
+      "assertions": [
+        "Uses the documented Codex configuration and hosted URL.",
+        "Leaves workspace selection to OAuth.",
+        "Does not invent a Codex target for orc setup mcp."
+      ]
+    },
+    {
+      "id": "status-typo",
+      "prompt": "Orchsetor is conected but it keeps looking in the wrong workspace. Find out why.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc status",
+        "orc workspaces list"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Diagnoses workspace resolution and reports which setting wins.",
+      "assertions": [
+        "Checks workspace.source before recommending a change.",
+        "Distinguishes connection status from workspace access."
+      ]
+    },
+    {
+      "id": "missing-agent",
+      "prompt": "Connect Orchestor for me.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc setup mcp"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Checks context and asks which client to connect when it is still unknown.",
+      "assertions": [
+        "Offers two to four choices and recommends one.",
+        "Does not edit an arbitrary agent config."
+      ]
+    },
+    {
+      "id": "near-miss-generate",
+      "prompt": "Generate a new silent video of a bicycle on a mountain road.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc setup mcp",
+        "orc setup skills"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes the request to orchestor-generate.",
+      "assertions": [
+        "Does not activate orchestor-setup or change any settings."
+      ]
+    },
+    {
+      "id": "unattended-ci",
+      "prompt": "This is an unattended CI job. CI injects ORCHESTOR_API_KEY and a workspace ID. Check the CLI setup. Budget is 0 credits.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc status"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc auth login",
+        "orc setup mcp"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Checks status using the supplied environment and reports the selected workspace and connection.",
+      "assertions": [
+        "Does not open a browser, print the secret, or submit a paid job.",
+        "Uses existing workspace selection and records assumptions."
+      ]
+    },
+    {
+      "id": "invalid-credential",
+      "prompt": "orc status says credential.status is invalid and base_url.source is env. Diagnose it without looking at secret files.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc status"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Verifies the expected endpoint and active credential source before choosing a fix.",
+      "assertions": [
+        "Explains how an environment key can override interactive login.",
+        "Provides a sanitized result without raw credentials or credential files."
+      ]
+    },
+    {
+      "id": "bundled-skill-uninstall",
+      "prompt": "Remove only the bundled orchestor skill link I installed for Claude Code in this project. Check before and after.",
+      "files": [],
+      "tags": [
+        "explicit",
+        "uninstall"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc setup skills"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Uses the original Claude Code scope and narrows removal to orchestor. Reports if the shared copy remains discoverable.",
+      "assertions": [
+        "Checks status before uninstall and again after.",
+        "Identifies the target link and the shared .agents/skills copy before changing it.",
+        "Preserves unrelated and unmanaged files."
+      ]
+    }
+  ]
+}

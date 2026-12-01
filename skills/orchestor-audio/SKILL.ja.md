@@ -1,69 +1,107 @@
 ---
-version: 0.4.0
 name: orchestor-audio
-description: |
-  Orchestor で、テキストを音声にする、録音の声を変える、音声を文字起こし
-  する、を行います。
-  使う場面:「読み上げて」「ナレーションを作って」「ボイスオーバー」
-  「テキスト読み上げ」「TTS」「日本語の声で」「声を変えて」
-  「このクリップの声を差し替えて」「文字起こしして」「音声をテキストに」。
-  使わない場面: 顔を音声に合わせるリップシンク（orchestor-video-edit）、
-  画像や動画の生成（orchestor-generate）。
-argument-hint: "[tts|voice-change|transcribe] [text-or-audio-url]"
+description: >-
+  Orchestor で読み上げ音声や音楽を生成し、録音の声の変換、文字起こし、動画の吹き替えを行います。
+  Use when: "read this aloud", "make a voiceover", "text to speech", "change my voice", "transcribe this recording", "make background music", "dub this video", "日本語で読み上げて", "文字起こしして".
+  Chain with: orchestor-timeline (音声を編集済みの動画に配置). NOT for: 既存音声に口の動きを合わせる作業 (orchestor-video-edit)、新規動画の生成 (orchestor-generate).
+license: MIT
+metadata:
+  version: 1.0.0
+argument-hint: "[tts|voice-change|transcribe|music|dub] [text-or-media]"
 allowed-tools: Bash
 ---
 
-[English](SKILL.md) | 日本語
+# Orchestor オーディオ
 
-# Orchestor Audio
+Orchestor でナレーションや音楽を作り、録音の声を変換し、音声を文字起こしし、動画のセリフを別の言語に吹き替えます。音声を扱う作業では、承認済みの原稿や元の発言にある語句、固有名詞、数字を保持します。実在する人物の声を複製・変換する場合や、吹き替えで本人に似せる場合は、関係する話者から明示的な同意を得てください。似せたい声を使う同意が得られない場合は、カタログのプリセット音声を提案します。
 
-`orc creative tts`、`orc creative voice`、`orc creative stt` を使います。準備とジョブの扱いは [orchestor-generate](../orchestor-generate/SKILL.ja.md) に従います。
+## 早見表
 
-## テキスト読み上げ
+| やりたいこと | コマンド | 補足 |
+| --- | --- | --- |
+| 原稿を読み上げる | `orc tts generate` | 対応するモデルと声を先に選びます。 |
+| 録音の声を変換する | `orc voice change` | `orchestor/voice-change-1.0` に対応する Eleven 系列の声を使います。 |
+| 文字起こしとタイムコードを取得する | `orc stt transcribe` | 取得可能な音声 URL を使います。言語を省略すると自動で判定します。 |
+| BGM を作る | `orc music generate` または `orc music generate-default` | 希望の長さや、歌声を入れないといった条件をプロンプトに書きます。 |
+| 動画のセリフを翻訳する | `orc dubbing create` | 動画を指定し、リップシンクを有効にします。 |
 
-1. モデルを選びます。既定は `qwen-audio-3.0-tts`。ElevenLabs の声を使うなら `eleven-v3`。
+## 手順
 
-   ```bash
-   orc creative tts models list --json
-   ```
+1. **接続を確認する。** [セットアップ](references/core-setup.md) を一度読み、CLI または MCP を選びます。MCP では `tts_generate`、`voice_change`、`stt_transcribe`、`music_generate` など、公開されているツールの入力スキーマを確認します。MCP で利用できる場合は `estimate`、`jobs_wait`、`jobs_result` を使います。吹き替え用ツールがなければ CLI を使います。**進む条件** — 使用する接続先とワークスペースへのアクセスを確認できていること。
+2. **依頼内容を確認する。** 先に会話と、利用できる原稿や素材を確認します。未確定の項目だけを最大 4 問まで尋ね、各問に 2〜4 個の選択肢と推奨案を示します。例えば文字起こしでは言語の指定と自動判定を提示し、言語が分かっているなら明示を勧めます。無人実行では推奨設定を採用し、仮定を記録します。**進む条件** — 必須の素材と、必要な場合は話者の同意がそろっていること。そろわなければ停止します。
+3. **1 案を計画する。** 処理内容、素材、モデルまたは固定の処理経路、言語、想定の長さ、合格条件を記録します。モデルと声の系列の組み合わせを確認します。素材の長さを測り、[メディア入力の要件](references/core-media-inputs.md) を確認します。**進む条件** — 処理側から素材を取得でき、モデルがその入力に対応していること。
+4. **費用を確認する。** [費用ガイド](references/core-cost.md) に従います。モデルと予定の入力で `orc estimate` を試し、失敗した場合は現在のモデルの `pricing` を使います。料金単位と、最低課金文字数や最低課金時間を計算に含めます。モデルを照会できない固定の処理経路では、ワークスペースで適用される現行料金を確認し、時間制なら素材の実測時間を使います。「<件数> 件 × <単価> = <合計> クレジット、所要時間は約 <時間>。進めますか？」と伝えます。時間が不明ならその旨を示します。**進む条件** — 明示的な承認があること。すでに費用を承認済みの場合や、見積もりが指定予算内に収まる場合は進めます。無人実行は指定予算内に限ります。費用が不明なら送信せずに停止します。
+5. **一度だけ送信する。** 承認済みの案ごとに固有の冪等キーを使います。読み上げと声の変換は `--wait` を使います。文字起こし、音楽、吹き替えでは返されたジョブ ID を保存し、`orc jobs status` で状態を確認してから `orc jobs result` で結果を取得します。タイムアウトしたら [ジョブガイド](references/core-jobs.md) に従って元のジョブを追跡します。**進む条件** — 成功したジョブの結果を取得できていること。送信できたか不明な場合に限り、同じ入力の再送に同じキーを使います。
+6. **結果を確認する。** 成果物を開いて試聴するか、文字起こしを元の音声と照合します。[音声の評価基準](references/qa-rubric.md) の該当項目を PASS または FAIL で記録します。**進む条件** — 確認できない項目は未確認と記録していること。
+7. **修正する。** 文字起こしの訂正や手元の編集で直せる場合は、先にそちらを試します。再生成では一度に 1 項目だけ変え、再度費用を確認します。失敗した有料ジョブを別モデルで試す前に承認を得ます。**終了条件** — 合格した時点、または修正 3 回で止めます。確認済みの中で最も要件に合う案を残し、残りの問題を報告します。
+8. **納品する。** 下記の書式を使います。**完了条件** — 確認済みの成果物、実際に記録された費用、ジョブ ID、未確認や未完了の項目を示すこと。
 
-2. モデルの系列から声を選びます。各声には `language` と `supported_models` が載っています。系列をまたいで ID を混ぜないでください。
+## 読み上げ・声の変換・文字起こし
 
-   ```bash
-   orc creative tts voices list --family qwen --json
-   ```
+1 人の原稿を読み上げる場合は、言語と声の対応をカタログで確認したうえで、`qwen-audio-3.0-tts` を最初の候補にします。モデルと声の選び方は [TTS のモデルと声](references/tts-models-and-voices.md) を参照します。TTS の入力には `transcript` と `voice.id` を指定します。言語が分かっている場合は明示します。
 
-3. リクエストを JSON にして標準入力で渡し、音声の URL を待ちます。
-
-   ```bash
-   printf '%s\n' '{"model":"qwen-audio-3.0-tts","transcript":"Hello.","voice":{"id":"Ono_Anna"}}' | orc creative tts generate --stdin --wait --field result.audio_url --raw
-   ```
-
-料金は文字数で決まります。最低文字数を課金するモデルもあるため、モデル一覧の `pricing` を確認してください。
-
-## ボイスチェンジ
-
-音声や動画の録音の声を差し替えます。この用途の声を一覧してから送信します。コマンドはジョブを返すので、その結果を取得します。
-
-```bash
-orc creative tts voices list --family eleven --purpose voice_change --json
-printf '%s\n' '{"audio_url":"https://example.com/take.mp3","voice":{"id":"<voice-id>"}}' | orc creative voice change --stdin --json
-orc creative jobs result <job-id>
-```
-
-## 文字起こし
+以下はリクエストのプレビューです。入力とキーは対象のジョブに合わせて差し替えます。費用の確認が済んでから `--dry-run` を外します。
 
 ```bash
-orc creative stt transcribe --audio-url https://example.com/take.mp3 --language-code ja --json
-orc creative jobs result <job-id>
+printf '%s\n' '{"model":"qwen-audio-3.0-tts","transcript":"ご利用ありがとうございます。","voice":{"id":"Ono_Anna"},"language":"ja"}' | orc tts generate --stdin --wait --idempotency-key narration-take-1 --json --dry-run
 ```
 
-`--language-code` を省略すると言語を自動で判定します。
+声の変換では、同じワークスペースにアップロードしたファイルの ID、音声 URL、動画 URL のうち 1 つを指定します。音声の長さは 1〜300 秒です。先に現在の Eleven 系列の一覧で声の ID を確認します。
 
-## ルール
+```bash
+printf '%s\n' '{"file_id":"file_0123456789abcdef01234567","voice":{"id":"hpp4J3VqNfWAUOO0d1Us"}}' | orc voice change --stdin --wait --idempotency-key voice-take-1 --json --dry-run
+```
 
-- 入力は公開 HTTPS URL である必要があります。ローカルのファイルは先にアップロードします（[メディア入力](../orchestor-generate/references/media-inputs.ja.md)）。
-- 本人の同意なしに、実在の人物の声を複製したりまねたりしないでください。
-- 音声の URL か文字起こしのテキストを返します。チャットに JSON をそのまま出しません。
+文字起こしには `orchestor/stt-1.0` を使います。成果物には全文と単語ごとの時刻が含まれます。文単位のタイムコードが必要なら `--segmentation '{"mode":"sentence"}'` を指定します。
 
-<!-- translation-source-sha256: e40e83a07d8f78a7dcf4d3997b3413ccb1c3e86fab6623b7859cb887cd614cd2 -->
+```bash
+orc stt transcribe --audio-url https://example.com/take.mp3 --language-code ja --segmentation '{"mode":"sentence"}' --idempotency-key transcript-take-1 --json --dry-run
+```
+
+## 音楽と吹き替え
+
+[音楽](references/music.md) を読み、既定の処理経路か指定モデルを選び、曲の構成を記述します。[吹き替え](references/dubbing.md) で素材の条件、言語フラグ、話者数の制約を確認します。セリフの翻訳には吹き替えを使います。手元の録音に口の動きを合わせる場合は `orchestor-video-edit` を使います。
+
+## 納品
+
+```text
+**<成果物> × n** — <URL> …
+- モデル: <ID> · 費用: <クレジット数> クレジット · ジョブ: <ジョブ ID>
+- 確認済み: <合格した項目>
+- 残っている問題: <内容またはなし>
+```
+
+利用者の言語で返し、モデル ID、ジョブ ID、フラグの表記は維持します。文字起こしでは、求められた本文か成果物へのリンクを添えます。一部だけ完了した場合は成果物と、処理中または失敗したジョブを示します。費用や確認結果が分からなければ不明と記載します。生の JSON は返信に含めません。
+
+## エラー
+
+| 失敗 | 対処 |
+| --- | --- |
+| モデルが利用できない、または声が非対応 | 最新のモデルと声のカタログを確認し、代替案の利用を確認します。 |
+| 声と言語が一致しない | 対応する声を選ぶか、その組み合わせを使う明示的な了承を得ます。 |
+| 素材にアクセスできない、または長さが条件外 | URL やワークスペースへのアップロードを確認し、実際の長さを測ります。 |
+| 吹き替えで話者数を指定できない | `--lip-sync true` を使う場合は `--num-speakers` を省きます。 |
+| HTTP 402 | 停止します。クレジット不足を伝え、追加購入またはプラン変更後に再開する方法を示します。 |
+| 送信や待機がタイムアウトする | 再試行する前に元のジョブを確認します。 |
+
+共通の失敗については [エラー対応](references/core-errors.md) を参照します。
+
+## よくある間違い
+
+- 一覧の表示名や、別系列の声の ID を使う。
+- 録音を入手できることを、声の利用への同意とみなす。
+- 文字起こし、音楽、吹き替えで `--wait` を指定する。
+- ジョブの受付やドライランの成功だけで成果物が完成したと判断する。
+- 試聴の確認に使う有料の文字起こしを、見積もりに含めずに実行する。
+
+## 参照資料
+
+- CLI と MCP のどちらを使うか決める前に [セットアップ](references/core-setup.md) を読みます。
+- ジョブを送信・再開する前に [ジョブ](references/core-jobs.md) を読みます。
+- 有料処理の見積もりの前に [費用](references/core-cost.md) を読みます。
+- ファイルや URL を指定する前に [メディア入力](references/core-media-inputs.md) を読みます。
+- リクエストの失敗から復旧する前に [エラー対応](references/core-errors.md) を読みます。
+- 読み上げや声の変換用の声を選ぶ前に [TTS のモデルと声](references/tts-models-and-voices.md) を読みます。
+- 曲を計画する前に [音楽](references/music.md) を読みます。
+- 動画のセリフを翻訳する前に [吹き替え](references/dubbing.md) を読みます。
+- 成果物を採用する前に [音声の評価基準](references/qa-rubric.md) を読みます。

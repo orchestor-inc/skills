@@ -27,6 +27,18 @@ npx skills@latest add orchestor-inc/skills
 | [orchestor-video-dubbing](skills/orchestor-video-dubbing/SKILL.ja.md) | 口の動きを合わせて動画を吹き替え、翻訳先の言語で字幕を付ける。 |
 | [orchestor-social-vertical-video](skills/orchestor-social-vertical-video/SKILL.ja.md) | SNS 向けに縦型の動画を仕上げる。 |
 | [orchestor-background-music](skills/orchestor-background-music/SKILL.ja.md) | BGM を作り、必要に応じて動画に重ねる。 |
+| [orchestor-captions](skills/orchestor-captions/SKILL.ja.md) | 動画に字幕を付ける（焼き付け、または字幕テキスト）。 |
+| [orchestor-voiceover](skills/orchestor-voiceover/SKILL.ja.md) | 台本から尺に合ったナレーションを作る。 |
+| [orchestor-storyboard-to-video](skills/orchestor-storyboard-to-video/SKILL.ja.md) | 絵コンテから一貫した動画を作り、つなげる。 |
+| [orchestor-landing-hero-video](skills/orchestor-landing-hero-video/SKILL.ja.md) | LP 用のループするヒーロー動画とポスター画像を作る。 |
+| [orchestor-brand-asset-pack](skills/orchestor-brand-asset-pack/SKILL.ja.md) | ロゴと配色から SNS やマーケティング用の素材をそろえる。 |
+| [orchestor-image-upscale-cutout](skills/orchestor-image-upscale-cutout/SKILL.ja.md) | 画像の背景を除去する、または高解像度化する。 |
+| [orchestor-model-comparison](skills/orchestor-model-comparison/SKILL.ja.md) | 同じプロンプトで複数のモデルを比べてから選ぶ。 |
+| [orchestor-prompt-improve](skills/orchestor-prompt-improve/SKILL.ja.md) | うまくいかないプロンプトを書き直す。 |
+| [orchestor-batch-generate](skills/orchestor-batch-generate/SKILL.ja.md) | 一覧から画像や動画をまとめて生成し、納品用のフォルダにまとめる。 |
+| [orchestor-ad-creative-review](skills/orchestor-ad-creative-review/SKILL.ja.md) | 既存の広告を採点し、直す点を優先度順に出す。 |
+| [orchestor-ad-reverse-engineer](skills/orchestor-ad-reverse-engineer/SKILL.ja.md) | 広告の構成を分解し、自社商品用のオリジナルの企画を書く。 |
+| [orchestor-trend-remix](skills/orchestor-trend-remix/SKILL.ja.md) | 流行の動画の動きを、自社のキャラクターで再現する。 |
 
 ## コアスキル
 

@@ -27,6 +27,18 @@ Finish one job, from brief to checked deliverables.
 | [orchestor-video-dubbing](skills/orchestor-video-dubbing/SKILL.md) | Dub a video with lip sync and captions in the target language. |
 | [orchestor-social-vertical-video](skills/orchestor-social-vertical-video/SKILL.md) | Prepare a vertical video for social media. |
 | [orchestor-background-music](skills/orchestor-background-music/SKILL.md) | Generate a music cue and optionally mix it under a video. |
+| [orchestor-captions](skills/orchestor-captions/SKILL.md) | Add checked captions to a video, burned in or as subtitle text. |
+| [orchestor-voiceover](skills/orchestor-voiceover/SKILL.md) | Turn a script into a timed narration track. |
+| [orchestor-storyboard-to-video](skills/orchestor-storyboard-to-video/SKILL.md) | Turn a storyboard into a consistent, assembled video. |
+| [orchestor-landing-hero-video](skills/orchestor-landing-hero-video/SKILL.md) | Make a looping hero video and poster for a landing page. |
+| [orchestor-brand-asset-pack](skills/orchestor-brand-asset-pack/SKILL.md) | Expand a logo and palette into on-brand social and marketing assets. |
+| [orchestor-image-upscale-cutout](skills/orchestor-image-upscale-cutout/SKILL.md) | Remove backgrounds from images or upscale them. |
+| [orchestor-model-comparison](skills/orchestor-model-comparison/SKILL.md) | Compare several models on the same prompt before choosing one. |
+| [orchestor-prompt-improve](skills/orchestor-prompt-improve/SKILL.md) | Rewrite a prompt that is giving weak results. |
+| [orchestor-batch-generate](skills/orchestor-batch-generate/SKILL.md) | Generate many images or videos from a list and collect them into a delivery folder. |
+| [orchestor-ad-creative-review](skills/orchestor-ad-creative-review/SKILL.md) | Score an existing ad and get ranked fixes. |
+| [orchestor-ad-reverse-engineer](skills/orchestor-ad-reverse-engineer/SKILL.md) | Break down an ad's structure and write an original brief for your product. |
+| [orchestor-trend-remix](skills/orchestor-trend-remix/SKILL.md) | Recreate a trending video's motion with your own character or mascot. |
 
 ## Core skills
 

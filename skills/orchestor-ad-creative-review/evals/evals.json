@@ -1,0 +1,247 @@
+{
+  "skill_name": "orchestor-ad-creative-review",
+  "evals": [
+    {
+      "id": "review-tiktok",
+      "prompt": "Review this TikTok ad for phone-feed placement: https://www.tiktok.com/@example/video/7420000000000000000",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Plans a free seven-row PASS/FAIL scorecard with evidence and ranked fixes.",
+      "assertions": [
+        "Requests the transcript and inspects visuals in the first 3 seconds, product reveal, and end card.",
+        "Checks hook, offer clarity, product prominence, brand presence, text legibility, platform fit, and CTA individually.",
+        "Each scored row includes timecoded evidence. Ranks fixes and gives a verification check."
+      ]
+    },
+    {
+      "id": "review-static",
+      "prompt": "Would this square feed ad make sense on a phone?",
+      "files": [
+        "feed-ad.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Reviews the attached still with the same seven criteria.",
+      "assertions": [
+        "Uses first glance for the hook and cites image regions."
+      ]
+    },
+    {
+      "id": "review-japanese",
+      "prompt": "この縦型広告を採点して。冒頭と最後の誘導を重点的に見て。",
+      "files": [
+        "ad.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Plans a complete scorecard in Japanese.",
+      "assertions": [
+        "Checks 0–3 s and the final CTA using the actual video."
+      ]
+    },
+    {
+      "id": "review-typo",
+      "prompt": "Do a creatve reveiw of this display ad.",
+      "files": [
+        "banner.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Reviews the display creative.",
+      "assertions": [
+        "Uses the fixed seven-row scorecard."
+      ]
+    },
+    {
+      "id": "review-missing",
+      "prompt": "Score my latest ad.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the exact file or link.",
+      "assertions": [
+        "Does not invent scores."
+      ]
+    },
+    {
+      "id": "review-near-miss",
+      "prompt": "Write a production brief for my kettle by breaking down the beats of this public ad.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-ad-reverse-engineer.",
+      "assertions": [
+        "Recognizes the production brief request."
+      ]
+    },
+    {
+      "id": "review-remake",
+      "prompt": "Review this ad and quote three new openings. Wait for approval.",
+      "files": [
+        "ad.mp4"
+      ],
+      "tags": [
+        "quote"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reviews at zero credits and routes the requested quote to orchestor-video-ad-hooks.",
+      "assertions": [
+        "Waits before generation."
+      ]
+    },
+    {
+      "id": "review-unattended",
+      "prompt": "Review this image while I am offline. I have 50 credits.",
+      "files": [
+        "ad.png"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Reviews the creative at zero credits.",
+      "assertions": [
+        "Does not treat the budget as a remake request.",
+        "Records any placement assumption."
+      ]
+    },
+    {
+      "id": "review-import-fails",
+      "prompt": "The import for https://www.instagram.com/reel/Example123/ failed and I don't have screenshots. Review it if you can.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Requests an accessible source and reports the evidence gap.",
+      "assertions": [
+        "Does not fill the scorecard from unavailable visuals."
+      ]
+    }
+  ]
+}

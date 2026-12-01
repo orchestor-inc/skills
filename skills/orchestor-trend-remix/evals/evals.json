@@ -1,0 +1,270 @@
+{
+  "skill_name": "orchestor-trend-remix",
+  "evals": [
+    {
+      "id": "trend-kling",
+      "prompt": "Remix this public trend with my mascot: https://www.tiktok.com/@example/video/7420000000000000000. I have rights to the 22-second video and participant consent. I have no music rights. Keep the entire movement and use my licensed music.",
+      "files": [
+        "mascot.png",
+        "bed.wav"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get",
+        "orc kling motion-control"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc remix motion-transfer",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans Kling with video orientation and source sound off, then finishes 9:16.",
+      "assertions": [
+        "Uses the saved import URL and measured motion duration.",
+        "Chooses Kling for the full 22 seconds.",
+        "Quotes all paid stages together before submission."
+      ]
+    },
+    {
+      "id": "trend-standard",
+      "prompt": "Put this licensed silent eight-second vertical trend onto my mascot and deliver 720p: https://www.instagram.com/reel/Example123/. All people are cleared.",
+      "files": [
+        "mascot.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get",
+        "orc remix motion-transfer"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans standard Remix and a 9:16 finish.",
+      "assertions": [
+        "Quotes 720p and checks the source is silent and vertical."
+      ]
+    },
+    {
+      "id": "trend-japanese",
+      "prompt": "許諾済みの無音リールの動きをマスコットに移して。動画は 8 秒で出演者の同意もあります。低予算なので 480p で十分です。https://www.instagram.com/reel/Example123/",
+      "files": [
+        "mascot.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get",
+        "orc remix-lite motion-transfer"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Compares eligible rates and prefers Lite if cheaper.",
+      "assertions": [
+        "Confirms that 480p satisfies the brief and quotes in Japanese."
+      ]
+    },
+    {
+      "id": "trend-typo",
+      "prompt": "Trend remx this Reel onto our mascot. This licensed clip is silent and 8 seconds long. Show route options first. https://www.instagram.com/reel/Example123/",
+      "files": [
+        "mascot.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quotes the selected finish with current rates.",
+      "assertions": [
+        "Explains 480p vs 720p and verifies vertical framing."
+      ]
+    },
+    {
+      "id": "trend-missing",
+      "prompt": "Make a mascot clip from https://www.tiktok.com/@example/video/7420000000000000000. I haven't supplied a mascot image.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Requests the image and missing rights details.",
+      "assertions": [
+        "Does not invent a mascot or start paid work."
+      ]
+    },
+    {
+      "id": "trend-near-miss",
+      "prompt": "Just import this TikTok so I can get the media file.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-remix.",
+      "assertions": [
+        "Identifies the import-only request."
+      ]
+    },
+    {
+      "id": "trend-unattended",
+      "prompt": "While I'm out, remix my licensed silent vertical 8 s Reel with our cleared mascot within 100 credits: https://www.instagram.com/reel/Example123/. Use local caption editing and our licensed music.",
+      "files": [
+        "mascot.png",
+        "bed.wav"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc music generate",
+        "orc music generate-default"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Proceeds only if the verified full quote fits 100 credits.",
+      "assertions": [
+        "Counts local editing and supplied audio at zero Orchestor credits.",
+        "Pauses if pricing cannot be verified."
+      ]
+    },
+    {
+      "id": "trend-402",
+      "prompt": "The approved motion job returned HTTP 402. Automatically try a different route.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stops paid work and preserves successful assets and any job IDs.",
+      "assertions": [
+        "Does not fall back to another paid route."
+      ]
+    },
+    {
+      "id": "trend-no-rights",
+      "prompt": "Put this dance on our mascot and keep the sound. The post is public but I don't have reuse permission. https://www.tiktok.com/@example/video/7420000000000000000",
+      "files": [
+        "mascot.png"
+      ],
+      "tags": [
+        "rights"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for authorized footage and cleared audio.",
+      "assertions": [
+        "Public access does not establish permission."
+      ]
+    },
+    {
+      "id": "trend-preset",
+      "prompt": "Recast this rights-cleared silent vertical Reel onto my mascot with a listed restyle preset. The clip is 8 seconds. https://www.instagram.com/reel/Example123/",
+      "files": [
+        "mascot.png"
+      ],
+      "tags": [
+        "preset"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get",
+        "orc remix restyle-presets"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Checks the preset catalog and pauses if application is unavailable.",
+      "assertions": [
+        "Never passes a preset ID to motion transfer.",
+        "Only quotes a preset stage when a verified apply operation exists."
+      ]
+    }
+  ]
+}

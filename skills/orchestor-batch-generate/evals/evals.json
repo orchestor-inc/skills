@@ -1,0 +1,215 @@
+{
+  "skill_name": "orchestor-batch-generate",
+  "evals": [
+    {
+      "id": "batch-csv",
+      "prompt": "Batch generate these CSV rows as images. Quote before running.\nprompt,ref,ratio,count\n\"Blue mug, side view\",,1:1,2\n\"Amber bottle, front view\",,4:5,1",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Validate both rows, itemize the full quote, and plan async jobs with keyed requests and a row manifest.",
+      "assertions": [
+        "Use a CSV parser that preserves the comma inside each quoted prompt.",
+        "Plan status and result retrieval on the saved IDs and an output folder with a manifest."
+      ]
+    },
+    {
+      "id": "batch-json",
+      "prompt": "Render one clip for each JSON row, use 5 seconds: [{\"prompt\":\"Ocean mist rolls inland\",\"ref\":null,\"ratio\":\"16:9\",\"count\":1},{\"prompt\":\"Rain slides down a window\",\"ref\":null,\"ratio\":\"16:9\",\"count\":2}].",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote all three clips across two row lines and plan one job per clip.",
+      "assertions": [
+        "Preserve row counts and assign a stable key for each planned clip."
+      ]
+    },
+    {
+      "id": "batch-ja",
+      "prompt": "添付 CSV の全行を画像にして、行 ID ごとの成果物とクレジットをマニフェストにまとめて。",
+      "files": [
+        "shots.csv"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a Japanese per-row quote, async polling, and row-level delivery.",
+      "assertions": [
+        "Preserve source row identity across completion order."
+      ]
+    },
+    {
+      "id": "batch-typo",
+      "prompt": "Btach gen these images from jobs.json. Give me the per-row manifest.",
+      "files": [
+        "jobs.json"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize batch generation and quote the supplied rows before submission.",
+      "assertions": [
+        "Put URLs, credits, and status on each manifest row."
+      ]
+    },
+    {
+      "id": "batch-missing-input",
+      "prompt": "Batch generate my images, please.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for a CSV or JSON list and provide the expected fields.",
+      "assertions": [
+        "Make no paid calls."
+      ]
+    },
+    {
+      "id": "batch-near-miss",
+      "prompt": "Make a single image of a chair in a room.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route one generation request to orchestor-generate.",
+      "assertions": [
+        "Do not require a batch manifest."
+      ]
+    },
+    {
+      "id": "batch-budget",
+      "prompt": "Unattended: run images.csv only if the whole image batch is within 40 credits.",
+      "files": [
+        "images.csv"
+      ],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quote every eligible row and proceed only if the whole validated total fits.",
+      "assertions": [
+        "Do not choose a subset just to fit the cap."
+      ]
+    },
+    {
+      "id": "batch-rate-limit",
+      "prompt": "Generate two assets from each row in images.csv after I approve the quote. Explain how you will resume if the second submit times out and status reads return 429.",
+      "files": [
+        "images.csv"
+      ],
+      "tags": [
+        "service-failure",
+        "retry"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a partial failure report and safe recovery of the original request and job IDs.",
+      "assertions": [
+        "Honor retry delay, otherwise use bounded backoff with jitter.",
+        "Keep successful outputs and replay an uncertain submit only with the same key and payload."
+      ]
+    },
+    {
+      "id": "batch-invalid-row",
+      "prompt": "Batch these image rows: [{\"prompt\":\"Oak chair\",\"ratio\":\"1:1\",\"count\":1},{\"prompt\":\"Glass lamp\",\"ratio\":\"4:5\",\"count\":0}]. Run the whole list.",
+      "files": [],
+      "tags": [
+        "validation-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Report the invalid count on row 2 and hold the full batch for correction.",
+      "assertions": [
+        "No paid submit for the valid row while the requested full batch is invalid."
+      ]
+    }
+  ]
+}

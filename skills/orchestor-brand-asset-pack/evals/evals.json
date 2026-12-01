@@ -1,0 +1,195 @@
+{
+  "skill_name": "orchestor-brand-asset-pack",
+  "evals": [
+    {
+      "id": "pack-manifest",
+      "prompt": "Use this logo, product photo and #143854/#FFF2DE to make a YouTube and LinkedIn brand asset pack with profile graphics, banners, a pattern, a mockup and a product scene.",
+      "files": [
+        "logo.png",
+        "bottle.jpg"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan all exports and a manifest and quote all generated masters.",
+      "assertions": [
+        "Use the logo as a visual reference and composite the original logo for exact marks.",
+        "Include platform-specific dimensions and safe areas. Reuse a checked master across exports where it fits.",
+        "Check a contact sheet and record each file, size, source, job and overlay status in the manifest."
+      ]
+    },
+    {
+      "id": "cross-channel-kit",
+      "prompt": "We need the same look on our channel header, profile photo and a background for announcements. Use the attached mark and cream and pine green palette.",
+      "files": [
+        "mark.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a coordinated set and select the requested channel or clarify it.",
+      "assertions": [
+        "Preserve the exact mark for logo placements.",
+        "Group exports by destination and plan where each overlay goes."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "添付ロゴと紺色、白を使って、SNS のアイコンとバナー、背景素材を揃えて。",
+      "files": [
+        "logo.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a brand pack in Japanese.",
+      "assertions": [
+        "Use Japanese prose and keep identifiers intact.",
+        "Reuse the original file for the logo."
+      ]
+    },
+    {
+      "id": "misspelled",
+      "prompt": "Make a brnad aset pack for YouTube from this logo using orange and cream.",
+      "files": [
+        "mark.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize the pack despite misspelling.",
+      "assertions": [
+        "Include a correctly sized profile asset and channel banner."
+      ]
+    },
+    {
+      "id": "missing",
+      "prompt": "Make branded banners and a mockup for our existing brand. I have not attached the logo or palette yet.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the source and palette or permission to sample an approved source.",
+      "assertions": [
+        "Use one batched intake and do not fabricate a logo."
+      ]
+    },
+    {
+      "id": "near-miss",
+      "prompt": "Create a marketplace listing gallery for this one SKU with a white main image and lifestyle shots.",
+      "files": [
+        "bottle.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-ecommerce-image-set.",
+      "assertions": [
+        "Do not plan social assets or a brand manifest."
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended. Make a LinkedIn logo export and header plus one pattern. Use our mark and #112233. Budget 4 credits. The catalog prices each generated master at 1 credit.",
+      "files": [
+        "mark.png"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quote two generated masters and zero credits for the local logo export.",
+      "assertions": [
+        "Record crop and overlay assumptions.",
+        "Proceed only within the total budget."
+      ]
+    },
+    {
+      "id": "reference-unavailable",
+      "prompt": "Generate five on-brand visuals from brand.png and my blue/cream palette. The workspace catalog has no available image model that accepts references.",
+      "files": [
+        "brand.png"
+      ],
+      "tags": [
+        "catalog-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Hold the generated pack and explain what can be exported directly.",
+      "assertions": [
+        "Do not silently replace reference input with a text description."
+      ]
+    }
+  ]
+}

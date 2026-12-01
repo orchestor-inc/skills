@@ -446,5 +446,245 @@
   {
     "prompt": "Explain how to choose the thumbnail for an existing upload in my channel settings.",
     "expected_skill": null
+  },
+  {
+    "prompt": "Review this ad creative and score how clearly it sells the offer.",
+    "expected_skill": "orchestor-ad-creative-review"
+  },
+  {
+    "prompt": "What is wrong with the first three seconds of this finished video ad?",
+    "expected_skill": "orchestor-ad-creative-review"
+  },
+  {
+    "prompt": "このバナー広告を採点して、直す順番を教えて。",
+    "expected_skill": "orchestor-ad-creative-review"
+  },
+  {
+    "prompt": "Give me a PASS/FAIL scorecard for this ad.",
+    "expected_skill": "orchestor-ad-creative-review"
+  },
+  {
+    "prompt": "Break down this public ad and write a brief for my bottle.",
+    "expected_skill": "orchestor-ad-reverse-engineer"
+  },
+  {
+    "prompt": "Reverse engineer the beats of this public ad and write a brief for my product.",
+    "expected_skill": "orchestor-ad-reverse-engineer"
+  },
+  {
+    "prompt": "Turn the structure of this Reel ad into a reusable script template.",
+    "expected_skill": "orchestor-ad-reverse-engineer"
+  },
+  {
+    "prompt": "この広告の構成を分解して、自社商品向けの新しい撮影台本を作って。",
+    "expected_skill": "orchestor-ad-reverse-engineer"
+  },
+  {
+    "prompt": "Adapt this ad's pacing and product reveal into an original creator brief.",
+    "expected_skill": "orchestor-ad-reverse-engineer"
+  },
+  {
+    "prompt": "Give my ad a scorecard and tell me which problems to fix first.",
+    "expected_skill": "orchestor-ad-creative-review"
+  },
+  {
+    "prompt": "Batch generate these CSV rows as images. Quote before running.",
+    "expected_skill": "orchestor-batch-generate"
+  },
+  {
+    "prompt": "Render one clip for each JSON row, use 5 seconds: [{\"prompt\":\"Ocean mist rolls inland\",\"ref\":null,\"ratio\":\"16:9\",\"count\":1},{\"prompt\":\"Rain slides down a window\",\"ref\":null,\"ratio\":\"16:9\",\"count\":2}].",
+    "expected_skill": "orchestor-batch-generate"
+  },
+  {
+    "prompt": "添付 CSV の全行を画像にして、行 ID ごとの成果物とクレジットをマニフェストにまとめて。",
+    "expected_skill": "orchestor-batch-generate"
+  },
+  {
+    "prompt": "Btach gen these images from jobs.json. Give me the per-row manifest.",
+    "expected_skill": "orchestor-batch-generate"
+  },
+  {
+    "prompt": "Make a single image of a chair in a room.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Use this logo, product photo and #143854/#FFF2DE to make a YouTube and LinkedIn brand asset pack with profile graphics, banners, a pattern, a mockup and a product scene.",
+    "expected_skill": "orchestor-brand-asset-pack"
+  },
+  {
+    "prompt": "We need the same look on our channel header, profile photo and a background for announcements. Use the attached mark and cream and pine green palette.",
+    "expected_skill": "orchestor-brand-asset-pack"
+  },
+  {
+    "prompt": "添付ロゴと紺色、白を使って、SNS のアイコンとバナー、背景素材を揃えて。",
+    "expected_skill": "orchestor-brand-asset-pack"
+  },
+  {
+    "prompt": "Make a brnad aset pack for YouTube from this logo using orange and cream.",
+    "expected_skill": "orchestor-brand-asset-pack"
+  },
+  {
+    "prompt": "Create a marketplace listing gallery for this one SKU with a white main image and lifestyle shots.",
+    "expected_skill": "orchestor-ecommerce-image-set"
+  },
+  {
+    "prompt": "Burn the English captions into this 20-second Short. Keep the speech and framing.",
+    "expected_skill": "orchestor-captions"
+  },
+  {
+    "prompt": "Give my editor a timed text file they can turn on and off for this recorded interview.",
+    "expected_skill": "orchestor-captions"
+  },
+  {
+    "prompt": "この動画の日本語字幕を作ってください。焼き込みは不要です。",
+    "expected_skill": "orchestor-captions"
+  },
+  {
+    "prompt": "Add captons to this Reel, readable on a phone.",
+    "expected_skill": "orchestor-captions"
+  },
+  {
+    "prompt": "Replace the spoken English in this video with lip-synced French speech.",
+    "expected_skill": "orchestor-video-dubbing"
+  },
+  {
+    "prompt": "Make a transparent 2K PNG from this portrait and keep the hair intact. The workspace exposes the upscale_image MCP tool.",
+    "expected_skill": "orchestor-image-upscale-cutout"
+  },
+  {
+    "prompt": "The shop needs these shoes on arbitrary colored backgrounds. Clean around the laces.",
+    "expected_skill": "orchestor-image-upscale-cutout"
+  },
+  {
+    "prompt": "写真の背景を消して、髪の毛を残した透過 PNG にして。",
+    "expected_skill": "orchestor-image-upscale-cutout"
+  },
+  {
+    "prompt": "Cutot the background from this mug and make a transparent PNG.",
+    "expected_skill": "orchestor-image-upscale-cutout"
+  },
+  {
+    "prompt": "Upscale this MP4 and trim its first second.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Make a 6-second seamless landing page hero loop from this bottle photo. The headline is on the left.",
+    "expected_skill": "orchestor-landing-hero-video"
+  },
+  {
+    "prompt": "Our homepage needs a nearly still moving background. Show this lamp to the right of the page copy.",
+    "expected_skill": "orchestor-landing-hero-video"
+  },
+  {
+    "prompt": "商品写真を使って、見出しを左に置けるサイトのヒーロー動画とポスター画像を作って。",
+    "expected_skill": "orchestor-landing-hero-video"
+  },
+  {
+    "prompt": "Make a landng hero vid for the web page from this product photo. It needs to loop.",
+    "expected_skill": "orchestor-landing-hero-video"
+  },
+  {
+    "prompt": "Make a 15-second video ad with a benefit hook and a shop-now CTA from this product photo.",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "Compare 3 image models on 'A cobalt ceramic mug on pale linen' at 1:1. I care most about the handle shape.",
+    "expected_skill": "orchestor-model-comparison"
+  },
+  {
+    "prompt": "Which renderer handles a slow push-in on this photo best? Make the same 5-second shot across models.",
+    "expected_skill": "orchestor-model-comparison"
+  },
+  {
+    "prompt": "同じプロンプト「白い棚の青い花瓶」で画像モデルを 3 つ比較して。正方形でお願いします。",
+    "expected_skill": "orchestor-model-comparison"
+  },
+  {
+    "prompt": "Do a modle comparsion for this still: 'A brass desk lamp on an oak table'.",
+    "expected_skill": "orchestor-model-comparison"
+  },
+  {
+    "prompt": "Generate one square image of a red cube on a white background.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Improve this image prompt: 'Nice coffee cup in sunlight'. Give me two alternatives.",
+    "expected_skill": "orchestor-prompt-improve"
+  },
+  {
+    "prompt": "This result looks flat. The prompt was 'A green glass vase by a window'. Help me get a better prompt.",
+    "expected_skill": "orchestor-prompt-improve"
+  },
+  {
+    "prompt": "「電車が駅に入る」という動画プロンプトを改善して。生成は不要です。",
+    "expected_skill": "orchestor-prompt-improve"
+  },
+  {
+    "prompt": "Rewrite 'A cobalt mug on a counter' into two square image prompts and test each once. Quote the cost first.",
+    "expected_skill": "orchestor-prompt-improve"
+  },
+  {
+    "prompt": "Generate a square image of a red kite over a beach.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Animate these two panels into one video. Keep the courier, jacket and bicycle continuous across the match cut.",
+    "expected_skill": "orchestor-storyboard-to-video"
+  },
+  {
+    "prompt": "Panel 1: a ceramic bowl on a table. Panel 2: a closer view as a hand sets a pear into the same bowl. Make these a single 10-second cut.",
+    "expected_skill": "orchestor-storyboard-to-video"
+  },
+  {
+    "prompt": "この絵コンテを 9:16 の動画にしてください。全カットで同じ衣装にしてください。",
+    "expected_skill": "orchestor-storyboard-to-video"
+  },
+  {
+    "prompt": "Turn my storybord panels into a video with one dissolve and the supplied audio.",
+    "expected_skill": "orchestor-storyboard-to-video"
+  },
+  {
+    "prompt": "Join these already-rendered MP4 clips in order and mix my soundtrack.",
+    "expected_skill": "orchestor-video-timeline"
+  },
+  {
+    "prompt": "Remix this trending Reel on our mascot and deliver a finished vertical clip.",
+    "expected_skill": "orchestor-trend-remix"
+  },
+  {
+    "prompt": "Put the motion from this licensed viral short onto our character, then add subtitles.",
+    "expected_skill": "orchestor-trend-remix"
+  },
+  {
+    "prompt": "この流行リールの動きを自社マスコットに移して縦型動画にして。",
+    "expected_skill": "orchestor-trend-remix"
+  },
+  {
+    "prompt": "Replace the dancer in this licensed trend with my original character and add our music.",
+    "expected_skill": "orchestor-trend-remix"
+  },
+  {
+    "prompt": "Only show me the current restyle presets.",
+    "expected_skill": "orchestor-video-remix"
+  },
+  {
+    "prompt": "Record this English script in a warm voice for a 30-second clip and give me one WAV.",
+    "expected_skill": "orchestor-voiceover"
+  },
+  {
+    "prompt": "Read these two paragraphs aloud and let the editor replace them independently.",
+    "expected_skill": "orchestor-voiceover"
+  },
+  {
+    "prompt": "この台本で、20 秒の動画に合わせた日本語ナレーションを作ってください。",
+    "expected_skill": "orchestor-voiceover"
+  },
+  {
+    "prompt": "Make a voicover from this script. Keep all the brand names exactly as written.",
+    "expected_skill": "orchestor-voiceover"
+  },
+  {
+    "prompt": "Turn this voice memo into text.",
+    "expected_skill": "orchestor-text-to-speech"
   }
 ]

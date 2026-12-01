@@ -114,23 +114,4 @@ Use `orchestor-video-edit` for existing video edits, enhancement, and talking av
 | `topaz-sdr-to-hdr` | Convert SDR to HDR | source video. 1–60 s | Rate unlisted |
 | `ltx-2.5-hdr` | Convert to HDR | source video. 1–60 s | Rate unlisted |
 
-### Unavailable routes
-
-| Model ID | Use | Key capabilities and limits | Pricing |
-| --- | --- | --- | --- |
-| `higgsfield-genjutsu` | Unavailable | No provider candidate listed | Rate unlisted |
-| `higgsfield-genjutsu-object-swap` | Unavailable | No provider candidate listed | Rate unlisted |
-| `higgsfield-genjutsu-light` | Unavailable | No provider candidate listed | Rate unlisted |
-| `higgsfield-genjutsu-light-object-swap` | Unavailable | No provider candidate listed | Rate unlisted |
-| `kling-o1-video` | Unavailable | Absent from provider discovery | Rate unlisted |
-| `gemini-omni-flash-1-2-edit` | Unavailable | Edit route disabled | Rate unlisted |
-| `seedance-2.5-edit` | Unavailable | Source-video editing route unconfirmed | Rate unlisted |
-| `wand-vega-1.0-lite` | Unavailable | No provider candidate listed | Rate unlisted |
-| `wand-vega-1.0-pro` | Unavailable | No provider candidate listed | Rate unlisted |
-| `wand-vega-1.5-pro` | Unavailable | No provider candidate listed | Rate unlisted |
-| `mingmou-1` | Unavailable | No provider candidate listed | Rate unlisted |
-| `hailuo-h3-regen` | Unavailable | No provider candidate listed | Rate unlisted |
-| `higgsfield-cinema-studio-4` | Unavailable | Provider configuration missing | Rate unlisted |
-| `wan-2.2-speech-to-video` | Unavailable | No provider candidate listed | Rate unlisted |
-| `veed-dubbing` | Unavailable | No provider candidate listed | Rate unlisted |
-| `orchestor/wand` | Unavailable | No provider candidate listed | Rate unlisted |
+Models whose catalog constraints start with `Unavailable` are left out; check `orc video models list --json` for the current state.

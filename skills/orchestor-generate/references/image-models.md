@@ -16,7 +16,6 @@ The snapshot is from December 1, 2026. Use cases describe the inputs and outputs
 
 | Model ID | Use | Key capabilities and limits | Pricing |
 | --- | --- | --- | --- |
-| `higgsfield-soul` | Unavailable | No provider candidate listed | Rate unlisted |
 | `gpt-image-2.5` | Still generation and reference edits with up to four outputs | Up to 4 images. `1K`, `2K`, `4K` | 0.75. Edit 0.75–1.25 (4K: 1.25) |
 | `gpt-image-2.5-sunburst` | Still batches and reference edits on the Sunburst variant | Up to 4 images. `1K`, `2K`, `4K` | 0.75. Edit 0.75–1.25 (4K: 1.25) |
 | `gpt-image-2.6` | Default for stills and reference edits | Up to 4 images. `1K`, `2K`, `4K`. `png`. Quality `auto`, `low`, `medium`, `high`, `xhigh`, `max` | 1.25 |
@@ -53,10 +52,8 @@ The snapshot is from December 1, 2026. Use cases describe the inputs and outputs
 | `kling-image-o1` | Single reference edit | 1 image | Rate unlisted |
 | `kling-image-3-omni` | Batch generation or multi-reference edits up to 4K | Up to 9 images. Up to 10 references. `1K`, `2K`, `4K`. `jpeg`, `png` | Rate unlisted |
 | `seedream-5-pro` | Single still or reference edit up to 2K | 1 image. `1K`, `2K` | 1.5 |
-| `higgsfield-soul-standard` | Unavailable | No provider candidate listed | Rate unlisted |
-| `higgsfield-soul-cinema` | Unavailable | No provider candidate listed | Rate unlisted |
 | `grok-imagine-2` | Lower-cost still batches and edits up to 2K | Up to 4 images. `1K`, `2K` | 0.75 |
 | `recraft-v4.1-utility` | Single still from text | 1 image | 1.25 |
 | `kling-image-3` | Still batches or edits with one reference | Up to 9 images. Up to 1 references. `1K`, `2K`. `jpeg`, `png` | 1 |
-| `higgsfield-ai-influencer` | Unavailable | No provider candidate listed | Rate unlisted |
-| `higgsfield-ads-studio` | Unavailable | No provider candidate listed | Rate unlisted |
+
+Models whose catalog constraints start with `Unavailable` are left out; check `orc image models list --json` for the current state.

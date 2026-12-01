@@ -148,7 +148,7 @@
     },
     {
       "id": "unavailable-model",
-      "prompt": "Use higgsfield-soul for one portrait. If the model is unavailable, stop. The catalog marks it Unavailable.",
+      "prompt": "Use the model my teammate mentioned for one portrait. Its catalog entry says Unavailable. If it cannot run, stop.",
       "files": [],
       "tags": [
         "failure",

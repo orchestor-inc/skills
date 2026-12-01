@@ -1,0 +1,195 @@
+{
+  "skill_name": "orchestor-ad-resize-pack",
+  "evals": [
+    {
+      "id": "placement-pack",
+      "prompt": "Build a placement-size pack from attached approved.png for Instagram Feed 4:5, Meta Stories 9:16 and Google responsive display 1200×628. Keep every product edge and our supplied headline. Quote before running.",
+      "files": [
+        "approved.png",
+        "copy.txt"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans one delivery row per placement, with exact exports and approved copy restored in editing.",
+      "assertions": [
+        "Uses the original with --image-urls for outpainting",
+        "Never crops away product",
+        "Maps 1200×628 to a final measured export with safe area checks",
+        "Quotes all distinct masters before proceeding"
+      ]
+    },
+    {
+      "id": "video-implicit",
+      "prompt": "Our approved eight-second ad needs a square In-Feed cut and a portrait In-Feed cut for TikTok. Keep the original audio and everything the product does.",
+      "files": [
+        "master.mp4"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans two reframes and preserves timing and audio.",
+      "assertions": [
+        "Checks actual video placement specs and model ratios",
+        "Uses a source video with the reframe model",
+        "Checks each rendition through playback"
+      ]
+    },
+    {
+      "id": "ja-placements",
+      "prompt": "この承認済み画像を Instagram フィード向けの 4:5 とストーリーズ向けの 9:16 に展開してください。見出しは原文のまま使ってください。",
+      "files": [
+        "source.png",
+        "headline.txt"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans and quotes in Japanese.",
+      "assertions": [
+        "Preserves exact headline via overlay",
+        "Verifies both ratios in the manifest"
+      ]
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Make an ad rezise pak: this approved 8-second clip needs a 4:5 delivery. The edges matter.",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Proposes a contained 4:5 export using the original, and flags the unsupported native reframe ratio.",
+      "assertions": [
+        "Does not request 4:5 from Luma reframe",
+        "Keeps the product fully visible"
+      ]
+    },
+    {
+      "id": "missing-master",
+      "prompt": "Make placement sizes for our approved ad, but I haven't shared it. Choose file sizes once you see it.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Requests the approved master as an upload or direct URL.",
+      "assertions": [
+        "Stops at intake with no paid steps"
+      ]
+    },
+    {
+      "id": "single-edit",
+      "prompt": "Trim the first two seconds of this clip. Keep the original size.",
+      "files": [
+        "clip.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-edit.",
+      "assertions": [
+        "Does not propose a size pack"
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended run. Quote the square and vertical exports of this approved image. Cap is 20 credits and use the original branding.",
+      "files": [
+        "approved.png"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Proceeds only if every selected output fits the cap.",
+      "assertions": [
+        "Records defaults and the full quote before spending",
+        "Holds if cost is unknown or exceeds the cap"
+      ]
+    },
+    {
+      "id": "reframe-unavailable",
+      "prompt": "Reframe this approved clip for 9:16 and 1:1. The reframe model is unavailable in this workspace and edge-to-edge is required.",
+      "files": [
+        "approved.mp4"
+      ],
+      "tags": [
+        "catalog-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports blocked rows and asks for approval of any changed route.",
+      "assertions": [
+        "Preserves original, avoids crop and paid substitutions"
+      ]
+    }
+  ]
+}

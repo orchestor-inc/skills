@@ -1,0 +1,186 @@
+{
+  "skill_name": "orchestor-article-cover-image",
+  "evals": [
+    {
+      "id": "cover-explicit",
+      "prompt": "Create an article cover for “How urban trees cool city streets.” The article explains shade and evaporation. Give me the standard cover set. Quote first.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Present distinct metaphor, literal, and abstract concepts before quoting the selected cover set.",
+      "assertions": [
+        "Plan 16:9, approximately 1.91:1 Open Graph, and square exports with one focal subject readable at thumbnail size.",
+        "Keep generated art text-free by default and provide alt text based on inspected exports.",
+        "Quote the source render and any paid adaptations together."
+      ]
+    },
+    {
+      "id": "cover-implicit",
+      "prompt": "I need the image above this essay and the matching preview when people share it. It is about decluttering a home office.",
+      "files": [
+        "essay.md"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan three concepts and one set of responsive exports.",
+      "assertions": [
+        "Use a shared master and crop safely or quote any needed separate generation."
+      ]
+    },
+    {
+      "id": "cover-ja",
+      "prompt": "「夜間の停電に備える」の記事に、比喩・題材そのもの・抽象表現の表紙案を。OG 画像と正方形も欲しい。",
+      "files": [
+        "summary.md"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Present three treatments, quote the selected set, and plan Japanese alt text.",
+      "assertions": [
+        "Include the 16:9 article cover alongside the OG and square versions."
+      ]
+    },
+    {
+      "id": "cover-typo",
+      "prompt": "Make an artcle covr for my post “What a seed library does.” Quote before making it.",
+      "files": [],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize an article cover and respond with three distinct visual concepts.",
+      "assertions": [
+        "Plan a text-free export set and check the intended crops at small size."
+      ]
+    },
+    {
+      "id": "cover-missing-topic",
+      "prompt": "Give me an article header and OG image. I have not shared the article yet.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the title, summary, or article and stop at intake.",
+      "assertions": [
+        "Avoid speculative article facts."
+      ]
+    },
+    {
+      "id": "cover-near-miss",
+      "prompt": "Make a YouTube thumbnail for my video about backyard gardening.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-youtube-thumbnail.",
+      "assertions": [
+        "Skip the article and OG export plan."
+      ]
+    },
+    {
+      "id": "cover-budget",
+      "prompt": "Unattended, 5 credits max. Article: Installing a rain barrel. Choose a cover concept for me. Supply the article, OG, and square versions. Use gpt-image-2.6. The catalog rate for these settings is 1.25 credits per image, including edits.",
+      "files": [],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "List three concepts, record the chosen treatment, and quote a crop-safe master within the cap.",
+      "assertions": [
+        "Keep derivative exports local when they pass QA and include finished-file alt text."
+      ]
+    },
+    {
+      "id": "cover-catalog-down",
+      "prompt": "Make an article cover titled “A Guide to Bike Lanes.” The catalog returned no usable price and we have no verified rate.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Keep the concept plan and stop at the missing price.",
+      "assertions": [
+        "Do not claim a quote or run generation without a verified rate."
+      ]
+    }
+  ]
+}

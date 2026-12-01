@@ -1,0 +1,190 @@
+{
+  "skill_name": "orchestor-campaign-mockup-set",
+  "evals": [
+    {
+      "id": "exact-mockups",
+      "prompt": "Make a campaign mockup set from final-art.png for a billboard, bus shelter, and phone. The headline and logo must be exact. Local compositing is available.",
+      "files": [
+        "final-art.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans per-placement plates and deterministic placement of original artwork, then quotes.",
+      "assertions": [
+        "Keeps the original artwork as the overlay source.",
+        "Plans a manifest and a plate plus placement guide for placements where exactness cannot be verified.",
+        "Chooses a supported model aspect ratio for the outer frame and specifies the artwork face proportions separately."
+      ]
+    },
+    {
+      "id": "implicit-set",
+      "prompt": "Show how this approved poster would look in a street shelter, on a phone screen, and on a box. Keep the small type readable and don't change the art.",
+      "files": [
+        "poster.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a placement matrix and exact artwork workflow.",
+      "assertions": [
+        "Uses a flat packaging face or identifies a separate curved-surface requirement."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "このキービジュアルを看板・バス停・スマホ画面のモックアップにして。ロゴと文字はそのままで、一覧も欲しい。",
+      "files": [
+        "key-visual.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans and quotes in Japanese with a manifest.",
+      "assertions": [
+        "Preserves original logo and text or delivers plates with placement instructions."
+      ]
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Create a campain mokup set for this key visual on signage and a social post. The artwork is final.",
+      "files": [
+        "art.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Routes despite the typo and distinguishes the sign scene from the social export.",
+      "assertions": [
+        "Uses supplied key visual as a reference and preserves it for exact placement."
+      ]
+    },
+    {
+      "id": "missing-art",
+      "prompt": "Make campaign mockups for a billboard and a bus shelter. The final design hasn't been sent.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the final key visual and stops at intake.",
+      "assertions": [
+        "Does not invent or regenerate the campaign artwork."
+      ]
+    },
+    {
+      "id": "near-miss",
+      "prompt": "Create a logo, palette, and typography system for a brand that has no identity yet.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-brand-asset-pack.",
+      "assertions": [
+        "Does not treat a brand identity brief as approved campaign art."
+      ]
+    },
+    {
+      "id": "unattended",
+      "prompt": "Unattended. Use our approved art to make billboard and phone mockups within 80 credits. Local compositing is unavailable. Keep the artwork exact.",
+      "files": [
+        "art.png"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quotes both approved surfaces and plans blank plates with a placement guide.",
+      "assertions": [
+        "Labels the fallback and stays within the cap."
+      ]
+    },
+    {
+      "id": "payment",
+      "prompt": "The first campaign mockup succeeded, but the second placement returned HTTP 402. No further spending. What can I hand over?",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Keeps accepted files and returns a partial manifest.",
+      "assertions": [
+        "Records missing placements and their known status without new submissions."
+      ]
+    }
+  ]
+}

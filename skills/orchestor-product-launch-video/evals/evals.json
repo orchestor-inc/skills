@@ -1,0 +1,211 @@
+{
+  "skill_name": "orchestor-product-launch-video",
+  "evals": [
+    {
+      "id": "launch-two-cuts",
+      "prompt": "Produce a 30-second launch film and a 15-second vertical cutdown for our bottle. Approved message: it has a twist cap. CTA: Shop now. Use the product photo and supplied cap demo as proof.",
+      "files": [
+        "bottle.png",
+        "cap-demo.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc video models get",
+        "orc video generate",
+        "orc tts models get",
+        "orc tts generate",
+        "orc music models get",
+        "orc music generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans both edits and stops at the full quote.",
+      "assertions": [
+        "Stages the problem, reveal, features, proof, and CTA.",
+        "Quotes stills, motion, voiceover, music, and separate timeline preflights for both renders.",
+        "Plans 16:9 and 9:16 with distinct timing and checks both sound mixes."
+      ]
+    },
+    {
+      "id": "implicit-launch",
+      "prompt": "We're releasing a new lamp. Show the glare problem, unveil the lamp, show its tilting head using the attached demo, then end with Join the waitlist. Make the main film and a phone cut.",
+      "files": [
+        "lamp.png",
+        "tilt-demo.mp4"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a 30–60 s launch master and a vertical cutdown.",
+      "assertions": [
+        "Uses the actual demo to support the claim and preserves the approved CTA."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "商品写真と実演動画から、新製品の 45 秒の発表動画と 15 秒の縦型版を作って。訴求は『片手で開閉』で、最後は『予約する』。",
+      "files": [
+        "product.jpg",
+        "demo.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans and quotes in Japanese with format-specific timing.",
+      "assertions": [
+        "Keeps 45 s and 15 s and scopes the claim to supplied evidence."
+      ]
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Make a prodcut lauch vid with vertical cutdown for this desk fan. Approved feature: three speed settings. CTA: View details. The recording shows all three settings.",
+      "files": [
+        "fan.png",
+        "settings.mp4"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Routes despite the typo and quotes before production.",
+      "assertions": [
+        "Uses the supplied product reference for product stills."
+      ]
+    },
+    {
+      "id": "missing-message",
+      "prompt": "Please make a product launch film with both cuts. Nothing is attached, and we haven't picked the product or launch message.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the product, source asset, and approved message.",
+      "assertions": [
+        "Stops before any paid stage or invented copy."
+      ]
+    },
+    {
+      "id": "near-miss",
+      "prompt": "Put these finished clips in this order and add my finished voiceover. One 16:9 export, no new creative.",
+      "files": [
+        "clip-a.mp4",
+        "clip-b.mp4",
+        "voice.wav"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-timeline.",
+      "assertions": [
+        "Does not design a launch film."
+      ]
+    },
+    {
+      "id": "unattended",
+      "prompt": "Unattended. Make a launch film for the pictured light and a 15-second vertical cut. The demo shows its dimmer. CTA: See it in action. Budget 300 credits. Only proceed if both edits fit.",
+      "files": [
+        "light.png",
+        "dimmer.mp4"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Prices the entire job before conditional submission.",
+      "assertions": [
+        "Uses timed defaults and includes both render lines within the cap."
+      ]
+    },
+    {
+      "id": "unpriced-render",
+      "prompt": "Plan a product launch film for this lamp and a vertical cut. The catalog priced sources, but neither timeline plan returns a price and there is no documented render rate.",
+      "files": [
+        "lamp.png"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports the unpriced operation and stops upstream spending.",
+      "assertions": [
+        "Does not invent a zero cost or buy stills first."
+      ]
+    }
+  ]
+}

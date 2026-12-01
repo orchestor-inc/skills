@@ -1,0 +1,10 @@
+{
+  "audio": { "mode": "silence", "duration_seconds": 15 },
+  "video": [
+    { "source_url": "https://example.com/puzzle-capture.mp4", "source_in": 1, "start": 0, "duration": 3, "fit": "contain" },
+    { "source_url": "https://example.com/puzzle-capture.mp4", "source_in": 4, "start": 3, "duration": 6, "fit": "contain" },
+    { "source_url": "https://example.com/puzzle-capture.mp4", "source_in": 10, "start": 9, "duration": 3, "fit": "contain" },
+    { "source_url": "https://example.com/puzzle-end-card-portrait.png", "start": 12, "duration": 3, "fit": "contain" }
+  ],
+  "output": { "width": 1080, "height": 1920, "fps": 30, "format": "mp4" }
+}

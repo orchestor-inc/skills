@@ -686,5 +686,281 @@
   {
     "prompt": "Turn this voice memo into text.",
     "expected_skill": "orchestor-text-to-speech"
+  },
+  {
+    "prompt": "Localize our approved 15-second English presenter ad for France and Japan. Deliver translated headline/CTA files, a dubbed cut, and captions for each market. We have speaker consent for lip sync. Quote before starting.",
+    "expected_skill": "orchestor-ad-localization"
+  },
+  {
+    "prompt": "This still ad is going to Mexico and Spain. The packaging and the USD price are fixed. Send the words our designer should place.",
+    "expected_skill": "orchestor-ad-localization"
+  },
+  {
+    "prompt": "英語の広告動画を日本向けにしてください。ナレーション原稿、日本語音声、字幕が必要です。人物の口元は映りません。",
+    "expected_skill": "orchestor-ad-localization"
+  },
+  {
+    "prompt": "Can you lokalize this ad for Brazil? Send overlay copy and a separate local casting still. No audio.",
+    "expected_skill": "orchestor-ad-localization"
+  },
+  {
+    "prompt": "Dub this interview into Korean and leave the visuals alone.",
+    "expected_skill": "orchestor-video-dubbing"
+  },
+  {
+    "prompt": "Translate this restaurant menu for the kitchen staff.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Build a placement-size pack from attached approved.png for Instagram Feed 4:5, Meta Stories 9:16 and Google responsive display 1200×628. Keep every product edge and our supplied headline. Quote before running.",
+    "expected_skill": "orchestor-ad-resize-pack"
+  },
+  {
+    "prompt": "Our approved eight-second ad needs a square In-Feed cut and a portrait In-Feed cut for TikTok. Keep the original audio and everything the product does.",
+    "expected_skill": "orchestor-ad-resize-pack"
+  },
+  {
+    "prompt": "この承認済み画像を Instagram フィード向けの 4:5 とストーリーズ向けの 9:16 に展開してください。見出しは原文のまま使ってください。",
+    "expected_skill": "orchestor-ad-resize-pack"
+  },
+  {
+    "prompt": "Make an ad rezise pak: this approved 8-second clip needs a 4:5 delivery. The edges matter.",
+    "expected_skill": "orchestor-ad-resize-pack"
+  },
+  {
+    "prompt": "Trim the first two seconds from this ad and keep its original aspect ratio.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "What are standard paper sizes for an office printer?",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Create an article cover for “How urban trees cool city streets.” The article explains shade and evaporation. Give me the standard cover set. Quote first.",
+    "expected_skill": "orchestor-article-cover-image"
+  },
+  {
+    "prompt": "I need the image above this essay and the matching preview when people share it. It is about decluttering a home office.",
+    "expected_skill": "orchestor-article-cover-image"
+  },
+  {
+    "prompt": "「夜間の停電に備える」の記事に、比喩・題材そのもの・抽象表現の表紙案を。OG 画像と正方形も欲しい。",
+    "expected_skill": "orchestor-article-cover-image"
+  },
+  {
+    "prompt": "Make an artcle covr for my post “What a seed library does.” Quote before making it.",
+    "expected_skill": "orchestor-article-cover-image"
+  },
+  {
+    "prompt": "Make a YouTube thumbnail for my video about backyard gardening.",
+    "expected_skill": "orchestor-youtube-thumbnail"
+  },
+  {
+    "prompt": "Create a thumbnail for my YouTube video about composting.",
+    "expected_skill": "orchestor-youtube-thumbnail"
+  },
+  {
+    "prompt": "Make a campaign mockup set from final-art.png for a billboard, bus shelter, and phone. The headline and logo must be exact. Local compositing is available.",
+    "expected_skill": "orchestor-campaign-mockup-set"
+  },
+  {
+    "prompt": "Show how this approved poster would look in a street shelter, on a phone screen, and on a box. Keep the small type readable and don't change the art.",
+    "expected_skill": "orchestor-campaign-mockup-set"
+  },
+  {
+    "prompt": "このキービジュアルを看板・バス停・スマホ画面のモックアップにして。ロゴと文字はそのままで、一覧も欲しい。",
+    "expected_skill": "orchestor-campaign-mockup-set"
+  },
+  {
+    "prompt": "Create a campain mokup set for this key visual on signage and a social post. The artwork is final.",
+    "expected_skill": "orchestor-campaign-mockup-set"
+  },
+  {
+    "prompt": "Create a logo, palette, and typography system for an entirely new brand.",
+    "expected_skill": "orchestor-brand-asset-pack"
+  },
+  {
+    "prompt": "Make marketplace listing photos from this product photo.",
+    "expected_skill": "orchestor-ecommerce-image-set"
+  },
+  {
+    "prompt": "Use these two fictional character portraits to make a reusable character identity kit with a turnaround, expressions, and outfits.",
+    "expected_skill": "orchestor-character-identity-kit"
+  },
+  {
+    "prompt": "Fictional courier with a white forelock, scar on their left cheek, and a navy work jacket. Give my animators a reusable lineup and a few expressions and outfits.",
+    "expected_skill": "orchestor-character-identity-kit"
+  },
+  {
+    "prompt": "この架空キャラの画像 1 枚から、正面・側面・背面と表情・衣装の設定資料を作って。次の動画で使う画像も指定して。",
+    "expected_skill": "orchestor-character-identity-kit"
+  },
+  {
+    "prompt": "Make a charcter identty kit for an original mascot: a blue fox with a gold left ear. Include front, side and back views, expressions and outfits.",
+    "expected_skill": "orchestor-character-identity-kit"
+  },
+  {
+    "prompt": "Animate this illustrated detective in one five-second clip.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Make this headshot deliver the approved voiceover on camera.",
+    "expected_skill": "orchestor-talking-avatar"
+  },
+  {
+    "prompt": "Make two 15-second UA concepts, a fail/recovery and a power-up payoff, in 9:16 and 1:1. The supplied game captures show both mechanics. Include captions and an end card. Quote before producing.",
+    "expected_skill": "orchestor-game-ua-ad"
+  },
+  {
+    "prompt": "Turn this puzzle clip into an install ad. Let viewers notice the move before we reveal it.",
+    "expected_skill": "orchestor-game-ua-ad"
+  },
+  {
+    "prompt": "添付のプレイ映像からゲームのインストール広告を作ってください。9:16 と 1:1 で、字幕とエンドカードを付けてください。",
+    "expected_skill": "orchestor-game-ua-ad"
+  },
+  {
+    "prompt": "Need a game UA add for our store title, 15s, show the real boss fight from this clip, vertical only.",
+    "expected_skill": "orchestor-game-ua-ad"
+  },
+  {
+    "prompt": "Generate an original fantasy arena still for our game concept mood board.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Recommend puzzle games that run offline.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Make a 16:9 music video for my 18-second original song. Quote the complete job first.",
+    "expected_skill": "orchestor-music-video"
+  },
+  {
+    "prompt": "Make a short film whose visuals follow the sections of a new instrumental song. Generate the song too. Quote first.",
+    "expected_skill": "orchestor-music-video"
+  },
+  {
+    "prompt": "自作曲に合わせてミュージックビデオを作って。先に全工程の見積もりを出して。",
+    "expected_skill": "orchestor-music-video"
+  },
+  {
+    "prompt": "Make a musc vid from my licensed song. Quote first.",
+    "expected_skill": "orchestor-music-video"
+  },
+  {
+    "prompt": "Generate only an instrumental music bed for my slideshow.",
+    "expected_skill": "orchestor-background-music"
+  },
+  {
+    "prompt": "Illustrate this four-page children's story with the same fox on every page, and make a narrated slideshow. Quote first.",
+    "expected_skill": "orchestor-picture-story"
+  },
+  {
+    "prompt": "Turn this brand origin story into six square illustrations in reading order. Quote before making them.",
+    "expected_skill": "orchestor-picture-story"
+  },
+  {
+    "prompt": "短い物語を 4 ページの絵本にして。同じ主人公で、まず見積もりを出して。",
+    "expected_skill": "orchestor-picture-story"
+  },
+  {
+    "prompt": "Make a piture story of this bedtime tale. Quote before spending.",
+    "expected_skill": "orchestor-picture-story"
+  },
+  {
+    "prompt": "Draw one standalone picture of a fox in a garden.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Recut this long podcast video into 3 portrait clips of 20–60 seconds with titles and captions. Quote first.",
+    "expected_skill": "orchestor-podcast-clip-recut"
+  },
+  {
+    "prompt": "Pull four self-contained social excerpts from my audio interview and give them captioned cover art videos. Quote first.",
+    "expected_skill": "orchestor-podcast-clip-recut"
+  },
+  {
+    "prompt": "対談動画から 3 本の縦型クリップを選び、字幕とタイトルを付けて。先に見積もって。",
+    "expected_skill": "orchestor-podcast-clip-recut"
+  },
+  {
+    "prompt": "Recutt this podcasst into three captioned Shorts. Quote first.",
+    "expected_skill": "orchestor-podcast-clip-recut"
+  },
+  {
+    "prompt": "Add captions to this one locked cut, exactly as edited.",
+    "expected_skill": "orchestor-captions"
+  },
+  {
+    "prompt": "Produce a 30-second launch film and a 15-second vertical cutdown for our bottle. Approved message: it has a twist cap. CTA: Shop now. Use the product photo and supplied cap demo as proof.",
+    "expected_skill": "orchestor-product-launch-video"
+  },
+  {
+    "prompt": "We're releasing a new lamp. Show the glare problem, unveil the lamp, show its tilting head using the attached demo, then end with Join the waitlist. Make the main film and a phone cut.",
+    "expected_skill": "orchestor-product-launch-video"
+  },
+  {
+    "prompt": "商品写真と実演動画から、新製品の 45 秒の発表動画と 15 秒の縦型版を作って。訴求は『片手で開閉』で、最後は『予約する』。",
+    "expected_skill": "orchestor-product-launch-video"
+  },
+  {
+    "prompt": "Make a prodcut lauch vid with vertical cutdown for this desk fan. Approved feature: three speed settings. CTA: View details. The recording shows all three settings.",
+    "expected_skill": "orchestor-product-launch-video"
+  },
+  {
+    "prompt": "Put these finished clips in order and add my recorded narration.",
+    "expected_skill": "orchestor-video-timeline"
+  },
+  {
+    "prompt": "Make a silent seamless looping hero for the product landing page.",
+    "expected_skill": "orchestor-landing-hero-video"
+  },
+  {
+    "prompt": "Build an Instagram carousel in six 4:5 slides explaining how to clean our blue travel mug. The brief gives approved steps and a CTA. Quote before creating anything.",
+    "expected_skill": "orchestor-social-carousel"
+  },
+  {
+    "prompt": "Can you turn our three interview-prep tips into a swipe-through LinkedIn post that ends by asking readers to save it?",
+    "expected_skill": "orchestor-social-carousel"
+  },
+  {
+    "prompt": "添付の手順を Instagram 用のカルーセル 7 枚にまとめて。画像と重ねる原稿をそれぞれ欲しい。",
+    "expected_skill": "orchestor-social-carousel"
+  },
+  {
+    "prompt": "Make a 5-slide carrusel about pantry basics for LinkedIn, with a checklist CTA.",
+    "expected_skill": "orchestor-social-carousel"
+  },
+  {
+    "prompt": "Create a 15-second vertical video from these clips for Instagram.",
+    "expected_skill": "orchestor-social-vertical-video"
+  },
+  {
+    "prompt": "Turn these clips into a captioned 9:16 social video.",
+    "expected_skill": "orchestor-social-vertical-video"
+  },
+  {
+    "prompt": "Create virtual try-on stills for this jacket on the model in the second image. The model consented to this edit. Use a front studio shot and a three-quarter outdoor shot. Quote first.",
+    "expected_skill": "orchestor-virtual-try-on"
+  },
+  {
+    "prompt": "Show how this striped scarf sits around someone’s neck. I have no portrait, so make a synthetic model. Give me a front view and a side view.",
+    "expected_skill": "orchestor-virtual-try-on"
+  },
+  {
+    "prompt": "添付の眼鏡を、着用加工に同意したモデルの写真に合わせて。正面と斜めの 2 枚が欲しい。",
+    "expected_skill": "orchestor-virtual-try-on"
+  },
+  {
+    "prompt": "Make a vritual tryon image of this sneaker on a synthetic wearer, with a second pose.",
+    "expected_skill": "orchestor-virtual-try-on"
+  },
+  {
+    "prompt": "Make a studio packshot of this jacket on a plain white background. No person.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Retouch the background of this jacket packshot without putting it on a person.",
+    "expected_skill": "orchestor-product-photoshoot"
   }
 ]

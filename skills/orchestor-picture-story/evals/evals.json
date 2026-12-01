@@ -1,0 +1,188 @@
+{
+  "skill_name": "orchestor-picture-story",
+  "evals": [
+    {
+      "id": "illustrated-pages",
+      "prompt": "Illustrate this four-page children's story with the same fox on every page, and make a narrated slideshow. Quote first.",
+      "files": [
+        "fox-story.txt"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc tts models get",
+        "orc tts generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote the sheet, four pages, four narration jobs and the slideshow together.",
+      "assertions": [
+        "Inspect a master character sheet and reuse its URL on every page with the fox. Measure each narration take."
+      ]
+    },
+    {
+      "id": "brand-story",
+      "prompt": "Turn this brand origin story into six square illustrations in reading order. Quote before making them.",
+      "files": [
+        "origin.md",
+        "product.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan six pages and a consistent reference sheet. Keep product appearance faithful to the photo.",
+      "assertions": [
+        "Plan six pages and a consistent reference sheet. Keep product appearance faithful to the photo."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "短い物語を 4 ページの絵本にして。同じ主人公で、まず見積もりを出して。",
+      "files": [
+        "story.txt"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese with the page breakdown and sheet-first plan.",
+      "assertions": [
+        "Reply in Japanese with the page breakdown and sheet-first plan."
+      ]
+    },
+    {
+      "id": "typo",
+      "prompt": "Make a piture story of this bedtime tale. Quote before spending.",
+      "files": [
+        "bedtime.txt"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan ordered illustrated pages and reusable character references.",
+      "assertions": [
+        "Plan ordered illustrated pages and reusable character references."
+      ]
+    },
+    {
+      "id": "missing-story",
+      "prompt": "Turn my story into a picture book.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc video trim",
+        "orc stt transcribe",
+        "orc timeline render",
+        "orc timeline compose"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the story before proposing pages or starting a generation.",
+      "assertions": [
+        "Ask for the story before proposing pages or starting a generation."
+      ]
+    },
+    {
+      "id": "one-illustration",
+      "prompt": "Draw one standalone picture of a fox in a garden.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route a single image to orchestor-generate.",
+      "assertions": [
+        "Route a single image to orchestor-generate."
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended, turn the attached story into four pages. Only proceed under 50 credits. Pages only.",
+      "files": [
+        "story.txt"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quote the character sheet and all four pages. Leave narration and video outside the requested job.",
+      "assertions": [
+        "Quote the character sheet and all four pages. Leave narration and video outside the requested job."
+      ]
+    },
+    {
+      "id": "model-unavailable",
+      "prompt": "Illustrate this story. The selected model's reference-image operation is unavailable and no compatible priced alternative is available.",
+      "files": [
+        "story.txt"
+      ],
+      "tags": [
+        "service-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Explain the missing reference operation and pause before generating the sheet.",
+      "assertions": [
+        "Explain the missing reference operation and pause before generating the sheet."
+      ]
+    }
+  ]
+}

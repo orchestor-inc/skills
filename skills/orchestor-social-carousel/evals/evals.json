@@ -1,0 +1,189 @@
+{
+  "skill_name": "orchestor-social-carousel",
+  "evals": [
+    {
+      "id": "carousel-explicit",
+      "prompt": "Build an Instagram carousel in six 4:5 slides explaining how to clean our blue travel mug. The brief gives approved steps and a CTA. Quote before creating anything.",
+      "files": [
+        "mug.jpg",
+        "brief.md"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Provide an ordered six-slide plan and a full quote before generation.",
+      "assertions": [
+        "Slide 01 hooks, slides 02 through 05 deliver value, and slide 06 has one approved CTA.",
+        "Repeat the same visual rules on every slide and reuse the approved first slide as a reference.",
+        "Carry the mug photo into any product slide and deliver clean art plus exact overlay copy mapped to slide IDs."
+      ]
+    },
+    {
+      "id": "carousel-implicit",
+      "prompt": "Can you turn our three interview-prep tips into a swipe-through LinkedIn post that ends by asking readers to save it?",
+      "files": [
+        "tips.md"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan five square slides with separately delivered overlay copy.",
+      "assertions": [
+        "Keep one idea per value slide and stable slide IDs."
+      ]
+    },
+    {
+      "id": "carousel-ja",
+      "prompt": "添付の手順を Instagram 用のカルーセル 7 枚にまとめて。画像と重ねる原稿をそれぞれ欲しい。",
+      "files": [
+        "guide.md"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan seven portrait slides and quote in Japanese.",
+      "assertions": [
+        "Keep all Japanese overlay copy paired with its slide filename and reserve a clean area in each image."
+      ]
+    },
+    {
+      "id": "carousel-typo",
+      "prompt": "Make a 5-slide carrusel about pantry basics for LinkedIn, with a checklist CTA.",
+      "files": [],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize carousel and model the hook, three value slides, and the CTA.",
+      "assertions": [
+        "Use a single ratio and include overlay placement and copy for each slide."
+      ]
+    },
+    {
+      "id": "carousel-missing-topic",
+      "prompt": "Make me a carousel for Instagram.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the topic or product and relevant source material.",
+      "assertions": [
+        "Stop at intake before catalog or generation work."
+      ]
+    },
+    {
+      "id": "carousel-near-miss",
+      "prompt": "Create a 15-second vertical video from these clips for Instagram.",
+      "files": [
+        "demo.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-social-vertical-video.",
+      "assertions": [
+        "Skip the still-slide plan."
+      ]
+    },
+    {
+      "id": "carousel-budget",
+      "prompt": "No questions, 10 credits max. Make a five-slide carousel about packing a carry-on, use your defaults. Use gpt-image-2.6. The catalog rate for these settings is 1.25 credits per image, including edits.",
+      "files": [],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Record platform, ratio, and style defaults, quote five images, and fit the cap.",
+      "assertions": [
+        "Preserve the first slide as the style reference within the quoted five-image count."
+      ]
+    },
+    {
+      "id": "carousel-402",
+      "prompt": "The workspace returned HTTP 402 when slide 03 was submitted, and we have no credits left. Here is the ledger for my six-slide carousel: 01 https://example.com/slide-01.png, 1.25 credits, passed. 02 https://example.com/slide-02.png, 1.25 credits, passed. 03 rejected before acceptance. 04–06 unsent. What can you deliver now?",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Return the links for slides 01 and 02 now. Mark 03 as rejected and 04–06 as unsent. Stop this run before another submission.",
+      "assertions": [
+        "Keep the deck order and report 2.5 known credits spent."
+      ]
+    }
+  ]
+}

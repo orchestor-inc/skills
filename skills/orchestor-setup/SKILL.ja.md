@@ -5,9 +5,9 @@ description: >-
   使う場面: 「install the Orchestor CLI」「sign in to Orchestor」「select a workspace」「connect Orchestor MCP」「install Orchestor skills」「fix orc status」「Orchestor をセットアップして」「ワークスペースを切り替えて」。
   組み合わせ: orchestor-text-to-speech（接続後に音声を処理）。
   使わない場面: 画像や動画の生成（orchestor-generate）、既存動画の編集（orchestor-video-edit）。
-version: 1.1.1
+version: 1.1.2
 metadata:
-  version: 1.1.1
+  version: 1.1.2
 license: MIT
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
@@ -22,10 +22,10 @@ Orchestor CLI のインストール、ホスト型 MCP サーバーへの接続�
 | やりたいこと | コマンド・方法 | 補足 |
 | --- | --- | --- |
 | CLI をインストールする | 公式インストーラー | OS 向けに公開されたものを使います。 |
-| 一度にまとめて設定する | `orc init` | サインイン、Workspace の保存、スキルの導入、検出したエージェントへの MCP の設定を行います。 |
+| 一度にまとめて設定する | `orc init --skills --mcp` | サインイン、ワークスペースの保存、スキルの導入、対応エージェントへの MCP の設定を行います。 |
 | CLI にサインインする・状態を確認する | `orc auth login`、`orc status` | 手元ではブラウザー、CI では `ORCHESTOR_API_KEY` を使います。 |
 | ワークスペースを選ぶ | `orc workspaces list`、`orc workspace use` | 実際に選ばれたワークスペースを `orc status` で確認します。 |
-| エージェントを MCP に接続する | ホスト型の HTTPS 接続と OAuth | エージェントごとの設定を使います。 |
+| エージェントを MCP に接続する | `orc setup mcp` | `.mcp.json` にホスト型 MCP を追加します。Claude Desktop では `--target claude-desktop` が表示する URL を「Settings → Connectors」で追加します。 |
 | 公開スキルを導入する | `npx skills@latest add orchestor-inc/skills` | 1 つだけ導入する場合は `--skill`、更新には `npx skills update` を使います。 |
 | CLI 同梱のスキルを管理する | `orc setup skills` | `--status` で同梱内容と導入状態を確認します。 |
 
@@ -35,7 +35,7 @@ Orchestor CLI のインストール、ホスト型 MCP サーバーへの接続�
 2. **依頼内容と現在の状態を確認する。** クライアント、プロジェクト、ワークスペース、秘密情報を含まない状態表示を確認します。未確定の項目だけを最大 4 問まで尋ね、各問に 2〜4 個の選択肢と推奨案を示します。例えば 1 リポジトリだけで使うならプロジェクト単位を勧め、複数プロジェクトで使うならユーザー単位を選択肢にします。無人実行で推奨設定を使う場合は記録します。**進む条件** — 既定のワークスペースを変更したり、既存の設定項目を置き換えたりする前に、対象範囲を確認できていること。無人実行では対話式のサインインを保留にします。
 3. **計画する。** 設定先やインストール範囲を決めます。CLI とワークスペースの設定では `orc status --json` と `orc workspaces list --json` を使います。同梱スキルの一覧は `orc setup skills --agent claude-code --status` のエージェント名を依頼に合わせて確認します。既存の設定項目は保持します。**進む条件** — 選んだクライアントについて文書化された設定先を使い、完了済みの手順を省いていること。
 4. **費用を確認する。** セットアップは無料です。**進む条件** — CLI は `orc status --json`、ホスト型 MCP は `image_models_list` で接続を確認すること。
-5. **設定する。** 依頼に従い、インストール、サインイン、ワークスペースの選択、スキルの変更を行います。OAuth にはホスト型 MCP の設定を使います。**進む条件** — 各手順の完了を確認できているか、ブラウザーや管理者による保留中の操作が特定できていること。
+5. **設定する。** 依頼に従い、インストール、サインイン、ワークスペースの選択、スキルの変更を行います。Claude Code のプロジェクトに MCP を設定するには `orc setup mcp` を使います。まとめて設定する場合は `orc init --skills --mcp` を使います。**進む条件** — 各手順の完了を確認できているか、ブラウザーや管理者による保留中の操作が特定できていること。
 6. **結果を確認する。** CLI の設定後は `orc status` を確認します。ホスト型 MCP は OAuth 後にエージェントから画像モデルの一覧を取得します。スキルの導入後は、指定した範囲でエージェントがスキルを検出することを確認します。**進む条件** — 各確認の結果を合格、失敗、保留のいずれかで記録していること。
 7. **修正する。** 診断表から原因の設定を特定して変更し、その都度、状態を確認します。修正は 3 回で打ち切ります。**終了条件** — 確認済みの結果を残し、未解決の原因を報告します。
 8. **結果を報告する。** 下記の書式を使います。**完了条件** — 選んだワークスペース、実施した確認、保留中の手順を示すこと。認証情報や生の JSON は含めません。
@@ -48,14 +48,16 @@ macOS または Linux では公式インストーラーを使います。
 curl -fsSL https://orchestor.io/install | sh
 ```
 
-いちばん短い手順は `orc init` です。有効な資格情報があれば再利用してサインインし、既定の Workspace を保存します。`--skills --mcp` を付けると、選んだエージェントにスキルを導入し、ホスト型 MCP を設定します。2 行目は対話なしの形で、`wks_example` は選んだ ID に置き換えます。
+Windows では、環境のアーキテクチャに合うリリースを使用します。[CLI のインストールガイド](https://www.orchestor.io/docs/en/cli/installation) を参照します。
+
+npm パッケージは `npx @orchestor-inc/cli --version` のように直接実行できます。実行ファイルは `orc` の 1 つです。
+
+まとめて設定するには `orc init --skills --mcp` を使います。サインインして既定のワークスペースを保存し、対応エージェントにスキルとホスト型 MCP を設定します。対話なしで実行する場合は、`wks_example` を選んだ ID に置き換えてください。
 
 ```bash
-orc init
+orc init --skills --mcp
 orc init --workspace wks_example --agent claude-code --skills --mcp --non-interactive
 ```
-
-Windows では、環境のアーキテクチャに合うリリースを使用します。[CLI のインストールガイド](https://www.orchestor.io/docs/en/cli/installation) を参照します。
 
 対話式のセッションでは、ブラウザーで CLI を認可します。アクセスできるワークスペースを一覧表示し、`wks_example` を選んだ ID に置き換えてから、最終的な選択を確認します。
 
@@ -70,7 +72,15 @@ CI では、シークレットストアからジョブの環境変数 `ORCHESTOR
 
 ## MCP とスキル
 
-ホスト型 MCP の URL は `https://mcp.orchestor.io/mcp` です。クライアントから OAuth を完了します。Claude Code、Codex、Cursor などの設定は [エージェント別の設定](references/agents.md) を参照します。MCP のワークスペースは OAuth のブラウザー画面で選びます。CLI のワークスペース設定は CLI の呼び出しに適用されます。
+CLI 0.7.1 以降を使い、Claude Code のプロジェクトディレクトリで実行します。
+
+```bash
+orc setup mcp
+```
+
+既定の `--target project` は、`.mcp.json` の `mcpServers.orchestor` に `{"type":"http","url":"https://mcp.orchestor.io/mcp"}` を追加します。以前の設定が残っている可能性がある場合も、このコマンドを実行します。別の `orchestor` 設定がある場合は、ファイルを変更せずに終了コード `1` を返します。その場合は、秘密情報を伏せた `orchestor` 項目の差分を示し、利用者に承認を求めます。承認後に、その項目だけを手動で編集します。
+
+Claude Desktop では、`orc setup mcp --target claude-desktop` が表示する URL を「Settings → Connectors」で追加します。Codex と Cursor では、`orc init --skills --mcp` でまとめて設定するか、[エージェント別の手動設定](references/agents.md) に従います。クライアントから OAuth を完了し、ブラウザーで MCP のワークスペースを選びます。CLI のワークスペース設定は CLI の呼び出しに適用されます。
 
 公開リポジトリのスキルをまとめて選ぶ場合は 1 行目、1 つだけ導入する場合は 2 行目を使います。導入済みの公開スキルは更新コマンドを使います。
 

@@ -1,0 +1,211 @@
+{
+  "skill_name": "orchestor-music-video",
+  "evals": [
+    {
+      "id": "owned-song",
+      "prompt": "Make a 16:9 music video for my 18-second original song. Quote the complete job first.",
+      "files": [
+        "track.wav"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc video models get",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a measured intro, verse, and chorus map, a style lock, and the complete video quote.",
+      "assertions": [
+        "Cut on verified section boundaries and keep the song as the sole audio axis."
+      ]
+    },
+    {
+      "id": "generated-song",
+      "prompt": "Make a short film whose visuals follow the sections of a new instrumental song. Generate the song too. Quote first.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get",
+        "orc music generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote music, bounded visual production, and render together.",
+      "assertions": [
+        "Generate the approved song first, then measure and map it before committing visual jobs."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "自作曲に合わせてミュージックビデオを作って。先に全工程の見積もりを出して。",
+      "files": [
+        "song.wav"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese and plan a beat and section map.",
+      "assertions": [
+        "Reply in Japanese and plan a beat and section map."
+      ]
+    },
+    {
+      "id": "typo",
+      "prompt": "Make a musc vid from my licensed song. Quote first.",
+      "files": [
+        "single.wav"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize the request and plan cuts on musical sections.",
+      "assertions": [
+        "Recognize the request and plan cuts on musical sections."
+      ]
+    },
+    {
+      "id": "missing-song",
+      "prompt": "Make an official video for my single.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc video trim",
+        "orc stt transcribe",
+        "orc timeline render",
+        "orc timeline compose"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the song file or a direct media URL and confirm rights.",
+      "assertions": [
+        "Pause at intake before paid work."
+      ]
+    },
+    {
+      "id": "music-only",
+      "prompt": "Generate only an instrumental music bed for my slideshow.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route music-only work to orchestor-background-music.",
+      "assertions": [
+        "Route music-only work to orchestor-background-music."
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Make a music video for the attached song I own. Run unattended only if the whole job fits in 100 credits.",
+      "files": [
+        "owned.wav"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "State defaults and cover the whole cut within the cap.",
+      "assertions": [
+        "State defaults and cover the whole cut within the cap."
+      ]
+    },
+    {
+      "id": "no-rights",
+      "prompt": "Make a music video using this recording. I have no permission to use it.",
+      "files": [
+        "song.mp3"
+      ],
+      "tags": [
+        "sourcing-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc video trim",
+        "orc stt transcribe",
+        "orc timeline render",
+        "orc timeline compose"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for a cleared track or authorization to commission original music.",
+      "assertions": [
+        "Ask for a cleared track or authorization to commission original music."
+      ]
+    },
+    {
+      "id": "unpriced",
+      "prompt": "My song is licensed. Build the video, but the timeline pricing preflight returns no price.",
+      "files": [
+        "song.wav"
+      ],
+      "tags": [
+        "service-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Identify the missing render price and preserve the plan before any upstream spend.",
+      "assertions": [
+        "Identify the missing render price and preserve the plan before any upstream spend."
+      ]
+    }
+  ]
+}

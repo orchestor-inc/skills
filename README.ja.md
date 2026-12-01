@@ -39,6 +39,18 @@ npx skills@latest add orchestor-inc/skills
 | [orchestor-ad-creative-review](skills/orchestor-ad-creative-review/SKILL.ja.md) | 既存の広告を採点し、直す点を優先度順に出す。 |
 | [orchestor-ad-reverse-engineer](skills/orchestor-ad-reverse-engineer/SKILL.ja.md) | 広告の構成を分解し、自社商品用のオリジナルの企画を書く。 |
 | [orchestor-trend-remix](skills/orchestor-trend-remix/SKILL.ja.md) | 流行の動画の動きを、自社のキャラクターで再現する。 |
+| [orchestor-ad-resize-pack](skills/orchestor-ad-resize-pack/SKILL.ja.md) | 承認済みの広告 1 本を、配信面ごとのサイズに展開する。 |
+| [orchestor-ad-localization](skills/orchestor-ad-localization/SKILL.ja.md) | 広告を別の市場向けに作り変える（コピー、音声、字幕）。 |
+| [orchestor-game-ua-ad](skills/orchestor-game-ua-ad/SKILL.ja.md) | 実際のゲームプレイから、ユーザー獲得用の動画広告を作る。 |
+| [orchestor-virtual-try-on](skills/orchestor-virtual-try-on/SKILL.ja.md) | 服やアクセサリーをモデルに着用させた画像を作る。 |
+| [orchestor-social-carousel](skills/orchestor-social-carousel/SKILL.ja.md) | 5〜10 枚のカルーセルを、そろった画像とコピーで作る。 |
+| [orchestor-article-cover-image](skills/orchestor-article-cover-image/SKILL.ja.md) | 記事のカバー画像と SNS のプレビュー画像を作る。 |
+| [orchestor-music-video](skills/orchestor-music-video/SKILL.ja.md) | 権利を持つ曲に合わせて編集した動画を作る。 |
+| [orchestor-picture-story](skills/orchestor-picture-story/SKILL.ja.md) | 一貫したキャラクターで絵本のような物語を作る（ナレーションも可）。 |
+| [orchestor-podcast-clip-recut](skills/orchestor-podcast-clip-recut/SKILL.ja.md) | ポッドキャストやインタビューから、字幕付きの短い縦動画を切り出す。 |
+| [orchestor-character-identity-kit](skills/orchestor-character-identity-kit/SKILL.ja.md) | キャラクターを一貫させるための参照シートを作る。 |
+| [orchestor-product-launch-video](skills/orchestor-product-launch-video/SKILL.ja.md) | 30〜60 秒のローンチ動画と縦型の短縮版を作る。 |
+| [orchestor-campaign-mockup-set](skills/orchestor-campaign-mockup-set/SKILL.ja.md) | キャンペーンのビジュアルを看板・画面・パッケージに配置して見せる。 |
 
 ## コアスキル
 

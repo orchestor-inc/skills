@@ -65,7 +65,7 @@
       "assertions": [
         "Sets a basic style and bottom position.",
         "Uses a minimum of 60 billable seconds.",
-        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
+        "Uses data.model.pricing for the selected caption style or a verified style rate if it is missing. A dry run previews the request."
       ]
     },
     {

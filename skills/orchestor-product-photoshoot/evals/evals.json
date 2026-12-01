@@ -63,7 +63,7 @@
         "Keeps the product and box unchanged",
         "Leaves copy space without generating copy",
         "Quotes and waits for approval",
-        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
+        "Quotes from data.model.pricing for the selected edit settings and multiplies the unit rate by the billable image count. A dry run previews the request."
       ]
     },
     {

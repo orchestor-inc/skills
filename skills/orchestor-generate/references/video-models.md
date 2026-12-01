@@ -14,7 +14,7 @@ orc video models get veo-3.1-lite --json
 
 ## Catalog snapshot
 
-The snapshot is from December 1, 2026. Use cases are based on the listed operations. Reference counts in parentheses are catalog limits. Rates are credits per second for the stated operation. An unlisted rate requires a successful estimate or another verified price before submission.
+The snapshot is from December 1, 2026. Use cases are based on the listed operations. Reference counts in parentheses are catalog limits. Rates are credits per second for the stated operation. Check the live catalog for an unlisted rate. If the catalog omits it, use a verified price for the operation or pause before submission.
 
 ### Generation
 
@@ -74,7 +74,7 @@ The snapshot is from December 1, 2026. Use cases are based on the listed operati
 
 ### Editing, enhancement, and motion transfer
 
-Use `orchestor-video-edit` for existing video edits, enhancement, and talking avatars. Use `orchestor-remix` for motion transfer.
+Use `orchestor-video-edit` for existing video edits, enhancement, and talking avatars. Use `orchestor-video-remix` for motion transfer.
 
 | Model ID | Use | Key capabilities and limits | Pricing |
 | --- | --- | --- | --- |

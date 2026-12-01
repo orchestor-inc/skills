@@ -11,7 +11,6 @@ Connect to `https://mcp.orchestor.io/mcp` over hosted HTTP. Complete OAuth in th
 | `orc image models list` / `orc image models get` | `image_models_list` / `image_models_get` |
 | `orc video models list` / `orc video models get` | `video_models_list` / `video_models_get` |
 | `orc image generate` / `orc video generate` | `generate_image` / `generate_video` |
-| `orc estimate` | `estimate` |
 | `orc jobs list` / `orc jobs status` | `jobs_list` / `jobs_status` |
 | `orc jobs result` / `orc jobs events` / `orc jobs cancel` | `jobs_result` / `jobs_events` / `jobs_cancel` |
 | Wait for a submitted job | `jobs_wait`, then `jobs_result` when complete |

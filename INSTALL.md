@@ -143,6 +143,37 @@ Ask your agent, “List the Orchestor image models available in my workspace.”
 
 Run `npx skills update` for skills installed through the skills installer. For a CLI bundle, update the CLI and rerun `orc setup skills`. For a manual install, refresh the checkout and replace the complete skill directory. Update a plugin through your agent.
 
+## Renamed skills
+
+| Previous name | New name |
+| --- | --- |
+| `orchestor-audio` | [orchestor-text-to-speech](skills/orchestor-text-to-speech/SKILL.md) |
+| `orchestor-remix` | [orchestor-video-remix](skills/orchestor-video-remix/SKILL.md) |
+| `orchestor-timeline` | [orchestor-video-timeline](skills/orchestor-video-timeline/SKILL.md) |
+
+Music generation moved to `orchestor-background-music`. Video dubbing moved to `orchestor-video-dubbing`.
+
+If you used the skills installer, remove the old names and reinstall from the same project and scope. For a user-level install, add `--global` to both commands.
+
+```bash
+npx skills remove orchestor-audio orchestor-remix orchestor-timeline
+npx skills@latest add orchestor-inc/skills
+```
+
+For a CLI bundle install, remove the old skills with the CLI version that bundled them. Update to the CLI that contains the renamed skills, then reinstall. For removal, use the same `--agent` and `--global` options you used to install.
+
+```bash
+orc setup skills --uninstall --only orchestor-audio
+orc setup skills --uninstall --only orchestor-remix
+orc setup skills --uninstall --only orchestor-timeline
+```
+
+```bash
+orc init --skills
+```
+
+For a user-level reinstall, use `orc setup skills --agent <agent> --global`. Uninstall removes agent symlinks. If your agent reads the shared `.agents/skills/` directory directly, remove the old skill directories from that scope as well.
+
 ## Troubleshooting
 
 | Symptom | Action |

@@ -10,16 +10,36 @@ npx skills@latest add orchestor-inc/skills
 
 [Agent setup docs](https://www.orchestor.io/docs/en/agent-setup) · [Skills reference](https://www.orchestor.io/docs/en/agent-resources/skills) · [llms.txt](https://www.orchestor.io/llms.txt) · [Install guide](INSTALL.md) · [Cookbook](COOKBOOK.md)
 
-## Choose a skill
+## Job skills
+
+Finish one job, from brief to checked deliverables.
+
+| Skill | Use when you want to |
+| --- | --- |
+| [orchestor-ugc-ad-video](skills/orchestor-ugc-ad-video/SKILL.md) | Make a UGC-style ad from a product brief and source assets. |
+| [orchestor-ad-creative-variations](skills/orchestor-ad-creative-variations/SKILL.md) | Create distinct ad variants for testing. |
+| [orchestor-video-ad-hooks](skills/orchestor-video-ad-hooks/SKILL.md) | Make alternative video openings for an ad. |
+| [orchestor-product-video-ad](skills/orchestor-product-video-ad/SKILL.md) | Turn product references into a finished video ad. |
+| [orchestor-ecommerce-image-set](skills/orchestor-ecommerce-image-set/SKILL.md) | Create the images needed for an ecommerce listing. |
+| [orchestor-youtube-thumbnail](skills/orchestor-youtube-thumbnail/SKILL.md) | Create a thumbnail for a YouTube video. |
+| [orchestor-faceless-explainer](skills/orchestor-faceless-explainer/SKILL.md) | Make a narrated explainer using visuals and voiceover. |
+| [orchestor-talking-avatar](skills/orchestor-talking-avatar/SKILL.md) | Make a portrait deliver a script as a talking video. |
+| [orchestor-video-dubbing](skills/orchestor-video-dubbing/SKILL.md) | Dub a video with lip sync and captions in the target language. |
+| [orchestor-social-vertical-video](skills/orchestor-social-vertical-video/SKILL.md) | Prepare a vertical video for social media. |
+| [orchestor-background-music](skills/orchestor-background-music/SKILL.md) | Generate a music cue and optionally mix it under a video. |
+
+## Core skills
+
+Use one capability, such as speech synthesis or timeline assembly.
 
 | Skill | Use when you want to |
 | --- | --- |
 | [orchestor-generate](skills/orchestor-generate/SKILL.md)<br>text-to-image, image editing, text-to-video and image-to-video | Generate images or clips, edit an image with references, or animate first and last frames. |
 | [orchestor-product-photoshoot](skills/orchestor-product-photoshoot/SKILL.md)<br>AI product photography | Turn a product photo into packshots, lifestyle images, or other product stills while preserving product details. |
 | [orchestor-video-edit](skills/orchestor-video-edit/SKILL.md)<br>AI video editing, upscaling, captions and lip sync | Trim, upscale, reframe, caption, or filter a video, remove a background, or make a portrait speak. |
-| [orchestor-audio](skills/orchestor-audio/SKILL.md)<br>text-to-speech, voice change, transcription, music and dubbing | Synthesize speech, change a voice, transcribe audio, generate music, or dub a clip. |
-| [orchestor-remix](skills/orchestor-remix/SKILL.md)<br>motion transfer and video remix | Import a reference video, transfer its motion to a new subject, or find a restyle preset. |
-| [orchestor-timeline](skills/orchestor-timeline/SKILL.md)<br>video assembly and audio editing | Assemble clips, narration, and music, edit audio ranges, or compose picture-in-picture. |
+| [orchestor-text-to-speech](skills/orchestor-text-to-speech/SKILL.md)<br>text-to-speech, voice change and transcription | Synthesize speech, choose a voice, change a voice, or transcribe audio. |
+| [orchestor-video-remix](skills/orchestor-video-remix/SKILL.md)<br>motion transfer and video remix | Import a reference video, transfer its motion to a new subject, or find a restyle preset. |
+| [orchestor-video-timeline](skills/orchestor-video-timeline/SKILL.md)<br>video assembly and audio editing | Assemble clips, narration, and music, edit audio ranges, or compose picture-in-picture. |
 | [orchestor-setup](skills/orchestor-setup/SKILL.md)<br>CLI, MCP and skills setup | Install or update the skills, sign in, choose a workspace, or connect MCP. |
 
 ## Install
@@ -98,7 +118,7 @@ cp -R skills/orchestor-generate ~/.claude/skills/
 | Check your connection | `orc status` |
 | Browse image or video models | `orc image models list` / `orc video models list` |
 | Generate an image or video | `orc image generate` / `orc video generate` |
-| Quote and then track a job | `orc estimate`, then `orc jobs status` / `orc jobs result` after submission |
+| Quote and then track a job | Read `data.model.pricing` with the matching `orc <image\|video\|tts\|music> models get <model> --json` command or use the dedicated operation’s price source. After submission, use `orc jobs status` and `orc jobs result`. |
 | Edit a video | `orc video trim` / `orc video upscale` |
 | Synthesize speech or transcribe a recording | `orc tts generate` / `orc stt transcribe` |
 | Import or remix a reference clip | `orc media-imports create` / `orc remix motion-transfer` |
@@ -109,6 +129,37 @@ Try asking your agent, “Turn this product photo into three white-background pa
 ## Update
 
 Run `npx skills update` if you installed with the skills installer. If you installed a plugin, update it through your agent. For the CLI bundle, update the CLI and rerun `orc setup skills`.
+
+## Renamed skills
+
+| Previous name | New name |
+| --- | --- |
+| `orchestor-audio` | [orchestor-text-to-speech](skills/orchestor-text-to-speech/SKILL.md) |
+| `orchestor-remix` | [orchestor-video-remix](skills/orchestor-video-remix/SKILL.md) |
+| `orchestor-timeline` | [orchestor-video-timeline](skills/orchestor-video-timeline/SKILL.md) |
+
+Music generation moved to `orchestor-background-music`. Video dubbing moved to `orchestor-video-dubbing`.
+
+If you used the skills installer, remove the old names and reinstall from the same project and scope. For a user-level install, add `--global` to both commands.
+
+```bash
+npx skills remove orchestor-audio orchestor-remix orchestor-timeline
+npx skills@latest add orchestor-inc/skills
+```
+
+For a CLI bundle install, remove the old skills with the CLI version that bundled them. Update to the CLI that contains the renamed skills, then reinstall. For removal, use the same `--agent` and `--global` options you used to install.
+
+```bash
+orc setup skills --uninstall --only orchestor-audio
+orc setup skills --uninstall --only orchestor-remix
+orc setup skills --uninstall --only orchestor-timeline
+```
+
+```bash
+orc init --skills
+```
+
+For a user-level reinstall, use `orc setup skills --agent <agent> --global`. Uninstall removes agent symlinks. If your agent reads the shared `.agents/skills/` directory directly, remove the old skill directories from that scope as well.
 
 ## Documentation
 

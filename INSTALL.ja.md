@@ -143,6 +143,37 @@ https://github.com/orchestor-inc/skills/blob/main/INSTALL.ja.md に従ってく�
 
 スキルインストーラーで入れた場合は `npx skills update` を実行します。CLI 同梱版は CLI を更新し、`orc setup skills` を再実行します。手動インストールの場合はリポジトリを更新し、スキルのディレクトリを丸ごと入れ替えます。プラグインはエージェント側で更新します。
 
+## 名前が変わったスキル
+
+| 旧名 | 新名 |
+| --- | --- |
+| `orchestor-audio` | [orchestor-text-to-speech](skills/orchestor-text-to-speech/SKILL.ja.md) |
+| `orchestor-remix` | [orchestor-video-remix](skills/orchestor-video-remix/SKILL.ja.md) |
+| `orchestor-timeline` | [orchestor-video-timeline](skills/orchestor-video-timeline/SKILL.ja.md) |
+
+音楽生成は `orchestor-background-music`、動画の吹き替えは `orchestor-video-dubbing` に移りました。
+
+スキルインストーラーを使った場合は、導入したときと同じプロジェクトと範囲で旧名を削除し、新しいスキルを入れます。ユーザー単位で導入した場合は両方のコマンドに `--global` を付けます。
+
+```bash
+npx skills remove orchestor-audio orchestor-remix orchestor-timeline
+npx skills@latest add orchestor-inc/skills
+```
+
+CLI の同梱版を使った場合は、旧名を含む CLI で削除します。その後、新しい名前を含む CLI に更新し、スキルを入れ直します。削除には、導入時に使用した `--agent` や `--global` を指定します。
+
+```bash
+orc setup skills --uninstall --only orchestor-audio
+orc setup skills --uninstall --only orchestor-remix
+orc setup skills --uninstall --only orchestor-timeline
+```
+
+```bash
+orc init --skills
+```
+
+ユーザー単位に入れ直す場合は `orc setup skills --agent <agent> --global` を使います。`--uninstall` はエージェント向けのシンボリックリンクを外します。エージェントが共有の `.agents/skills/` を直接読み込む場合は、その範囲に残った旧名のディレクトリも削除します。
+
 ## トラブルシューティング
 
 | 症状 | 対処 |

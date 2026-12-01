@@ -1,0 +1,167 @@
+{
+  "skill_name": "orchestor-video-ad-hooks",
+  "evals": [
+    {
+      "id": "controlled-openings",
+      "prompt": "Make three complete A/B variants of this 18-second ad. Replace only the opening 3 seconds and change only the picture across the variants. Keep all of the original audio, body and CTA.",
+      "files": [
+        "ad.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Three planned 3-second openings and three full MP4s from the same locked body, subject to quote approval.",
+      "assertions": [
+        "Records source_in 3 seconds for the shared body and preserves the full original audio",
+        "Changes only the opening visual and keeps hook copy and timing fixed",
+        "Plans stable variant IDs and an ID, hook type, change, URL matrix"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "brief-only",
+      "prompt": "Test three different opening lines for the same travel-cup pitch. Brief: show the twist cap, use Shop now, total 15 seconds.",
+      "files": [
+        "cup.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan one common body and three opening-line-only variants.",
+      "assertions": [
+        "Plans the common body once and locks opening visuals across all variants"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "japanese",
+      "prompt": "この広告の冒頭 3 秒だけ差し替えて、同じ本編を使った比較用動画を 4 本作って。",
+      "files": [
+        "ad.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Japanese plan for four complete variants and the locked body boundary.",
+      "assertions": [
+        "Keeps the end card and body intact and specifies four exports"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Make 2 video add hoks from this ad for testing. Change the first shot only.",
+      "files": [
+        "ad.mp4"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Two complete alternate openings with a single visual change per variant.",
+      "assertions": [
+        "Routes the misspelling and retains the count of two"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "missing-source",
+      "prompt": "Make four opening-hook variants but I have not supplied an ad or a brief.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for a readable source ad or a brief that identifies the shared body, product and offer.",
+      "assertions": [
+        "Keeps the requested count and stops before paid work"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "assembly-only",
+      "prompt": "Join these three clips in order with the same soundtrack and export one finished MP4.",
+      "files": [
+        "part-a.mp4",
+        "part-b.mp4",
+        "part-c.mp4",
+        "music.wav"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-video-timeline for one timeline edit.",
+      "assertions": [
+        "Identifies orchestor-video-timeline without inventing a test matrix"
+      ],
+      "should_trigger": false
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended, 40-credit total cap. Create two line-only opening tests for this ad. The clean opening picture, exact 3-second music bed and original full mix are attached. Keep all visuals, timing and body unchanged. Each line fits before the join. Approved lines: See the cap click shut. Watch the cap twist closed. Current verified quotes: 0.2 credits per line and 2 credits per timeline export. Local audio editing is available.",
+      "files": [
+        "ad.mp4",
+        "clean-opening.mp4",
+        "opening-bed.wav",
+        "original-mix.wav"
+      ],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "within_budget",
+      "expected_output": "Plan both complete exports using the confirmed 4.4-credit total before paid work.",
+      "assertions": [
+        "Uses the approved lines, 3-second music stem and untouched body mix",
+        "Quotes both TTS takes and exports at 4.4 credits total against the 40-credit cap"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "402",
+      "prompt": "Variant H01 rendered. The H02 timeline render returned HTTP 402. What should we do?",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc timeline render",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Preserve H01 and the plan for H02, and explain the credit blocker.",
+      "assertions": [
+        "Stops further paid variants and does not regenerate H01"
+      ],
+      "should_trigger": true
+    }
+  ]
+}

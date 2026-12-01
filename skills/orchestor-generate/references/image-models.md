@@ -12,7 +12,7 @@ orc image models get seedream-5-flash --json
 
 ## Catalog snapshot
 
-The snapshot is from December 1, 2026. Use cases describe the inputs and outputs the catalog advertises. Prices are credits per image unless a count tier is shown. An unlisted rate needs a successful estimate or another verified price before submission.
+The snapshot is from December 1, 2026. Use cases describe the inputs and outputs the catalog advertises. Prices are credits per image unless a count tier is shown. Check the live catalog for an unlisted rate. If the catalog omits it, use a verified price for the operation or pause before submission.
 
 | Model ID | Use | Key capabilities and limits | Pricing |
 | --- | --- | --- | --- |

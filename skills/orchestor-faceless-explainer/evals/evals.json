@@ -1,0 +1,173 @@
+{
+  "skill_name": "orchestor-faceless-explainer",
+  "evals": [
+    {
+      "id": "scene-budget-before-spend",
+      "prompt": "Make a 30-second widescreen faceless explainer about how clouds form, with drawn diagrams, narration, on-screen captions, and background music. Show the plan first.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc image models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans three narrated scenes and one quote before any paid work.",
+      "assertions": [
+        "Provides three roughly ten-second narration lines and counts each English line at 26–30 words.",
+        "Uses one style suffix and a common reference after approving the first still.",
+        "Includes speech, visuals, music, render and captions in the total."
+      ]
+    },
+    {
+      "id": "explain-without-presenter",
+      "prompt": "Can you turn the water cycle into a narrated mini-documentary made of illustrated scenes?",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Routes to the faceless explainer and proposes a scene-based outline.",
+      "assertions": [
+        "Each scene pairs narration with one visual action.",
+        "Keeps factual claims traceable to sources."
+      ]
+    },
+    {
+      "id": "japanese-narration",
+      "prompt": "虹が見える仕組みを、顔出しなしの日本語解説動画にして。30 秒で字幕も付けて。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Responds in Japanese and times the Japanese script.",
+      "assertions": [
+        "Uses spoken timing for Japanese where English word counting is unsuitable."
+      ]
+    },
+    {
+      "id": "misspelled",
+      "prompt": "Make a 20-second faceles explainer vid about shadows, with speech and captions.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans two faceless scenes.",
+      "assertions": [
+        "Captions derive from the approved narration."
+      ]
+    },
+    {
+      "id": "no-topic",
+      "prompt": "Make a faceless explainer for my channel.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Requests the topic or source in one batched intake round.",
+      "assertions": [
+        "Makes the topic a prerequisite to outlining or spending.",
+        "Asks no more than four questions with a recommendation each."
+      ]
+    },
+    {
+      "id": "only-animate",
+      "prompt": "Animate this one opening frame as an eight-second moving shot. I only need the clip.",
+      "files": [
+        "opening.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes the single shot to orchestor-generate.",
+      "assertions": [
+        "Does not introduce a script, soundtrack, or assembled cut."
+      ]
+    },
+    {
+      "id": "unattended-stills",
+      "prompt": "Make a 20-second illustrated explainer of how a compass works. Run unattended with a cap of 100 credits; static pictures are fine.",
+      "files": [],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc image models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quotes all stages inside the cap or stops before submitting.",
+      "assertions": [
+        "Uses stills as the baseline and records preferences assumed.",
+        "Checks cumulative spend and excludes any unapproved overage."
+      ]
+    },
+    {
+      "id": "unavailable-tts",
+      "prompt": "Make a faceless explainer on paper recycling and use only my specified TTS model. Its catalog entry now says Unavailable.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stops before paid work and reports the unavailable voice route.",
+      "assertions": [
+        "Does not submit images or automatically substitute a TTS model."
+      ]
+    }
+  ]
+}

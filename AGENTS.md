@@ -8,7 +8,9 @@ This repository contains the public skills used by the Orchestor CLI and plugin.
 2. Add the package under `skills/<name>/`. Use a kebab-case name of at most 64 characters and match the directory in YAML frontmatter.
 3. Write `SKILL.md` and a corresponding `SKILL.ja.md` with the same sections. Keep the English entry under 300 lines when possible. Validation requires fewer than 500 lines. Write direct technical English and natural Japanese. Put one half-width space between Japanese text and ASCII letters or digits.
 4. Put details under `references/`. Link each skill-specific reference and all five shared references from `SKILL.md`. For `orchestor-setup`, link only the setup and errors guides. Keep links and examples inside the package. Edit the shared originals in `shared/` and run `npm run sync-shared` to refresh the copies.
-5. Add or update the root skill table, install guidance, cookbook, and activation cases when the change affects them.
+5. Update the English and Japanese skill tables, install guidance, cookbook, and activation cases when a skill is added, renamed, or changes scope. Keep end-to-end job skills and core capabilities in their respective README tables.
+
+For a job skill, quote all paid stages together before submission. Add `references/workflow.md` with exact commands and `references/qa-rubric.md` with acceptance checks. Include a job-level summary alongside the per-artifact Deliver block.
 
 Use this frontmatter shape.
 
@@ -19,6 +21,7 @@ description: >-
   One sentence about the result. Use when: "trigger", "日本語の依頼".
   Chain with: orchestor-generate (make source assets). NOT for: nearby requests (use the matching skill).
 license: MIT
+version: 1.0.0
 metadata:
   version: 1.0.0
 argument-hint: "<input>"
@@ -53,7 +56,7 @@ Use `--skill`, `--case`, or `--limit` to select plan evals. Set `EVAL_MODEL` to 
 
 ## Release
 
-1. Bump `metadata.version` for changed skills and update their Japanese entries. Regenerate the CLI snapshot when the command surface changes.
+1. Bump `version` and `metadata.version` together for changed skills and update their Japanese entries. Regenerate the CLI snapshot when the command surface changes.
 2. Verify the shared copies, validation, and relevant plan evals. Check the changed skill with a single-skill installation.
 3. After merge, verify the discovery workflow published the index and archives for the release commit. Check the archive digests against the index.
 4. Update the pinned skills source and checksums in the Orchestor CLI and plugin repositories, then run their sync and verification workflows. Verify the product documentation from the updated CLI bundle.

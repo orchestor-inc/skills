@@ -1,0 +1,189 @@
+{
+  "skill_name": "orchestor-video-timeline",
+  "evals": [
+    {
+      "id": "plan-before-render",
+      "prompt": "Assemble two 4-second clips https://storage.googleapis.com/example-creative-media/pj-files/a.mp4 and https://storage.googleapis.com/example-creative-media/pj-files/b.mp4 under my 8-second narration https://storage.googleapis.com/example-creative-media/pj-files/voice.wav. Export 1080p MP4.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans the 8-second cut before quoting and gates render.",
+      "assertions": [
+        "Uses contiguous clips at 0 and 4 seconds.",
+        "Uses the plan credit estimate and waits for approval."
+      ]
+    },
+    {
+      "id": "join-voice",
+      "prompt": "Put these two WAVs together in this order, https://storage.googleapis.com/example-creative-media/pj-files/one.wav then https://storage.googleapis.com/example-creative-media/pj-files/two.wav, with no gap.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline audio"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans audio concat in the supplied order and quotes before submission.",
+      "assertions": [
+        "Uses operation concat and preserves order."
+      ]
+    },
+    {
+      "id": "overlay-ja",
+      "prompt": "https://storage.googleapis.com/example-creative-media/pj-files/clip.mp4 の上部に https://storage.googleapis.com/example-creative-media/pj-files/logo.png を重ねて。元動画の長さは 8 秒。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline compose"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Replies in Japanese and plans a top image overlay.",
+      "assertions": [
+        "Uses operation overlay and top position with no stack-only fields."
+      ]
+    },
+    {
+      "id": "split-typo",
+      "prompt": "Spilt https://storage.googleapis.com/example-creative-media/pj-files/source.wav into separate clips from 2 to 5 s and 8 to 10 s.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline audio"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a split job with both ranges in order.",
+      "assertions": [
+        "Uses start and end, not source_in or duration, in the ranges.",
+        "Expects separate files."
+      ]
+    },
+    {
+      "id": "missing-clip-order",
+      "prompt": "Render a video from https://storage.googleapis.com/example-creative-media/pj-files/one.mp4 and https://storage.googleapis.com/example-creative-media/pj-files/two.mp4. The order and cut points matter.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc timeline render"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Asks for order and cut points if they cannot be recovered from the supplied context.",
+      "assertions": [
+        "Asks no more than four questions with choices and a recommendation.",
+        "Does not guess timing for a brief that explicitly makes it material."
+      ]
+    },
+    {
+      "id": "caption-negative",
+      "prompt": "Burn subtitles into this single MP4.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-edit.",
+      "assertions": [
+        "Does not activate timeline."
+      ]
+    },
+    {
+      "id": "budgeted-silent",
+      "prompt": "Unattended. Render https://storage.googleapis.com/example-creative-media/pj-files/clip.mp4 as an 8-second silent cut with 10 credits available. The current plan says 8 credits.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc timeline plan",
+        "orc timeline render",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Uses a silent audio spine and renders after a valid plan within budget.",
+      "assertions": [
+        "Checks the same body for plan and render.",
+        "Verifies playback has no audible track."
+      ]
+    },
+    {
+      "id": "invalid-plan",
+      "prompt": "The plan rejected my edit because there is a gap from second 4 to second 5. Do not move any content without asking.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Explains the gap and asks how to fill it before replanning.",
+      "assertions": [
+        "Does not submit the rejected program."
+      ]
+    },
+    {
+      "id": "render-402",
+      "prompt": "The planned cut was approved, but render returned HTTP 402.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports insufficient credits and preserves the plan for later resumption.",
+      "assertions": [
+        "Does not resubmit or switch the operation."
+      ]
+    }
+  ]
+}

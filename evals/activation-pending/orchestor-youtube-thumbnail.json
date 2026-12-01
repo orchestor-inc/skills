@@ -1,8 +1,0 @@
-[
-  {"prompt": "Create a YouTube thumbnail for my bike repair video. I have a photo of the bike.", "expected_skill": "orchestor-youtube-thumbnail"},
-  {"prompt": "I need a small readable cover for the video feed. My upload shows the desk before and after the makeover.", "expected_skill": "orchestor-youtube-thumbnail"},
-  {"prompt": "動画の YouTube サムネイルを作ってください。縦長カバーも欲しいです。", "expected_skill": "orchestor-youtube-thumbnail"},
-  {"prompt": "Give me a Youtbe thumnail that leaves room for three words.", "expected_skill": "orchestor-youtube-thumbnail"},
-  {"prompt": "Generate a widescreen photo of a lighthouse for my desktop wallpaper.", "expected_skill": "orchestor-generate"},
-  {"prompt": "Explain how to choose the thumbnail for an existing upload in my channel settings.", "expected_skill": null}
-]

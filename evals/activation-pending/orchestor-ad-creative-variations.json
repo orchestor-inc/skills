@@ -1,7 +1,0 @@
-[
-  {"prompt": "Make ad creative variations in square, portrait feed and vertical formats for our bottle.", "expected_skill": "orchestor-ad-creative-variations"},
-  {"prompt": "I want to test the same static ad with two placements and see a table of the exports.", "expected_skill": "orchestor-ad-creative-variations"},
-  {"prompt": "靴の写真で静止画広告の比較案を作って。背景だけ変えて見出しは別でください。", "expected_skill": "orchestor-ad-creative-variations"},
-  {"prompt": "Make ad creatve variatons for this desk lamp and keep the offer fixed.", "expected_skill": "orchestor-ad-creative-variations"},
-  {"prompt": "Make one independent still life from my product photo for our editorial lookbook.", "expected_skill": "orchestor-product-photoshoot"}
-]

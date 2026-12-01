@@ -1,8 +1,0 @@
-[
-  {"prompt":"Make a 30-second faceless explainer on why leaves change color, with captions and music.","expected_skill":"orchestor-faceless-explainer"},
-  {"prompt":"Turn this lesson into a narrated mini-documentary made of illustrated scenes.","expected_skill":"orchestor-faceless-explainer"},
-  {"prompt":"月の満ち欠けを顔出しなしの解説動画にして。日本語のナレーション付きで。","expected_skill":"orchestor-faceless-explainer"},
-  {"prompt":"Make a faceles explainer vid showing how a compass works.","expected_skill":"orchestor-faceless-explainer"},
-  {"prompt":"Animate just this opening still as a five-second clip.","expected_skill":"orchestor-generate"},
-  {"prompt":"Record this supplied script as a voiceover only.","expected_skill":"orchestor-text-to-speech"}
-]

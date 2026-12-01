@@ -1,8 +1,0 @@
-[
-  {"prompt":"Take this landscape demo and make a 20-second Reel with a punchy opening and readable captions.","expected_skill":"orchestor-social-vertical-video"},
-  {"prompt":"Make a YouTube Short that shows the result first, then how we made it.","expected_skill":"orchestor-social-vertical-video"},
-  {"prompt":"この横長動画を、最初に完成品を見せる字幕付きの縦型ショート動画にして。","expected_skill":"orchestor-social-vertical-video"},
-  {"prompt":"Cut a 15-second tiktock vertcal video out of my landscape master.","expected_skill":"orchestor-social-vertical-video"},
-  {"prompt":"Reframe this video to 9:16 and preserve everything else.","expected_skill":"orchestor-video-edit"},
-  {"prompt":"Give me three blog title ideas for my video recap.","expected_skill":null}
-]

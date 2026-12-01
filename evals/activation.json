@@ -250,5 +250,201 @@
   {
     "prompt": "Add English subtitles to this English interview and keep the original dialogue audio.",
     "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Make ad creative variations in square, portrait feed and vertical formats for our bottle.",
+    "expected_skill": "orchestor-ad-creative-variations"
+  },
+  {
+    "prompt": "I want to test the same static ad with two placements and see a table of the exports.",
+    "expected_skill": "orchestor-ad-creative-variations"
+  },
+  {
+    "prompt": "靴の写真で静止画広告の比較案を作って。背景だけ変えて見出しは別でください。",
+    "expected_skill": "orchestor-ad-creative-variations"
+  },
+  {
+    "prompt": "Make ad creatve variatons for this desk lamp and keep the offer fixed.",
+    "expected_skill": "orchestor-ad-creative-variations"
+  },
+  {
+    "prompt": "Make one independent still life from my product photo for our editorial lookbook.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Build a marketplace listing image set with one white main and four secondary images from my product photos.",
+    "expected_skill": "orchestor-ecommerce-image-set"
+  },
+  {
+    "prompt": "Our store gallery needs the main bottle photo, the box, a close-up and an in-hand view to show how big it is.",
+    "expected_skill": "orchestor-ecommerce-image-set"
+  },
+  {
+    "prompt": "この商品写真から、白背景のメインと使用シーンを含む商品ページ用の画像セットを作って。",
+    "expected_skill": "orchestor-ecommerce-image-set"
+  },
+  {
+    "prompt": "Make an ecomerce listng image set and give me filenames for the gallery.",
+    "expected_skill": "orchestor-ecommerce-image-set"
+  },
+  {
+    "prompt": "Remove just the background from this existing image and return a transparent cutout.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Make a 30-second faceless explainer on why leaves change color, with captions and music.",
+    "expected_skill": "orchestor-faceless-explainer"
+  },
+  {
+    "prompt": "Turn this lesson into a narrated mini-documentary made of illustrated scenes.",
+    "expected_skill": "orchestor-faceless-explainer"
+  },
+  {
+    "prompt": "月の満ち欠けを顔出しなしの解説動画にして。日本語のナレーション付きで。",
+    "expected_skill": "orchestor-faceless-explainer"
+  },
+  {
+    "prompt": "Make a faceles explainer vid showing how a compass works.",
+    "expected_skill": "orchestor-faceless-explainer"
+  },
+  {
+    "prompt": "Animate just this opening still as a five-second clip.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Record this supplied script as a voiceover only.",
+    "expected_skill": "orchestor-text-to-speech"
+  },
+  {
+    "prompt": "Turn these product photos into a product video ad with hero, detail, in-use and end-card shots.",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "Make a product launch video from my kettle photos for wide, vertical and square placements.",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "商品写真から商品紹介動画の横長版と縦型版を作って。",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "Make lifestyle product stills for this bottle. I only need images.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Upscale my finished product video and keep the same edit.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Take this landscape demo and make a 20-second Reel with a punchy opening and readable captions.",
+    "expected_skill": "orchestor-social-vertical-video"
+  },
+  {
+    "prompt": "Make a YouTube Short that shows the result first, then how we made it.",
+    "expected_skill": "orchestor-social-vertical-video"
+  },
+  {
+    "prompt": "この横長動画を、最初に完成品を見せる字幕付きの縦型ショート動画にして。",
+    "expected_skill": "orchestor-social-vertical-video"
+  },
+  {
+    "prompt": "Cut a 15-second tiktock vertcal video out of my landscape master.",
+    "expected_skill": "orchestor-social-vertical-video"
+  },
+  {
+    "prompt": "Reframe this video to 9:16 and preserve everything else.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Give me three blog title ideas for my video recap.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Make a captioned talking avatar from my headshot and my approved speech recording.",
+    "expected_skill": "orchestor-talking-avatar"
+  },
+  {
+    "prompt": "Could this photo of me say the three lines I wrote for onboarding? I approve this use.",
+    "expected_skill": "orchestor-talking-avatar"
+  },
+  {
+    "prompt": "本人の許可を得た顔写真と台本で、字幕付きの話すアバター動画を作って。",
+    "expected_skill": "orchestor-talking-avatar"
+  },
+  {
+    "prompt": "Make a talkng avatr from this approved portrait and recording.",
+    "expected_skill": "orchestor-talking-avatar"
+  },
+  {
+    "prompt": "Add subtitles to this finished interview and leave the footage and sound the same.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Synthesize the approved script to audio. I only need a narration file.",
+    "expected_skill": "orchestor-text-to-speech"
+  },
+  {
+    "prompt": "Make a UGC ad video for my reusable bottle with creator voiceover and captions.",
+    "expected_skill": "orchestor-ugc-ad-video"
+  },
+  {
+    "prompt": "Turn this product photo into a 20-second phone-shot unboxing ad.",
+    "expected_skill": "orchestor-ugc-ad-video"
+  },
+  {
+    "prompt": "商品写真からクリエイターが使い方を紹介する縦型広告を作って。",
+    "expected_skill": "orchestor-ugc-ad-video"
+  },
+  {
+    "prompt": "Animate this product photo into a five-second clip without a script or an ad.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Dub this finished creator ad into Japanese and preserve the cut.",
+    "expected_skill": "orchestor-video-dubbing"
+  },
+  {
+    "prompt": "Make five hook variants that replace the first 3 seconds of this ad and keep the same body.",
+    "expected_skill": "orchestor-video-ad-hooks"
+  },
+  {
+    "prompt": "Test the opening line in three versions of the same video pitch.",
+    "expected_skill": "orchestor-video-ad-hooks"
+  },
+  {
+    "prompt": "広告の冒頭 3 秒だけ変えた比較用動画を 3 本作って。",
+    "expected_skill": "orchestor-video-ad-hooks"
+  },
+  {
+    "prompt": "Put these pre-cut clips in sequence to make one video.",
+    "expected_skill": "orchestor-video-timeline"
+  },
+  {
+    "prompt": "Transfer the movement from this reference clip to this presenter photo.",
+    "expected_skill": "orchestor-video-remix"
+  },
+  {
+    "prompt": "Create a YouTube thumbnail for my bike repair video. I have a photo of the bike.",
+    "expected_skill": "orchestor-youtube-thumbnail"
+  },
+  {
+    "prompt": "I need a small readable cover for the video feed. My upload shows the desk before and after the makeover.",
+    "expected_skill": "orchestor-youtube-thumbnail"
+  },
+  {
+    "prompt": "動画の YouTube サムネイルを作ってください。縦長カバーも欲しいです。",
+    "expected_skill": "orchestor-youtube-thumbnail"
+  },
+  {
+    "prompt": "Give me a Youtbe thumnail that leaves room for three words.",
+    "expected_skill": "orchestor-youtube-thumbnail"
+  },
+  {
+    "prompt": "Generate a widescreen photo of a lighthouse for my desktop wallpaper.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Explain how to choose the thumbnail for an existing upload in my channel settings.",
+    "expected_skill": null
   }
 ]

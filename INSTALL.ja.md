@@ -1,81 +1,154 @@
 [English](INSTALL.md) | 日本語
 
-# Orchestor Skills のインストール
+# Orchestor スキルのインストール
 
-このリポジトリには次のスキルがあります。
+エージェントごとに、スキルの導入方法を 1 つ選びます。ホスト型 MCP に接続するか、エージェントを実行する環境で CLI をセットアップしてください。
 
-- **`orchestor-generate`** — 画像と動画の生成、モデルの選択、生成ジョブ
-- **`orchestor-video-edit`** — アップスケール、背景削除、字幕、リフレーム、リップシンク、トーキングアバター、モーションコントロール
-- **`orchestor-audio`** — テキスト読み上げ、ボイスチェンジ、文字起こし
-- **`orchestor-product-photoshoot`** — 商品写真から作る 7 つのモードの商品画像
+## クイックスタート
 
-スキルはつなげて使えます。`orchestor-product-photoshoot` と `orchestor-generate` が素材を作り、`orchestor-audio` が声を作り、`orchestor-video-edit` が動画を仕上げます。
-
-## 前提
-
-Orchestor CLI をインストールしてログインします。
-
-```bash
-curl -fsSL https://orchestor.io/install | sh
-orc auth login
-```
-
-スクリプトや CI では、代わりにシークレットマネージャーから `ORCHESTOR_API_KEY` を設定します。
-
-または、ホスト型の MCP サーバーにエージェントを接続し、OAuth でログインします。Claude Code の場合:
-
-```bash
-claude mcp add --transport http orchestor https://mcp.orchestor.io/mcp
-```
-
-Codex、Cursor、OpenCode は [MCP のセットアップ](https://www.orchestor.io/docs/mcp)を参照してください。
-
-## 方法 1 — `npx skills`（おすすめ、エージェント共通）
-
-Claude Code、Cursor、Codex など、`~/.<agent>/skills/<name>/SKILL.md` を読み込むエージェントで使えます。Node.js が必要です。
+プロジェクト内でスキルインストーラーを実行します。個別に選ぶ場合は `--skill orchestor-generate` を追加します。
 
 ```bash
 npx skills@latest add orchestor-inc/skills
 ```
 
-4 つのスキルがすべて入ります。`skills` CLI がエージェントを判定し、各スキルを正しい場所に書き込みます。エージェントとスキルを明示する場合:
+CLI を入れて `orc init` を実行すると、サインインと Workspace の保存を行います。`--skills --mcp` を付けると、検出したエージェントにこのスキルを導入し、ホスト型 MCP を設定します。
 
 ```bash
-npx skills@latest add orchestor-inc/skills --skill orchestor-generate --agent claude-code cursor codex
+curl -fsSL https://orchestor.io/install | sh
+orc init --skills --mcp
 ```
 
-## 方法 2 — Claude Code プラグイン
+同じ手順を 1 つずつ行う場合は、次のとおりです。
 
-Claude Code 専用です。同じスキルをホスト型 MCP 接続と一緒にインストールします。
+```bash
+curl -fsSL https://orchestor.io/install | sh
+orc auth login
+orc status
+orc workspaces list
+orc workspace use WORKSPACE_ID
+```
+
+`WORKSPACE_ID` を、アクセスできるワークスペースの ID に置き換えます。CI ではシークレットストアから `ORCHESTOR_API_KEY` を渡し、`--workspace` で対象を指定します。
+
+## Claude Code
+
+スキルとホスト型 MCP をまとめて導入するには、プラグインを使います。Node.js 24 以上が必要です。
 
 ```bash
 claude plugin marketplace add orchestor-inc/orchestor-plugin
 claude plugin install orchestor@orchestor
 ```
 
-各スキルが 1 回だけ入るよう、どちらか一方の方法を使ってください。
-
-## 方法 3 — ファイルをコピーする
+Claude Code で `/reload-plugins` を実行します。`/mcp` を開いて、Orchestor のワークスペースへのアクセスを許可します。スキルだけをインストールした場合、ホスト型 MCP 接続は別途追加できます。
 
 ```bash
-git clone --depth 1 https://github.com/orchestor-inc/skills.git
-cp -r skills/skills/orchestor-generate ~/.claude/skills/
+claude mcp add --transport http orchestor https://mcp.orchestor.io/mcp
 ```
 
-## 確認
+スキルを手動でコピーする場合、プロジェクト単位では `.claude/skills/`、ユーザー単位では `~/.claude/skills/` に配置します。
 
-エージェントに次のように頼みます。
+## Codex
 
-> 「ワークスペースで使える Orchestor の画像モデルを一覧して」
+Codex 用のスキルを導入します。
 
-エージェントは `orchestor-generate` を使い、`orc creative image models list --json` を実行します。生成そのものには、クリエイティブのクレジットがあるワークスペースが必要です。
+```bash
+npx skills@latest add orchestor-inc/skills --agent codex
+```
 
-## 更新
+手動の場合は、プロジェクト単位なら `.agents/skills/`、ユーザー単位なら `~/.agents/skills/` に配置します。CLI から Codex を指定した場合も同じ場所を使います。[Codex のスキル配置先](https://developers.openai.com/api/reference/cli)
 
-| 方法 | 更新コマンド |
-|---|---|
-| `npx skills` | `npx skills@latest update` |
-| Claude Code プラグイン | `claude plugin update orchestor@orchestor` |
-| コピーしたファイル | `git pull` してからもう一度コピー |
+ホスト型 MCP に接続し、OAuth でアクセスを許可します。
 
-<!-- translation-source-sha256: dec8d9932652a5ac6f9cce1dc0a834ff01a7b99bb7235077f6efa45ef454e418 -->
+```bash
+codex mcp add orchestor --url https://mcp.orchestor.io/mcp
+codex mcp login orchestor
+```
+
+MCP を設定したら、新しいセッションを開始します。
+
+## Cursor
+
+Cursor 用のスキルを導入します。
+
+```bash
+npx skills@latest add orchestor-inc/skills --agent cursor
+```
+
+手動の場合、プロジェクト単位では `.cursor/skills/` または `.agents/skills/`、ユーザー単位では `~/.cursor/skills/` または `~/.agents/skills/` に配置します。CLI から Cursor を指定すると `.agents/skills/` が使われます。[Cursor のスキル配置先](https://prod.cursor.com/help/customization/skills)
+
+ホスト型 MCP に接続するには、プロジェクトの `.cursor/mcp.json` またはユーザー単位の `~/.cursor/mcp.json` に次の設定を追加します。
+
+```json
+{
+  "mcpServers": {
+    "orchestor": {
+      "url": "https://mcp.orchestor.io/mcp"
+    }
+  }
+}
+```
+
+Cursor を再読み込みし、MCP 設定画面で認証します。
+
+## その他のエージェント
+
+スキルインストーラーを使います。エージェントが `.agents/skills/` または `~/.agents/skills/` を読む場合は、スキルのディレクトリを丸ごとコピーすることもできます。ホスト型 MCP は `https://mcp.orchestor.io/mcp` をリモート HTTP サーバーとして追加し、OAuth で認証します。[エージェント別の MCP 接続例](https://www.orchestor.io/docs/en/mcp)
+
+### ローカル MCP 設定の書き込み先
+
+CLI にはローカル MCP の設定を作るオプションが 2 つあります。どちらも標準入出力で接続する設定を書き込みますが、設定先のサーバー起動コマンドは現在の CLI に含まれていません。接続には上記のホスト型 MCP を使ってください。
+
+| コマンド | 書き込み先 |
+| --- | --- |
+| `orc setup mcp --target project` | プロジェクトの `.mcp.json` |
+| `orc setup mcp --target claude-desktop` | macOS の `~/Library/Application Support/Claude/claude_desktop_config.json` |
+
+## コピーまたは CLI 同梱版からの導入
+
+このリポジトリから、`references/` を含むスキルのディレクトリを丸ごとコピーします。Claude Code の場合は次のとおりです。
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/orchestor-generate ~/.claude/skills/
+```
+
+CLI を導入済みなら、同梱版をインストールできます。`--agent` でエージェントを選びます。ユーザー単位で入れる場合は `--global` を追加します。
+
+```bash
+orc setup skills --agent codex
+orc setup skills --agent codex --status
+```
+
+Codex または Cursor にプラグインを入れる場合は、プラグインインストーラーでエージェントを選びます。対応状況と動作要件はプラグインの README を確認してください。[Orchestor プラグイン](https://github.com/orchestor-inc/orchestor-plugin#installation)
+
+```bash
+npx plugins add orchestor-inc/orchestor-plugin
+```
+
+## エージェントに渡すインストール用プロンプト
+
+```text
+このエージェントで Orchestor を使えるようにしてください。
+https://github.com/orchestor-inc/skills/blob/main/INSTALL.ja.md に従ってください。
+未導入の場合は、現在のプロジェクトに orchestor-setup と orchestor-generate を入れてください。
+利用できる Orchestor MCP 接続があれば使ってください。なければホスト型 MCP か CLI を設定してください。
+サインインやワークスペースの選択が必要になったら知らせてください。
+画像モデルの一覧が取得できることを確認してください。生成ジョブの投入や認証情報ファイルの読み取りは不要です。
+```
+
+## 確認と更新
+
+エージェントに「このワークスペースで利用できる Orchestor の画像モデルを一覧にして」と頼みます。MCP では `image_models_list`、CLI では `orc image models list --json` を使います。
+
+スキルインストーラーで入れた場合は `npx skills update` を実行します。CLI 同梱版は CLI を更新し、`orc setup skills` を再実行します。手動インストールの場合はリポジトリを更新し、スキルのディレクトリを丸ごと入れ替えます。プラグインはエージェント側で更新します。
+
+## トラブルシューティング
+
+| 症状 | 対処 |
+| --- | --- |
+| エージェントがスキルを見つけられない | エージェントごとの配置先に `<skill-name>/SKILL.md` があることを確認し、新しいセッションを開始します。 |
+| 同じスキルが 2 つ表示される | 同じ範囲での導入方法を 1 つに絞ります。CLI 同梱版の導入状況は `orc setup skills --status` で確認できます。 |
+| MCP の設定はあるが、ワークスペースにアクセスできない | エージェントで OAuth 認証を完了し、対象のワークスペースを選びます。CLI のサインインは別です。 |
+| CLI が別のワークスペースを表示する | `orc status` で状態を確認し、`orc workspaces list` に表示されたワークスペースから対象を選びます。 |
+| ガイドにある CLI コマンドが見つからない | `orc agent-help` で利用可能なコマンドを確認し、新しい CLI をインストールします。 |

@@ -5,9 +5,9 @@ description: >-
   使う場面: 「read this aloud」「make a voiceover」「text to speech」「change my voice」「transcribe this recording」「list available voices」「日本語で読み上げて」「文字起こしして」。
   組み合わせ: orchestor-video-timeline（音声を編集済みの動画に配置）。
   使わない場面: 既存音声に口の動きを合わせる作業（orchestor-video-edit）、BGM の生成（orchestor-background-music）、動画の吹き替え（orchestor-video-dubbing）。
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "[tts|voices|voice-change|transcribe] [text-or-media]"
 allowed-tools: Bash
@@ -31,13 +31,13 @@ Orchestor でナレーションを作り、録音の声を変換し、単語ご�
 1. **接続を確認する。** [セットアップ](references/core-setup.md) を一度読み、CLI または MCP を選びます。MCP では `tts_generate`、`voice_change`、`stt_transcribe` など、公開されているツールの入力スキーマを確認します。MCP で利用できる場合は `jobs_wait` と `jobs_result` を使います。モデルに対応する声の一覧を求められたら、`orc tts models get MODEL --json` で `voice_family` を取得してから、その値を `orc tts voices list --family FAMILY --json` に渡します。一覧を `supported_models` と希望言語で絞り込み、返答して完了します。**進む条件** — 使用する接続先とワークスペースへのアクセスを確認できていること。
 2. **依頼内容を確認する。** 先に会話と、利用できる原稿や素材を確認します。未確定の項目だけを最大 4 問まで尋ね、各問に 2〜4 個の選択肢と推奨案を示します。例えば文字起こしでは言語の指定と自動判定を提示し、言語が分かっているなら明示を勧めます。無人実行では推奨設定を採用し、仮定を記録します。**進む条件** — 必須の素材と、必要な場合は話者の同意がそろっていること。そろわなければ停止します。
 3. **1 案を計画する。** 操作、素材、モデルまたは専用の処理経路、言語、想定の長さ、合格条件を記録します。読み上げのモデルを選ぶときは `orc tts models list --json` を使います。`orc tts models get <model> --json` で `voice_family` を確認し、その値を `orc tts voices list --family <family> --json` に渡します。たとえば `qwen-audio-3.0-tts` は `qwen` です。声の対応言語と `supported_models` を確認します。声の変換には `orc tts voices list --family eleven --purpose voice_change --json` を使います。[メディア入力の要件](references/core-media-inputs.md) に従って素材の長さを測ります。依頼と同じ言語で答えます。**進む条件** — 素材を取得でき、モデルが入力に対応していること。
-4. **費用を確認する。** [費用ガイド](references/core-cost.md) に従います。公開の `orc estimate` エンドポイントは画像と動画の生成入力に対応しています。次の読み上げ例は見積もりコマンドの書式を確認するためのプレビューです。
+4. **費用を確認する。** [費用ガイド](references/core-cost.md) に従い、読み上げに使うモデルをカタログで確認します。
 
    ```bash
-   orc estimate qwen-audio-3.0-tts --input '{"model":"qwen-audio-3.0-tts","transcript":"ご利用ありがとうございます。","voice":{"id":"Ono_Anna"},"language":"ja"}' --json --dry-run
+   orc tts models get qwen-audio-3.0-tts --json
    ```
 
-   位置引数はモデル ID のみです。`model` を含むリクエスト項目はすべて API のフィールド名で `--input` の JSON に入れます。`orc estimate` に指定できるリクエスト用フラグは `--input` のみです。読み上げの料金は `orc tts models get <model> --json` で `data.model.pricing` を確認します。適用される単価と最低課金文字数を反映します。
+   `data.model.pricing` を確認します。文字数に応じた料金では、原稿ごとに最低課金文字数を適用し、課金対象の文字数に単価を掛けます。1,000 文字あたりの単価なら、課金対象の文字数を 1,000 で割ってから掛けます。固定料金なら生成 1 回あたりの単価に生成回数を掛けます。`--dry-run` では送信内容を確認できます。料金は表示されません。
 
    専用の処理経路は、以下の基準で計算します。USD 建てのワークスペースでは、[Orchestor Platform の料金表](https://platform.orchestor.io/pricing) の該当行を使います。
 

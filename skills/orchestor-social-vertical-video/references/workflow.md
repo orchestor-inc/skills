@@ -8,7 +8,7 @@ Use the [platform guide](platforms.md) before deciding caption placement. For a 
 
 ## Quote the selected route
 
-Use the [cost guide](core-cost.md). Price each trim and audio-detach job using the dedicated Video Trim (`orchestor/video-trim-1.0`) and Audio Detach (`orchestor/audio-detach-1.0`) flat rates. Estimate reframe at the selected resolution and actual source duration per shot. Use the planned generation seconds for a new shot. For optional music, quote the flat Music 1.0 (`orchestor/music-1.0`) rate. If transcription is needed, quote STT 1.0 (`orchestor/stt-1.0`) by started minute of source audio. Use [Orchestor pricing](https://platform.orchestor.io/pricing) for supported USD rows and confirm the workspace rate.
+Use the [cost guide](core-cost.md). Price each trim and audio-detach job using the dedicated Video Trim (`orchestor/video-trim-1.0`) and Audio Detach (`orchestor/audio-detach-1.0`) flat rates. For reframe and new shots, read `data.model.pricing` from `orc video models get <model> --json`. Apply the rate for the chosen resolution to the billable source duration per reframe shot, or use the planned generation seconds for a new shot. If the catalog omits the rate, use a verified rate for that operation in the workspace billing unit or pause. For optional music, quote the flat Music 1.0 (`orchestor/music-1.0`) rate. If transcription is needed, quote STT 1.0 (`orchestor/stt-1.0`) by started minute of source audio. Use [Orchestor pricing](https://platform.orchestor.io/pricing) for supported USD rows and confirm the workspace rate.
 
 Run `orc timeline plan` for a started-minute render estimate. Use planned durations and sample media URLs if sources are pending. The plan checks structure and quotes the render, and the actual inputs must be measured and checked again before rendering. If using `veed-subtitles`, include each billed caption export at the selected style rate with a 60-second minimum. Price only distinct exports. Local captions add no Orchestor generation job. Check local editing and upload tools before choosing that path. Reconcile the real quantities against the approved total.
 
@@ -20,7 +20,7 @@ The example trims seconds 2–10, reframes the resulting 8-second clip, and deta
 
 ```bash
 orc video trim --video-url https://storage.googleapis.com/example-creative-media/pj-files/master.mp4 --start 2 --end 10 --precision exact --audio keep --json --dry-run
-orc estimate luma-ray-3.2-reframe --input '{"model":"luma-ray-3.2-reframe","video_url":"https://example.com/select-01.mp4","aspect_ratio":"9:16","resolution":"1080p","prompt":"Track the demonstrator and keep both hands and the work surface in frame."}' --json --dry-run
+orc video models get luma-ray-3.2-reframe --json
 orc video generate --model luma-ray-3.2-reframe --video-url https://example.com/select-01.mp4 --aspect-ratio 9:16 --resolution 1080p --prompt 'Track the demonstrator and keep both hands and the work surface in frame.' --idempotency-key desk-reframe-01 --wait --json --dry-run
 orc video audio-detach --video-url https://storage.googleapis.com/example-creative-media/pj-files/select-01.mp4 --export-format wav --json --dry-run
 ```

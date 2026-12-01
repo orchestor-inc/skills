@@ -5,9 +5,9 @@ description: >-
   使う場面: 「assemble these clips」「render my timeline」「put clips under narration」「join these audio files」「split audio into ranges」「put a picture over this video」「動画をつないで」「音声を結合して」。
   組み合わせ: orchestor-video-edit（クリップを用意する）、orchestor-text-to-speech（ナレーションを用意する）、orchestor-background-music（BGM を作る）。
   使わない場面: 新しいシーンの生成（orchestor-generate）、単一動画の字幕付けや切り出し（orchestor-video-edit）、読み上げ音声の作成（orchestor-text-to-speech）、BGM の生成（orchestor-background-music）。
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
@@ -39,7 +39,7 @@ allowed-tools: Bash
    printf '%s\n' '{"audio":{"mode":"silence","duration_seconds":4},"video":[{"source_url":"https://storage.googleapis.com/example-creative-media/pj-files/clip-a.mp4","start":0,"duration":4}]}' | orc timeline plan --stdin --json
    ```
 
-   `valid: true` を確認します。ワークスペースの課金単位に応じて `estimated_credits` または `estimated_usd` を使い、`billable_minutes` も伝えます。レンダリングでは出力尺を分単位で切り上げます。事前検査ではジョブの作成や課金は発生しません。`--dry-run` を付けるとリクエストの確認だけを行います。
+   `valid: true` を確認します。ワークスペースの課金単位に応じて `estimated_credits` または `estimated_usd` を使い、`billable_minutes` も伝えます。レンダリングでは出力尺を分単位で切り上げます。事前検査ではジョブの作成や課金は発生しません。`--dry-run` では送信内容を確認できます。料金は表示されません。
 
    音声編集や合成だけの場合は、Timeline Audio（`orchestor/timeline-1.0/audio`）または Timeline Compose（`orchestor/timeline-1.0/compose`）の 1 ジョブあたりの固定料金を使います。USD 建てのワークスペースでは、[Orchestor Platform の料金表](https://platform.orchestor.io/pricing) の該当行を使います。適用できる見積もりや単価がなければ、見積もりを出せない旨と操作の課金基準を伝え、送信前に確認を求めます。件数、単価、合計額、分かる範囲で所要時間を伝えます。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。
 

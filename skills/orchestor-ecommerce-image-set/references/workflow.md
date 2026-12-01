@@ -31,7 +31,7 @@ If the user has no marketplace yet, state the planning size and treat it as a st
 
 ## Quote the complete set
 
-Check `orc image models get <model> --json` for reference inputs, resolution and price. Quote generated secondaries with the estimate route or catalog price. Check the Remove Background row for `orchestor/rmbg-1.0` in the applicable billing unit. Use the dedicated pricing row for USD workspaces and a verified workspace credit rate for credits workspaces. [Orchestor Platform pricing](https://platform.orchestor.io/pricing)
+Check `orc image models get <model> --json` for reference inputs, resolution and price. For generated secondaries, multiply the rate for the selected settings in `data.model.pricing` by the billable image count. Check the Remove Background row for `orchestor/rmbg-1.0` in the applicable billing unit. Use the dedicated pricing row for USD workspaces and a verified workspace credit rate for credits workspaces. [Orchestor Platform pricing](https://platform.orchestor.io/pricing)
 
 For optional enhancement, use the verified operation rate or MCP quote. Pass a confirmed uploaded image `media_id` or completed image `job_id` as `params.image_id`, measured source pixel `width` and `height`, and `resolution` of `2k` or `4k` to `upscale_image`. Set `params.get_cost: true` to obtain the flat credit quote without submitting. Read the exposed schema. If a future source is not yet available, use a verified rate for a capped contingency or quote that step once the source exists. Pause required paid work with an unavailable rate until it is priced or the user approves a reduced scope.
 
@@ -44,11 +44,11 @@ Show a line for each operation and the total. For five assets from a busy source
 3. Prefer a model resolution with enough pixels for the target crop. Enhance only if the best source is small and local resizing leaves insufficient detail. When `upscale_image` is available and authorized, use the quoted inputs with `get_cost` omitted, follow the connector's approval and idempotency controls, and poll its job. Compare labels, edges and texture to the source. When only the CLI is available, choose a higher-resolution source or local interpolation if sharpness survives. Record any remaining gap.
 4. Export, decode and measure every file. Check the agreed size, coverage, profile, bytes and format. Compare the export with the original and mark each rubric row. Name one defect per repair and start with local fixes. Track spend before each paid repair. Stop after three rounds.
 
-The examples preview a cutout, a quote request and a secondary generation. Use a distinct key per approved request. `orc image remove-background` uses the job lookup flow without `--wait`.
+Look up the model price before running any paid stage. The cutout and secondary generation commands with `--dry-run` preview exact requests and contain no price. Use a distinct key per approved request. `orc image remove-background` uses the job lookup flow without `--wait`.
 
 ```bash
 orc image remove-background --image-url https://example.com/bottle.png --mode async --idempotency-key listing-bottle-cutout --json --dry-run
-orc estimate gpt-image-2.6 --input '{"model":"gpt-image-2.6","image_urls":["https://example.com/bottle.png"],"prompt":"Same bottle on a breakfast table, preserve its finish and label, no added lettering","aspect_ratio":"1:1","resolution":"2K","num_images":1}' --json --dry-run
+orc image models get gpt-image-2.6 --json
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/bottle.png --prompt 'Same bottle on a breakfast table, preserve its finish and label, no added lettering' --aspect-ratio 1:1 --resolution 2K --num-images 1 --idempotency-key listing-bottle-lifestyle --wait --json --dry-run
 ```
 

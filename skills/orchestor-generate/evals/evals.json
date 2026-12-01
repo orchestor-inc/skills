@@ -31,17 +31,19 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc video models get",
+        "orc video models get seedance-2.5 --json",
         "orc video generate"
       ],
-      "forbidden_commands": [],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
       "spend_gate": "quote_then_wait",
       "expected_output": "Plan five seconds at 16:9 with seedance-2.5 and quote the text-to-video rate.",
       "assertions": [
         "Uses the requested duration and ratio",
         "Distinguishes cloud motion from camera movement",
         "Waits for approval",
-        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
+        "Uses data.model.pricing from the catalog to quote five billable seconds at the applicable text-to-video rate. Treats any dry run as a request preview only."
       ]
     },
     {

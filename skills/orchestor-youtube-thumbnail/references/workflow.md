@@ -31,10 +31,10 @@ Use `orc image models get <model> --json` to check reference support, ratio, res
 
 Use this prompt template. “Reference 1 is [identity or frame]. Reference 2 is [role, if provided]. Show [verified scene or subject with one dominant focus] at [framing]. Preserve [physical details]. Use [light and background contrast]. Leave [location] quiet for a short overlay. Add no new lettering or logos.” Omit `--image-urls` for a generic subject without a supplied reference. When the user accepts generated text, specify the exact phrase and check spelling and line breaks. Use a supplied logo or a local overlay for required brand text.
 
-For multiple references, use one comma-separated argument with no spaces. Preview with distinct keys. Replace the example inputs and keys before production. Use `orc jobs status <id>` and `orc jobs result <id>` to recover a timed-out wait.
+For multiple references, use one comma-separated argument with no spaces. Read `data.model.pricing` from the catalog and price the billable widescreen and vertical images at the applicable rates. Use distinct keys for the two generation previews. The previews contain no price. Replace the example inputs and keys before production. Use `orc jobs status <id>` and `orc jobs result <id>` to recover a timed-out wait.
 
 ```bash
-orc estimate gpt-image-2.6 --input '{"model":"gpt-image-2.6","image_urls":["https://example.com/tap.png"],"prompt":"Same tap on the left, one water drop, clean dark space at right, no added lettering","aspect_ratio":"16:9","resolution":"2K","num_images":1}' --json --dry-run
+orc image models get gpt-image-2.6 --json
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/tap.png --prompt 'Same tap on the left, one water drop, clean dark space at right, no added lettering' --aspect-ratio 16:9 --resolution 2K --num-images 1 --idempotency-key thumbnail-tap-concept01 --wait --json --dry-run
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/tap.png,https://example.com/selected-wide.png --prompt 'Use image 1 for the tap and image 2 for the selected composition. Reframe the same tap and one water drop centrally, leave the upper middle quiet, no added lettering' --aspect-ratio 9:16 --resolution 2K --num-images 1 --idempotency-key thumbnail-tap-vertical --wait --json --dry-run
 ```

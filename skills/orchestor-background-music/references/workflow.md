@@ -26,7 +26,7 @@ Before starting the cue, quote the following items as applicable. Use the matchi
 
 | Stage | Quantity |
 | --- | --- |
-| Music generation | Planned takes × live per-audio rate or fixed Music 1.0 rate. |
+| Music generation | Planned takes × per-audio rate from `data.model.pricing` in `orc music models get <model> --json`. For `orc music generate-default`, use the fixed Music 1.0 rate. |
 | Source audio extraction | Audio Detach (`orchestor/audio-detach-1.0`) per job if speech must be extracted and no matching track is supplied. |
 | Cut or join music as a separate asset | Timeline Audio (`orchestor/timeline-1.0/audio`) per job if required. |
 | Mix and render | `orc timeline plan` on the measured cut with same-workspace placeholder URLs for any speech or soundtrack files that are still pending. Quote `estimated_credits` or `estimated_usd` and `billable_minutes`. Render bills by started minute. |

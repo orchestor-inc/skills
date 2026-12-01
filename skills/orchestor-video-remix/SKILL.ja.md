@@ -5,9 +5,9 @@ description: >-
   使う場面: 「import this TikTok」「import this Instagram Reel」「show restyle presets」「remix a reference video」「copy this dance onto my character」「use Remix Lite」「use Kling motion control」「この動画の動きを移して」「リールを取り込んで」。
   組み合わせ: orchestor-video-edit（参照動画の切り出しや仕上げ）、orchestor-video-timeline（完成動画の組み立て）。
   使わない場面: 単一クリップの切り出しや字幕付け（orchestor-video-edit）、プロンプトから新しいシーンを生成する作業（orchestor-generate）。
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
@@ -42,7 +42,7 @@ allowed-tools: Bash
    | `orc remix-lite motion-transfer` | Remix Lite Motion Transfer（`orchestor-remix-lite`）。480p の単価。 |
    | `orc kling motion-control` | Kling 3 Motion Control（`kling-3-motion-control`）。元動画の実測秒数を整数に切り上げます。 |
 
-   Remix と Lite では、元動画の実測秒数を `s` とし、プロバイダーのフレーム数の丸めを含めて `max(ceil(s), max(81, 4 × ceil(s × 16 / 4) + 1) / 16)` 秒を課金対象にします。選んだ操作と解像度の単価を掛けます。公開の `orc estimate` は画像と動画の生成入力に対応し、動き転写の `--dry-run` はリクエストを確認するだけです。Kling のモデル機能は `orc video models get kling-3-motion-control --json` で確認します。見積もりには上の専用操作の単価を使います。
+   Remix と Lite では、元動画の実測秒数を `s` とし、プロバイダーのフレーム数の丸めを含めて `max(ceil(s), max(81, 4 × ceil(s × 16 / 4) + 1) / 16)` 秒を課金対象にします。選んだ操作と解像度の単価を掛けます。動き転写の `--dry-run` では送信内容を確認できます。料金は表示されません。Kling のモデル機能は `orc video models get kling-3-motion-control --json` で確認します。見積もりには上の専用操作の単価を使います。
 
    適用できる見積もりや単価がなければ、見積もりを出せない旨と操作の課金基準を伝え、送信前に確認を求めます。件数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。
 5. **送信と確認。** 承認済みのリクエストを一度だけ送信します。動き転写には固定の `--idempotency-key` を使います。ここで扱う操作には `--wait` がありません。取り込みは `orc media-imports get <media_import_id> --json` で確認します。結果が準備できるまで `orc jobs status <id>` で状態を確認し、`orc jobs result <id>` で取得します。ジョブの照会にはこの 2 つのコマンドだけを使います。送信できたか分からない場合は、再送前に元のリクエストを確認します。

@@ -5,9 +5,9 @@ description: >-
   Use when: "assemble these clips", "render my timeline", "put clips under narration", "join these audio files", "split audio into ranges", "put a picture over this video", "動画をつないで", "音声を結合して".
   Chain with: orchestor-video-edit (prepare clips), orchestor-text-to-speech (prepare narration), orchestor-background-music (make a soundtrack).
   NOT for: generating a new scene (use orchestor-generate), burning captions or trimming a single video (use orchestor-video-edit), or making new speech (use orchestor-text-to-speech) or music (use orchestor-background-music).
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
@@ -37,7 +37,7 @@ Assemble saved media into a finished cut, join or split audio, or place a still 
    printf '%s\n' '{"audio":{"mode":"silence","duration_seconds":4},"video":[{"source_url":"https://storage.googleapis.com/example-creative-media/pj-files/clip-a.mp4","start":0,"duration":4}]}' | orc timeline plan --stdin --json
    ```
 
-   Require `valid: true`. Use its `estimated_credits` or `estimated_usd` in the workspace billing unit and report `billable_minutes`. Render bills by the started minute of output. The preflight creates no job or charge. Adding `--dry-run` previews the request only.
+   Require `valid: true`. Use its `estimated_credits` or `estimated_usd` in the workspace billing unit and report `billable_minutes`. Render bills by the started minute of output. The preflight creates no job or charge. Use `--dry-run` to preview the exact request. The preview contains no price.
 
    For standalone audio and compose, use the matching row in [Orchestor Platform pricing](https://platform.orchestor.io/pricing) for USD-billed workspaces. Use the flat per-job Timeline Audio (`orchestor/timeline-1.0/audio`) or Timeline Compose (`orchestor/timeline-1.0/compose`) rate. These dedicated operations use their own pricing. If no applicable quote or rate is available, say “quote unavailable”, state the operation’s billing basis, and ask before submitting. Report job count, unit rate, total, and approximate time if known. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote.
 

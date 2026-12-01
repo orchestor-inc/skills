@@ -5,9 +5,9 @@ description: >-
   使う場面: 「画像を生成」「画像を編集」「動画を作って」「写真を動画に」「最初と最後のフレームを指定」「モデルを選んで」「生成状況を確認」「generate an image」「animate this photo」。
   組み合わせ: orchestor-video-timeline（生成したクリップの編集と結合）、orchestor-text-to-speech（ナレーションの作成）。
   使わない場面: 商品写真を使った商品画像（orchestor-product-photoshoot）、既存動画の編集（orchestor-video-edit）、動きの転写や動画のスタイル変更（orchestor-video-remix）。
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<prompt or job ID> [reference images] [model]"
 allowed-tools: Bash
@@ -36,14 +36,14 @@ allowed-tools: Bash
 1. **準備。** [セットアップ](references/core-setup.md)を最初に読みます。対象のワークスペースで CLI または対応する MCP ツールを使います。既存ジョブはその ID を `orc jobs status <id>` と `orc jobs result <id>` に渡し、生成は省きます。**次へ進む条件**は、対象のワークスペースに接続でき、実行経路が決まっていることです。
 2. **依頼内容の確認。** 依頼文、添付ファイル、決定済みの内容を先に確認します。未確定の項目だけを最大 4 問、各 2〜4 択で聞き、推奨案を示します。無人実行では、選べる項目は推奨案を使い、その内容を記録します。**次へ進む条件**は、被写体が決まり、必須の素材がそろっていることです。
 3. **計画。** モデルを選ぶときは `orc image models list --json` または `orc video models list --json` を実行します。見積もり前に `orc image models get <model> --json` または `orc video models get <model> --json` で、利用可否、機能、操作ごとの制約を確認します。枚数または尺、縦横比、参照素材の役割、プロンプトを決めます。動画では被写体の動きとカメラの動きを別々に指定します。構図を維持したい場合はカメラを固定します。**次へ進む条件**は、モデルが利用可能で、依頼内容に対応していることです。
-4. **費用の確認。** [費用の手順](references/core-cost.md) に従い、実際の入力で見積もります。
+4. **費用の確認。** [費用の手順](references/core-cost.md) に従い、選んだモデルをカタログで確認します。
 
    ```bash
-   orc estimate gpt-image-2.6 --input '{"model":"gpt-image-2.6","prompt":"A red cube on white","num_images":1}' --json
-   orc estimate seedance-2.5 --input '{"model":"seedance-2.5","prompt":"Clouds over a coast at dawn","duration_seconds":5}' --json
+   orc image models get gpt-image-2.6 --json
+   orc video models get seedance-2.5 --json
    ```
 
-   位置引数はモデル ID のみです。`model` を含むリクエスト項目はすべて API のフィールド名で `--input` の JSON に入れます。`orc estimate` に指定できるリクエスト用フラグは `--input` のみです。エラー時は `orc image models get <model> --json` または `orc video models get <model> --json` で `data.model.pricing` を取得します。操作と設定に合う単価に合計枚数や尺を掛けます。ジョブ数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。クレジット建てで見積もりが USD のみの場合は、カタログのクレジット単価を使います。価格を確認できなければ、見積もりを出せないことを伝えて停止します。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。対話中に画像をちょうど 1 枚依頼され、確認済みの価格が 2 クレジット以下なら、事前確認を求められていない場合に限り実行し、納品時に価格を伝えます。
+   `data.model.pricing` で操作や設定に合う単価を確認し、課金対象の合計枚数または動画の尺を掛けます。`--dry-run` では送信内容を確認できます。料金は表示されません。ジョブ数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。価格を確認できなければ、見積もりを出せないことを伝えて停止します。
 
 5. **送信。** CLI では `--wait` を使い、ジョブ ID を記録します。リクエストごとに固有の `--idempotency-key` を付け、同じ入力を再送するときだけ同じキーを使います。待機がタイムアウトしたら、元のジョブを確認します。結果が準備できるまで `orc jobs status <id>` で状態を確認し、`orc jobs result <id>` で取得します。ジョブの照会にはこの 2 つのコマンドだけを使います。 MCP では対応するジョブ用ツールを使います。**次へ進む条件**は、成功したジョブの結果を取得できていることです。
 6. **検品。** 成果物を 1 つずつ開きます。動画を再生して被写体とカメラの動きを確認し、開始画像や終了画像の指定があれば該当フレームを照合します。[検品表](references/qa-rubric.md)の該当項目を PASS または FAIL にします。**次へ進む条件**は、不合格と未確認の項目を記録していることです。

@@ -27,10 +27,10 @@ Before any paid step, quote the applicable lines below. For USD-billed dedicated
 | Burned-in captions | `veed-subtitles`, per measured caption-source second with a 60-second minimum. Dynamic styles cost 2× the basic rate. Budget one job per target. |
 | Optional QA jobs | Add any needed paid extract and target-audio transcription per target, using the same dedicated rates. Reuse existing evidence where possible. |
 
-Check `orc video models get veed-subtitles --json`. For the initial caption quote, use the source video's measured duration and planned style as the provisional inputs. Try `orc estimate` and fall back to the verified rate for that style and duration if needed. This command illustrates the pricing request. Run it without `--dry-run` to request a quote.
+Read `data.model.pricing` from the caption model lookup. For the initial quote, multiply the selected style rate by the source video's billable seconds, with a 60-second minimum. Use a verified style rate if the catalog omits it. Recheck with the dubbed cut's measured duration before submitting. A caption generation command with `--dry-run` previews the exact request and contains no price.
 
 ```bash
-orc estimate veed-subtitles --input '{"model":"veed-subtitles","video_url":"https://example.com/demo-en.mp4","duration_seconds":25,"captions":{"style":"simple","position":"bottom"}}' --json --dry-run
+orc video models get veed-subtitles --json
 ```
 
 Quote the sum with any assumptions. Before caption submission, check the actual duration and cost against the approved total.

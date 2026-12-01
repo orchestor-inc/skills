@@ -41,10 +41,10 @@ Check the model's reference count, ratios, resolution and price with `orc image 
 
 Use this prompt template. “Reference 1 shows [product and SKU]. Preserve its [shape, finish, color, packaging]. Show [visual and setting] with [lighting and camera]. Frame for [placement and ratio]. Keep [copy area] clear and add no ad lettering. Change only [visual variable] from [baseline], keeping [fixed elements].” For a ratio-only recompose, supply the original product and accepted baseline if the model allows both. Use the former for identity and the latter for layout.
 
-These commands preview a quote request, a square baseline and a vertical adaptation. Replace the sample inputs and keys. Open the baseline first and record each job against its row. If `--wait` times out, recover via `orc jobs status <id>` and `orc jobs result <id>`.
+Read `data.model.pricing` from the catalog and multiply the rate for the selected edit settings by the billable count. The two generation commands preview the exact requests for a square baseline and a vertical adaptation. The previews contain no price. Replace the sample inputs and keys. Open the baseline first and record each job against its row. If `--wait` times out, recover via `orc jobs status <id>` and `orc jobs result <id>`.
 
 ```bash
-orc estimate gpt-image-2.6 --input '{"model":"gpt-image-2.6","image_urls":["https://example.com/mug.png"],"prompt":"Same mug on stone, soft light, left space, no added lettering","aspect_ratio":"1:1","resolution":"2K","num_images":1}' --json --dry-run
+orc image models get gpt-image-2.6 --json
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/mug.png --prompt 'Same mug on stone, soft light, left space, no added lettering' --aspect-ratio 1:1 --resolution 2K --num-images 1 --idempotency-key ad-mug-square --wait --json --dry-run
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/mug.png --prompt 'Same mug on stone, soft light, clear upper middle inside safe area, no added lettering' --aspect-ratio 9:16 --resolution 2K --num-images 1 --idempotency-key ad-mug-vertical --wait --json --dry-run
 ```

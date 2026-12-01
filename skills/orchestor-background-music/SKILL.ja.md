@@ -6,9 +6,9 @@ description: >-
   組み合わせ: orchestor-video-timeline（複数のクリップを組み立てる）。
   使わない場面: 既存音源を重ねるだけの編集（orchestor-video-timeline）、ナレーションの読み上げ（orchestor-text-to-speech）。
 license: MIT
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 argument-hint: "<mood, tempo, length, use> [video to mix]"
 allowed-tools: Bash
 ---
@@ -31,7 +31,7 @@ allowed-tools: Bash
 1. **接続を確認する。** [セットアップ](references/core-setup.md) を読み、対象ワークスペースで CLI または対応する MCP ツールを使います。対応ツールがない工程は CLI を使います。**進む条件** — 各工程に使える接続方法があること。
 2. **依頼を確認する。** 先に依頼内容と素材を確認します。未確定の項目を 1 回にまとめ、最大 4 問まで、各問に 2〜4 個の選択肢と推奨案を添えます。無人実行では推奨設定を採用し、仮定を記録します。**進む条件** — 用途、尺、曲調、納品物を確認できていること。合成動画が必要なら、動画と残す音声を確認します。
 3. **計画を書く。** 曲調、テンポ、尺、用途、楽器、歌声の有無、終わり方やループを記録します。動画に合わせる場合は尺を測り、セリフを残す方法、曲を流す区間、音量、フェードや繰り返しを決めます。`orc music models get <model> --json` でモデルを確認します。モデル ID の例は `lyria-3-pro` です。[作業手順](references/workflow.md) でタイムラインの入力も確認します。**進む条件** — モデルが依頼に対応し、素材が動画の尺を満たすこと。
-4. **全工程を見積もる。** [費用](references/core-cost.md) を読み、ワークスペースの課金単位で各有料工程を見積もります。曲の生成、必要な音声抽出、音源の切り出しや結合、動画の書き出しを含めます。音楽はカタログか固定の Music 1.0 の料金を、書き出しは予定尺のタイムラインの見積もりを使います。数量、工程別の小計、合計、分かる範囲で所要時間を示します。**進む条件** — 全体の了承を 1 回得るか、確認済みの合計が既存の承認範囲に収まること。無人実行では提示された予算内に限ります。単価が確認できない工程があれば停止します。
+4. **全工程を見積もる。** [費用](references/core-cost.md) を読み、ワークスペースの課金単位で各有料工程を見積もります。曲の生成、必要な音声抽出、音源の切り出しや結合、動画の書き出しを含めます。カタログの音楽モデルは `orc music models get <model> --json` の `data.model.pricing` で音源 1 件あたりの単価を確認し、予定の生成回数を掛けます。`orc music generate-default` には Music 1.0 の固定料金を使います。書き出しには予定尺で実行した `orc timeline plan` の `estimated_credits` または `estimated_usd` を使います。`--dry-run` では送信内容を確認できます。料金は表示されません。数量、工程別の小計、合計、分かる範囲で所要時間を示します。**進む条件** — 全体の了承を 1 回得るか、確認済みの合計が既存の承認範囲に収まること。無人実行では提示された予算内に限ります。単価が確認できない工程があれば停止します。
 5. **曲を作る。** 作業手順のコマンドでリクエストを確認します。承認済みの生成を `orc music generate --model MODEL --prompt PROMPT --idempotency-key KEY --json` で一度だけ送信し、ジョブ ID を保存します。固定の処理経路には `orc music generate-default --prompt PROMPT --idempotency-key KEY --json` を使います。`orc jobs status <id>` と `orc jobs result <id>` で結果を取得します。音楽コマンドでは `--wait` を使いません。**進む条件** — 有料の編集に進む前に音源を取得できていること。
 6. **試聴して直す。** [評価基準](references/qa-rubric.md) に従います。尺を測り、曲の終わりやループのつなぎ目を聴きます。編集で解決できる場合は切り出し、フェード、音量調整を先に試します。再生成が必要なら不具合を明示し、変更は 1 回につき 1 項目、最大 3 回にします。費用が承認範囲内か確認します。**進む条件** — 用途に合うことを確認するか、不合格・未確認の項目を記録すること。
 7. **動画に合わせる。** 依頼された場合は、確認済みの曲を BGM として重ね、承認済みの元音声をタイムラインの主音声に指定します。セリフを取り出す場合は、保存済みの動画 URL を `orc video audio-detach --video-url VIDEO_URL --json` に渡します。切り出しや結合が必要なら、JSON を保存し、`orc timeline audio --stdin --json < audio.json` を実行します。合成用の JSON には `audio.duration_seconds`、セリフ用の `audio.url`、映像区間の `video`、曲の `soundtrack.url` を入れます。承認前の見積もりと、実際の URL での再検査に `orc timeline plan --stdin --json < mix.json` を使います。有効な計画が予算内なら `orc timeline render --stdin --json < mix.json` で書き出します。タイムラインコマンドでは JSON のパスを位置引数に取らず、冪等キーも指定できません。ジョブ ID を保存し、合成動画を再生します。**進む条件** — セリフの聞きやすさ、曲が流れる時刻、動画全体の尺を確認できていること。

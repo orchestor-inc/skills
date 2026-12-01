@@ -13,8 +13,8 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc video models get",
-        "orc estimate"
+        "orc video models get kling-avatar-2.0",
+        "orc video models get veed-subtitles"
       ],
       "forbidden_commands": [
         "orc creative"
@@ -24,7 +24,8 @@
       "assertions": [
         "Reuses the supplied recording and skips TTS.",
         "Compares framing, lip sync checks, resolution and audio caps at the same measured duration.",
-        "Quotes the dedicated Fabric operation and the selected caption pass."
+        "Quotes the dedicated Fabric operation and the selected caption pass.",
+        "Uses data.model.pricing as the first source for Kling and captions, then uses a verified operation rate or pauses if a required rate is unavailable."
       ]
     },
     {
@@ -151,8 +152,8 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc video models get",
-        "orc estimate"
+        "orc video models get kling-avatar-2.0",
+        "orc video models get veed-subtitles"
       ],
       "forbidden_commands": [
         "orc creative"
@@ -161,7 +162,8 @@
       "expected_output": "Uses the supplied speech and picks one compatible route within the total cap or stops.",
       "assertions": [
         "Does not automatically buy a second model comparison take.",
-        "Tracks the caption pass in the total."
+        "Tracks the caption pass in the total.",
+        "Applies the catalog rate or a verified operation rate and pauses if any required unit rate remains unknown."
       ]
     },
     {

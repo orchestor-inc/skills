@@ -4,9 +4,9 @@ description: >-
   Install and connect the Orchestor CLI, MCP server, and agent skills, or diagnose their setup.
   Use when: "install the Orchestor CLI", "sign in to Orchestor", "select a workspace", "connect Orchestor MCP", "install Orchestor skills", "fix orc status", "Orchestor をセットアップして", "ワークスペースを切り替えて".
   Chain with: orchestor-text-to-speech (use the connection for audio work). NOT for: generating images or video (use orchestor-generate) or editing existing video (use orchestor-video-edit).
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
@@ -33,7 +33,7 @@ Install the Orchestor CLI, connect an agent to the hosted MCP server, install sk
 1. **Set up.** Read [setup](references/core-setup.md) once. Identify whether the request concerns CLI access, hosted MCP access, skills, or a combination. **Gate** — Choose the route that matches the user's task.
 2. **Review the context.** Check the requested client, project, workspace, and existing non-secret status. Ask at most four questions about decisions you cannot infer. Give two to four options and a recommendation per question. For example, recommend project scope for a repository-only skill install and offer user scope for multiple projects. For unattended work, record any recommended defaults you use. **Gate** — Confirm scope before changing a default workspace or replacing a configuration entry. Leave interactive sign-in pending in unattended work.
 3. **Plan.** Identify the configuration or installation scope. For CLI and workspace setup, use `orc status --json` and `orc workspaces list --json`. For the bundled skill inventory, use `orc setup skills --agent claude-code --status` with the requested agent. Preserve existing entries. **Gate** — Use the documented path for the chosen client and skip steps already complete.
-4. **Cost gate.** Setup needs no paid jobs or estimate. **Gate** — Verify CLI access with `orc status --json` or verify the hosted MCP connection with `image_models_list`.
+4. **Cost gate.** Setup is free. **Gate** — Verify CLI access with `orc status --json` or verify the hosted MCP connection with `image_models_list`.
 5. **Apply.** Install, authenticate, select a workspace, or change skills as requested. Use the hosted MCP settings for OAuth. **Gate** — Confirm that each requested step completed or identify the browser or admin step that is pending.
 6. **Judge.** Check `orc status` after CLI setup. For hosted MCP, list image models through the agent after OAuth. For skills, confirm the agent can discover the requested skill in the chosen scope. **Gate** — Mark each requested check as passed, failed, or pending.
 7. **Fix.** Use the diagnosis table and change the setting responsible for the failure. Recheck after each change and stop after three attempts. **Gate** — Keep confirmed results and report any remaining blocker.

@@ -118,7 +118,7 @@ cp -R skills/orchestor-generate ~/.claude/skills/
 | Check your connection | `orc status` |
 | Browse image or video models | `orc image models list` / `orc video models list` |
 | Generate an image or video | `orc image generate` / `orc video generate` |
-| Quote and then track a job | `orc estimate`, then `orc jobs status` / `orc jobs result` after submission |
+| Quote and then track a job | Read `data.model.pricing` with the matching `orc <image\|video\|tts\|music> models get <model> --json` command or use the dedicated operation’s price source. After submission, use `orc jobs status` and `orc jobs result`. |
 | Edit a video | `orc video trim` / `orc video upscale` |
 | Synthesize speech or transcribe a recording | `orc tts generate` / `orc stt transcribe` |
 | Import or remix a reference clip | `orc media-imports create` / `orc remix motion-transfer` |

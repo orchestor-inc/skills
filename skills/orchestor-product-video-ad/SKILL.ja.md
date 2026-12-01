@@ -5,10 +5,10 @@ description: >-
   使う場面: 「商品広告動画」「商品写真から発売告知動画」「全景・細部・使用シーン入りの動画」「商品広告を 3 比率で」「静止画から商品 CM」「商品写真から商品紹介動画」「商品広告の横長版と縦型版」。
   組み合わせ: orchestor-product-photoshoot（商品静止画）、orchestor-generate（静止画の動画化）、orchestor-text-to-speech（ナレーション）、orchestor-background-music（任意の BGM）、orchestor-video-timeline（完成版の編集）。
   使わない場面: 商品静止画のみ（orchestor-product-photoshoot）、出演者が主役の広告（orchestor-ugc-ad-video）、冒頭だけを変えた本編比較（orchestor-video-ad-hooks）。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 argument-hint: "<product photos> <brief> [durations] [ratios] [budget]"
 allowed-tools: Bash
 ---
@@ -31,7 +31,7 @@ allowed-tools: Bash
 1. **準備。** [セットアップ](references/core-setup.md) を読み、対象ワークスペースで CLI または MCP を選びます。**確認条件** — ワークスペース、素材、必要な編集機能を使えます。
 2. **要件確認。** 商品写真、ブランド素材、確認済みの文言、オファー、配信先、決定済み事項を読みます。写真から確認できる商品面と使用方法を把握します。不明点は下の選択肢を使い、一度に最大 4 問まで確認します。無人実行では推奨値を記録します。**確認条件** — 商品写真と必須の文言・図版がそろっています。
 3. **企画。** 課金前に目的、対象者、訴求 1 点、時間を振ったカット表を返信かファイルに書きます。全景、細部、使用シーン、エンドカードを入れます。カットごとに参照素材、動き、使用範囲、文字、音声、比率別の構図を指定します。**確認条件** — 各カットに参照素材と実物で裏付けられた描写があり、指定比率で成立します。
-4. **全工程の見積もり。** 静止画、各カットの動画化、任意の TTS と音楽、必要な文字・ロゴの合成、比率ごとのレンダーを明細にします。現行のモデル情報と対応する `orc estimate`、レンダーの `orc timeline plan` で見積もります。**確認条件** — 合計が既存の承認範囲内、または見積もり全体に 1 回の承認を得ています。無人実行は全額を賄える予算が必要です。
+4. **全工程の見積もり。** 静止画、各カットの動画化、任意の TTS と音楽、必要な文字・ロゴの合成、比率ごとのレンダーを明細にします。画像、動画、TTS、音楽は該当する `models get <model> --json` で `data.model.pricing` を確認し、単価に課金対象の枚数、秒数、文字数または生成回数を掛けます。専用操作には所定の料金を、レンダーには `orc timeline plan` の `estimated_credits` または `estimated_usd` を使います。**確認条件** — 合計が既存の承認範囲内、または見積もり全体に 1 回の承認を得ています。無人実行は全額を賄える予算が必要です。
 5. **素材作成と点検。** [詳しい手順](references/workflow.md) に沿って実物写真から静止画を作るか、使える支給画像を再利用します。静止画は動画化に課金する前に参照写真と照合します。各カットを画像から動画にします。対応するコマンドには `--wait` と個別の冪等キーを指定します。ジョブ ID を記録し、使用範囲、忠実度、構図、音声を [検査項目](references/qa-rubric.md) に照らして確認します。**確認条件** — エンドカードの背景と文字素材を含め、採用する全素材が合格しています。
 6. **編集。** 正確なロゴと文言をエンドカードに重ねます。素材の実尺を測り、比率別のプログラムを検証して、それぞれ 1 回だけレンダーします。ID を控え、`orc jobs status` と `orc jobs result` で結果を取得します。各 MP4 を冒頭からエンドカードまで再生します。**確認条件** — 各比率で尺、セーフエリア、商品の忠実度、文字、音声が合格しています。
 7. **修正。** 不合格項目を特定し、編集で直せる箇所から着手して 1 回に 1 項目だけ変えます。合格済みカットを再利用し、編集を変えた場合は再検証します。有料の修正は残りの承認額を確認し、最大 3 回で止めます。**確認条件** — 必須項目が合格したか、残った問題を記録しました。
@@ -53,15 +53,15 @@ allowed-tools: Bash
 対象外の依頼は該当スキルに引き継いだ時点で、この手順を終えます。静止画だけの依頼は、コマンドを計画する前に `orchestor-product-photoshoot` に引き継ぎます。値は実際の入力に置き換えます。コマンドは 1 行ずつ書き、手順の説明は利用者の言語で別に書きます。承認前の有料操作には `--dry-run` を付けます。
 
 - `orc image models list --json` または `orc video models list --json` で候補を探します。`orc video models get seedance-2.5 --json` で動画化の仕様と現行料金を確認します。
-- `orc estimate seedance-2.5 --input '{"model":"seedance-2.5","prompt":"Slow push","image_url":"https://storage.googleapis.com/example-creative-media/pj-files/product.png","duration_seconds":5}' --json --dry-run` にはモデル ID を 1 つ指定し、インライン JSON に `model`、`image_url`、`duration_seconds` などの API フィールドを渡します。静止画も同じ構文で画像モデルとリクエストを渡します。
 - `orc image generate --model gpt-image-2.6 --image-urls photo-url --prompt "承認済みの画" --aspect-ratio 16:9 --wait --json` に参照 URL をカンマ区切りで指定できます。
 - `orc video generate --model seedance-2.5 --image-url still-url --prompt "承認済みの動き" --duration-seconds 5 --aspect-ratio 16:9 --generate-audio false --wait --json` で確認済みの静止画を動画化します。
 - `orc timeline compose --stdin --json < end-card.json` で承認済みロゴや文字を合成できます。`orc timeline plan --stdin --json < product-wide.json` と `orc timeline render --stdin --json < product-wide.json` に同じ JSON を渡します。寸法は `output.width` と `output.height` で指定します。タイムラインに `--wait` と `--idempotency-key` はありません。
 
-実素材の値を入れる前に、リクエストの形式をプレビューできます。
+5 秒のカットは、カタログで確認した画像から動画への変換単価に 5 秒を掛けて見積もります。`--dry-run` で送信内容を確認できます。料金は表示されません。
 
 ```bash
-orc estimate seedance-2.5 --input '{"model":"seedance-2.5","prompt":"Slow push toward the product","image_url":"https://storage.googleapis.com/example-creative-media/pj-files/product.png","duration_seconds":5,"aspect_ratio":"16:9","generate_audio":false}' --json --dry-run
+orc video models get seedance-2.5 --json
+orc video generate --model seedance-2.5 --prompt "Slow push toward the product" --image-url https://storage.googleapis.com/example-creative-media/pj-files/product.png --duration-seconds 5 --aspect-ratio 16:9 --generate-audio false --json --dry-run
 ```
 
 ## 納品

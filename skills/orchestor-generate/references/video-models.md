@@ -14,7 +14,7 @@ orc video models get veo-3.1-lite --json
 
 ## Catalog snapshot
 
-The snapshot is from December 1, 2026. Use cases are based on the listed operations. Reference counts in parentheses are catalog limits. Rates are credits per second for the stated operation. An unlisted rate requires a successful estimate or another verified price before submission.
+The snapshot is from December 1, 2026. Use cases are based on the listed operations. Reference counts in parentheses are catalog limits. Rates are credits per second for the stated operation. Check the live catalog for an unlisted rate. If the catalog omits it, use a verified price for the operation or pause before submission.
 
 ### Generation
 

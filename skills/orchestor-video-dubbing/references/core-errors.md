@@ -10,7 +10,7 @@ With `--json`, the CLI emits `success: false` with a normalized numeric `error.c
 | `401` / authentication | Run `orc auth login` or reauthorize the MCP connection. In CI, check secret injection without printing the key. |
 | `402` / credits or entitlement | Stop. Tell the user to check the workspace credit balance or plan before resuming. |
 | `403` / workspace access | Check the selected workspace and the credential's scope or membership. Ask for access when needed. |
-| `404` / missing resource | Check the ID and workspace. If the alpha estimate is missing, quote from the catalog. |
+| `404` / missing resource | Check the ID and workspace. |
 | `409` / idempotency conflict | Check the original request. An in-progress request should be polled or retried with the identical key and payload after the indicated delay. A key tied to a different payload must stay with that original request. |
 | `422` / unprocessable input | Inspect the field details, media type, and model constraints. Correct the input before submitting again. |
 | `429` / rate or concurrency limit | Honor the retry delay if present. Otherwise back off with jitter. Resume the existing job or reuse the original key for an identical request where supported. |

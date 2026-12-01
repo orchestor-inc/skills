@@ -118,7 +118,7 @@ cp -R skills/orchestor-generate ~/.claude/skills/
 | 接続状態を確認する | `orc status` |
 | 画像・動画モデルの一覧を見る | `orc image models list` / `orc video models list` |
 | 画像・動画を生成する | `orc image generate` / `orc video generate` |
-| 見積もりとジョブの確認 | `orc estimate` で見積もり、投入後は `orc jobs status` / `orc jobs result` |
+| 見積もりとジョブの確認 | 該当する `orc <image\|video\|tts\|music> models get <model> --json` の `data.model.pricing` または専用操作の料金で見積もります。送信後は `orc jobs status` と `orc jobs result` で確認します。 |
 | 動画を編集する | `orc video trim` / `orc video upscale` |
 | 読み上げ・文字起こしをする | `orc tts generate` / `orc stt transcribe` |
 | 参考動画を取り込む・リミックスする | `orc media-imports create` / `orc remix motion-transfer` |

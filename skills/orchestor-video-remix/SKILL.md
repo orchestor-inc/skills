@@ -5,9 +5,9 @@ description: >-
   Use when: "import this TikTok", "import this Instagram Reel", "show restyle presets", "remix a reference video", "copy this dance onto my character", "use Remix Lite", "use Kling motion control", "この動画の動きを移して", "リールを取り込んで".
   Chain with: orchestor-video-edit (trim the reference or finish the output), orchestor-video-timeline (assemble the finished cut).
   NOT for: trimming or captioning a single clip (use orchestor-video-edit), or generating a scene from a prompt (use orchestor-generate).
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
@@ -40,7 +40,7 @@ Import a reference, look up restyle presets, or apply reference motion to a char
    | `orc remix-lite motion-transfer` | Remix Lite Motion Transfer (`orchestor-remix-lite`) at 480p. |
    | `orc kling motion-control` | Kling 3 Motion Control (`kling-3-motion-control`), per measured source second rounded up. |
 
-   For Remix and Lite, let `s` be measured source seconds. Use `max(ceil(s), max(81, 4 × ceil(s × 16 / 4) + 1) / 16)` billable seconds to account for provider frame rounding. Multiply by the rate for the selected route and resolution. The public `orc estimate` endpoint accepts image and video generation inputs, and a dedicated motion `--dry-run` previews the request only. For Kling model capabilities, use `orc video models get kling-3-motion-control --json`. For pricing, use the dedicated rate above.
+   For Remix and Lite, let `s` be measured source seconds. Use `max(ceil(s), max(81, 4 × ceil(s × 16 / 4) + 1) / 16)` billable seconds to account for provider frame rounding. Multiply by the rate for the selected route and resolution. Use `--dry-run` to preview the exact motion request. The preview contains no price. For Kling model capabilities, use `orc video models get kling-3-motion-control --json`. For pricing, use the dedicated rate above.
 
    If no applicable quote or rate is available, say “quote unavailable”, state the operation’s billing basis, and ask before submitting. State the job count, unit rate, total in the workspace billing unit, and approximate time if known. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote.
 5. **Submit gate.** Send the approved request once. Use a stable `--idempotency-key` on motion commands. These operations lack `--wait`. Poll an existing import with `orc media-imports get <media_import_id> --json`. For job lookups, poll `orc jobs status <id>` until the result is ready, then fetch it with `orc jobs result <id>`. Use only these two commands for job lookups. If submission is uncertain, resolve the original request before trying again.

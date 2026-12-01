@@ -5,9 +5,9 @@ description: >-
   Use when: "upscale this video", "trim this clip", "extract the audio", "dim the video", "remove the background", "burn in subtitles", "make it 9:16", "lip sync this clip", "make this portrait talk", "動画を切り出して", "字幕を焼き付けて".
   Chain with: orchestor-text-to-speech (prepare the recording), orchestor-video-timeline (assemble edited clips).
   NOT for: generating a new scene (use orchestor-generate), transferring motion (use orchestor-video-remix), or dubbing a video into another language (use orchestor-video-dubbing).
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<media> <edit> [target settings]"
 allowed-tools: Bash
@@ -37,13 +37,13 @@ Edit a source clip or image, extract its audio, or create a talking portrait fro
 1. **Setup gate.** Read [setup](references/core-setup.md) once. Confirm the workspace and use the CLI or MCP route it describes.
 2. **Intake gate.** Read the brief, attachments, and earlier decisions. Ask only about missing choices that affect the edit, such as trim points, caption source, or delivery ratio. Ask at most four questions, with two to four options and a recommendation each. If unattended, take the recommended option for preferences and log the assumption. Required inputs must be available.
 3. **Plan gate.** Resolve URLs and measure media. For model-backed edits, run `orc video models list --json` when choosing a model and `orc video models get <model> --json` before quoting. For captions, run `orc video models get veed-subtitles --json`. For reframe, run `orc video models get luma-ray-3.2-reframe --json`. Check capabilities and option limits. For trim, audio detach, and filters, use a saved URL from the same workspace. For filters, run the check in the cost gate and resolve diagnostics before creating the filter. Reply in the language of the request.
-4. **Cost gate.** Follow [the cost guide](references/core-cost.md). For catalog edits, estimate the actual input. Here is a basic bottom-caption example.
+4. **Cost gate.** Follow [the cost guide](references/core-cost.md). For catalog edits, look up the selected model. This example looks up the caption model.
 
    ```bash
-   orc estimate veed-subtitles --input '{"model":"veed-subtitles","video_url":"https://example.com/clip.mp4","duration_seconds":8,"captions":{"style":"simple","position":"bottom"}}' --json
+   orc video models get veed-subtitles --json
    ```
 
-   The model ID is the only positional argument. Put all request fields, including `model`, in `--input` JSON using API field names. Estimate accepts no other request flags. If it errors, read `data.model.pricing` with `orc video models get <model> --json`. For captions, pass the measured duration rounded up. Apply a 60-second billing minimum and the rate for the selected style. Report the job count, unit rate, total in the workspace billing unit, and approximate time if known. Use the catalog credit rate if the workspace bills in credits and the estimate returns only USD.
+   Read `data.model.pricing` and use the rate for the selected settings and their billable quantity. For captions, pass the measured source duration rounded up and quote the selected style at a minimum of 60 billable seconds. If a catalog rate is missing, use the documented rate for the operation when available.
 
    Filter creation has a flat per-job charge. Save the exact create body to `filter.json` and run `orc video filter check --stdin --json < filter.json`. Require `valid: true` and use `estimate.credits` or `estimate.usd` in the workspace billing unit. A dry run previews the request only.
 

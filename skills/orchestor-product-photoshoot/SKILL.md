@@ -5,9 +5,9 @@ description: >-
   Use when: "product photo", "packshot", "white background", "lifestyle image", "Pinterest pin", "hero banner", "static ad pack", "levitating product", "restyle this product photo", "商品写真", "物撮り".
   Chain with: orchestor-generate (animate a finished still).
   NOT for: images without an existing product (use orchestor-generate), product video (use orchestor-generate), or video restyling (use orchestor-video-remix).
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "<product photo> [mode] [count] [destination]"
 allowed-tools: Bash
@@ -31,13 +31,13 @@ Create stills of an actual product using its source photo. Keep the product's sh
 1. **Setup.** Read [setup](references/core-setup.md) once. Use the CLI or the corresponding MCP tools in the selected workspace. **Gate** — The workspace and route are available.
 2. **Intake.** Read the brief and inspect attached photos and brand guidance first. Ask up to four unresolved questions from the intake table, with two to four choices each. In unattended runs, take the recommended settings where possible and record the assumptions. **Gate** — A usable photo of the real product is available. Request a clearer view if the required label or logo cannot be checked.
 3. **Plan.** Name the mode in the plan. Use `product_shot` for an unspecified studio still. Choose the scene, ratio, and count. For the default model, run `orc image models get gpt-image-2.6 --json`. Substitute the selected model ID if using another model. Check availability, edit support, ratios, and `max_images`. Prepare the source photo using [media inputs](references/core-media-inputs.md). **Gate** — The request preserves the product and the model supports the settings.
-4. **Cost gate.** Follow [the cost guide](references/core-cost.md). Include the source photo and edit settings in the quote.
+4. **Cost gate.** Follow [the cost guide](references/core-cost.md). Look up the selected image model in the catalog.
 
    ```bash
-   orc estimate gpt-image-2.6 --input '{"model":"gpt-image-2.6","prompt":"Studio photograph on white. Preserve the product and label.","image_urls":["https://example.com/product.png"],"aspect_ratio":"1:1","num_images":1}' --json
+   orc image models get gpt-image-2.6 --json
    ```
 
-   The model ID is the only positional argument. Put all request fields, including `model`, in `--input` JSON using API field names. Estimate accepts no other request flags. If it errors, read `data.model.pricing` with `orc image models get <model> --json`. Apply the rate for the edit settings to the total images across all jobs. Report the job count, unit rate, total in the workspace billing unit, and approximate time if known. Use the catalog credit rate if the workspace bills in credits and the estimate returns only USD. If the price cannot be verified, report that the quote is unavailable and pause. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote. In an interactive run, one explicitly requested image priced at 2 credits or less can proceed if the user has not asked for prior confirmation. State the price at delivery.
+   Read `data.model.pricing` and multiply the rate for the selected edit settings by the total billable image count. Use `--dry-run` to preview the exact request, including the reference image and edit settings. The preview contains no price. Report the job count, unit rate, total in the workspace billing unit, and approximate time if known. If the price cannot be verified, report that the quote is unavailable and pause. **Gate** — Wait for explicit approval unless the user already authorized the work or the quote fits their stated budget. Unattended runs require a stated budget that covers the quote. In an interactive run, one explicitly requested image priced at 2 credits or less can proceed if the user has not asked for prior confirmation. State the price at delivery.
 
 5. **Submit.** Pass the photo with `--image-urls` and use `--wait`. Set a unique `--idempotency-key` for each distinct request and retain every job ID. Reuse a key only for identical input. If waiting times out, check the original job. For job lookups, poll `orc jobs status <id>` until the result is ready, then fetch it with `orc jobs result <id>`. Use only these two commands for job lookups. On MCP, use its job tools. **Gate** — Fetch each successful result before judging.
 6. **Judge.** Open the finished stills beside the source photo. Mark each [rubric row](references/qa-rubric.md) PASS or FAIL. Zoom in on lettering and logos and check shadows, contact points, and reflections. **Gate** — Record failed or unverified checks for each still.

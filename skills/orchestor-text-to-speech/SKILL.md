@@ -4,9 +4,9 @@ description: >-
   Text to speech, voice selection, voice change, and transcription with Orchestor.
   Use when: "read this aloud", "make a voiceover", "text to speech", "change my voice", "transcribe this recording", "list available voices", "日本語で読み上げて", "文字起こしして".
   Chain with: orchestor-video-timeline (place audio in a cut). NOT for: syncing a face to existing audio (use orchestor-video-edit), making a music bed (use orchestor-background-music), or dubbing a video (use orchestor-video-dubbing).
-version: 1.1.0
+version: 1.1.1
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 license: MIT
 argument-hint: "[tts|voices|voice-change|transcribe] [text-or-media]"
 allowed-tools: Bash
@@ -30,13 +30,13 @@ Use Orchestor to make narration, convert a recording to another voice, or obtain
 1. **Set up.** Read [setup](references/core-setup.md) once and choose the CLI or MCP route. For MCP, use the exposed audio tools such as `tts_generate`, `voice_change`, and `stt_transcribe`. Check the tool schema for its inputs. Use `jobs_wait` and `jobs_result` on MCP when available. To list voices for a model, read `voice_family` from `orc tts models get MODEL --json`, then pass that value to `orc tts voices list --family FAMILY --json`. Filter the returned voices by `supported_models` and the requested language. Return the list and end the request here. **Gate** — Confirm the workspace and access for the chosen route.
 2. **Review the brief.** Read the prior conversation and available script or media first. Ask at most four questions about missing decisions. Give two to four options and a recommendation per question. For example, offer explicit source language or auto-detection for transcription, and recommend an explicit hint when the language is known. In unattended runs, use recommended defaults and record them. **Gate** — Obtain required input and any voice permission. If either is unavailable, stop.
 3. **Plan one take.** Record the operation, source, model or dedicated route, language, expected length, and acceptance checks. For TTS, run `orc tts models list --json` if you need to choose a model. Run `orc tts models get <model> --json`, then `orc tts voices list --family <family> --json` using its `voice_family` (for example, `qwen` for `qwen-audio-3.0-tts`). Check language and `supported_models`. For voice change, run `orc tts voices list --family eleven --purpose voice_change --json`. Measure source media per the [media input requirements](references/core-media-inputs.md). Reply in the language of the request. **Gate** — The source is accessible and the model supports the planned input.
-4. **Cost gate.** Follow [the cost guide](references/core-cost.md). The public `orc estimate` endpoint handles image and video generation inputs. This TTS example previews the estimate syntax only.
+4. **Cost gate.** Follow [the cost guide](references/core-cost.md). For TTS, look up the selected model in the catalog.
 
    ```bash
-   orc estimate qwen-audio-3.0-tts --input '{"model":"qwen-audio-3.0-tts","transcript":"ご利用ありがとうございます。","voice":{"id":"Ono_Anna"},"language":"ja"}' --json --dry-run
+   orc tts models get qwen-audio-3.0-tts --json
    ```
 
-   The model ID is the only positional argument. Put all request fields, including `model`, in `--input` JSON using API field names. Estimate accepts no other request flags. For TTS, get the quote from `data.model.pricing` with `orc tts models get <model> --json`. Apply the documented rate and character minimum.
+   Read `data.model.pricing`. For character-priced models, apply the minimum to each script, then multiply the billable characters by the unit rate. For a price per 1,000 characters, divide the billable count by 1,000 first. For fixed-price models, multiply the per-generation rate by the take count. Use `--dry-run` to preview the exact request. The preview contains no price.
 
    For the dedicated routes, use the matching row in [Orchestor Platform pricing](https://platform.orchestor.io/pricing) for USD-billed workspaces. Use these billing quantities:
 

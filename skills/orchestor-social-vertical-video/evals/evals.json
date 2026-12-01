@@ -12,8 +12,7 @@
       ],
       "should_trigger": true,
       "expected_commands": [
-        "orc video models get",
-        "orc estimate",
+        "orc video models get luma-ray-3.2-reframe",
         "orc timeline plan"
       ],
       "forbidden_commands": [
@@ -24,7 +23,8 @@
       "assertions": [
         "Reframes from the landscape master with luma-ray-3.2-reframe.",
         "Places a specific hook by the third second.",
-        "Checks each platform overlay before labeling a shared or separate export."
+        "Checks each platform overlay before labeling a shared or separate export.",
+        "Uses the catalog price for reframe at the selected resolution times billable source seconds, or identifies the missing rate. Runs timeline plan for each needed render before asking for cost approval."
       ]
     },
     {

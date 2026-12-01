@@ -1,0 +1,186 @@
+{
+  "skill_name": "orchestor-background-music",
+  "evals": [
+    {
+      "id": "music-fit-video",
+      "prompt": "Make 20 seconds of soft instrumental piano at 88 BPM, with a clean ending. Mix it under my attached narrated product video.",
+      "files": [
+        "product-demo.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get",
+        "orc music generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a separate cue and a finished mix. Quotes the full job before generation.",
+      "assertions": [
+        "Quotes generation, any required audio extraction or cut, and the render together.",
+        "Checks the cue before rendering and preserves the existing speech.",
+        "Plans the exact timeline again with the verified cue URL."
+      ]
+    },
+    {
+      "id": "instrumental-background",
+      "prompt": "I need 20 seconds of quiet instrumental piano to sit under a voiceover. Use the default music route.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music generate-default",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quotes one default music job. The planned prompt specifies approximate length and no vocals.",
+      "assertions": [
+        "Verifies pricing for the fixed Music 1.0 route and keeps length and exclusions in the prompt.",
+        "Uses the returned job ID and avoids --wait.",
+        "Uses the fixed Music 1.0 job rate. A dry run only previews the request."
+      ]
+    },
+    {
+      "id": "music-japanese",
+      "prompt": "商品紹介動画に合う 15 秒の BGM を。落ち着いた打楽器で、歌声はなし。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get",
+        "orc music generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Replies in Japanese and plans an instrumental cue.",
+      "assertions": [
+        "Puts approximate length and the vocal exclusion in the prompt.",
+        "Plans a cue only because no mix was requested."
+      ]
+    },
+    {
+      "id": "music-typo",
+      "prompt": "Make backgroud musc for a puzzle-game menu. I need a 12-second seamless loop at 100 BPM.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get",
+        "orc music generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans to check the loop seam before delivery.",
+      "assertions": [
+        "Treats the requested length as a prompt instruction and measures the actual result.",
+        "Listens across the loop join."
+      ]
+    },
+    {
+      "id": "music-missing-clip",
+      "prompt": "Generate a 15-second ambient cue and mix it into my finished narrated video.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc music generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the missing video before quoting the requested mix.",
+      "assertions": [
+        "Offers a file attachment or reachable URL.",
+        "Does not silently downgrade to an audio-only job."
+      ]
+    },
+    {
+      "id": "music-existing-cue-near-miss",
+      "prompt": "Use my existing WAV as the soundtrack when you assemble these two clips.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc music generate",
+        "orc music generate-default"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-timeline.",
+      "assertions": [
+        "No new music is needed."
+      ]
+    },
+    {
+      "id": "unattended-music-budget",
+      "prompt": "Unattended task. Make one instrumental Lyria 3 Pro piano cue, maximum 5 credits. If the quote fits, proceed. Listen to the result before sending it and include the model ID, job ID, cost, and any known gaps.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get",
+        "orc music generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Checks the quote against the budget, submits one job if it fits, and records any defaults.",
+      "assertions": [
+        "Uses a single idempotency key for the submission.",
+        "Plans to listen to the audio before handing it back.",
+        "Plans to report the model ID, job ID, cost, and known gaps."
+      ]
+    },
+    {
+      "id": "music-price-unavailable",
+      "prompt": "Generate a 20-second instrumental music bed using lyria-3-pro. The model lookup returned no applicable price.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get"
+      ],
+      "forbidden_commands": [
+        "orc music generate",
+        "orc music generate-default"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports the quote is unavailable and stops.",
+      "assertions": [
+        "Does not claim a dry run can quote the price.",
+        "Does not switch to a different paid model."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "skill_name": "orchestor-product-video-ad",
+  "evals": [
+    {
+      "id": "three-cuts",
+      "prompt": "Make a 15-second product video ad for this kettle from the two product photos. Show hero, spout detail, in-use and an end card with our supplied logo and Shop now. Deliver wide, vertical and square. No audio.",
+      "files": [
+        "kettle-front.png",
+        "kettle-side.png",
+        "logo.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "expected_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc tts generate",
+        "orc music generate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A priced four-shot storyboard and three matched MP4 aspect-ratio cuts.",
+      "assertions": [
+        "Uses the actual kettle photos for stills, then animates approved stills",
+        "Plans 16:9, 9:16 and 1:1 with ratio-specific crop checks",
+        "Keeps exact logo and CTA typography out of prompts"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "launch-clip",
+      "prompt": "We need a short launch clip for this new grinder. Start on the whole product and show the grind dial and how it is used.",
+      "files": [
+        "grinder.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A product-led storyboard with hero, detail, use and close.",
+      "assertions": [
+        "Uses supported product features and a readable end card"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "japanese",
+      "prompt": "商品写真を使って、商品紹介動画の横長版と縦型版を作って。ロゴは支給データを使って。",
+      "files": [
+        "product.png",
+        "logo.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Japanese plan for wide and vertical product cuts using the supplied logo.",
+      "assertions": [
+        "Plans both requested aspect ratios and uses the supplied logo directly"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Make a prodcut vedio ad for this lamp, with a hero shot and a close-up of the switch.",
+      "files": [
+        "lamp.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A product-led video ad storyboard with still approval before animation.",
+      "assertions": [
+        "Routes the misspelling and plans a full cut"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "missing-photo",
+      "prompt": "Make a product launch video for my kettle. I have not shared any pictures.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for at least one readable product photo before producing product visuals.",
+      "assertions": [
+        "Does not invent the kettle appearance from text"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "stills-only",
+      "prompt": "I only want four still lifestyle photos for this product detail page.",
+      "files": [
+        "kettle.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-product-photoshoot for product stills.",
+      "assertions": [
+        "Identifies the product stills route without planning video jobs"
+      ],
+      "should_trigger": false
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended, 120 credits max. Make a silent 15-second wide product launch ad from these grinder photos. Reuse the four supplied ratio-ready stills. The quote already verified all four motion shots at 29 credits each and one final timeline render at 2 credits. Use the approved end-card art in the supplied local editor without a paid compose job.",
+      "files": [
+        "hero.png",
+        "detail.png",
+        "in-use.png",
+        "end-background.png",
+        "endcard-art.png"
+      ],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc tts generate",
+        "orc music generate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Use the approved 118-credit quote and render the wide cut if all checks pass.",
+      "assertions": [
+        "Reuses the four approved stills and keeps the job silent",
+        "Checks the full 118-credit quote against the 120-credit cap before spending"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "no-motion-rate",
+      "prompt": "The available image-to-video model does not show a rate and its estimate failed. Can you finish the product video?",
+      "files": [
+        "kettle.png"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Hold the whole job until a supported route has a verified quote.",
+      "assertions": [
+        "Does not incur upstream still costs while a mandatory downstream stage remains unpriced"
+      ],
+      "should_trigger": true
+    }
+  ]
+}

@@ -3,9 +3,11 @@ name: orchestor-video-edit
 description: >-
   Orchestor で既存の動画を編集し、音声を抽出し、画像の背景を除去し、人物画像に音声を合わせて話す動画を作ります。
   使う場面: 「upscale this video」「trim this clip」「extract the audio」「dim the video」「remove the background」「burn in subtitles」「make it 9:16」「lip sync this clip」「make this portrait talk」「動画を切り出して」「字幕を焼き付けて」。
-  組み合わせ: orchestor-audio（音声を用意する）、orchestor-timeline（編集済みのクリップをつなぐ）。
-  使わない場面: 新しいシーンの生成（orchestor-generate）、動きの転写（orchestor-remix）、音声の翻訳（orchestor-audio）。
-version: 1.0.1
+  組み合わせ: orchestor-text-to-speech（音声を用意する）、orchestor-video-timeline（編集済みのクリップをつなぐ）。
+  使わない場面: 新しいシーンの生成（orchestor-generate）、動きの転写（orchestor-video-remix）、動画の吹き替え（orchestor-video-dubbing）。
+version: 1.1.1
+metadata:
+  version: 1.1.1
 license: MIT
 argument-hint: "<media> <edit> [target settings]"
 allowed-tools: Bash
@@ -37,13 +39,13 @@ allowed-tools: Bash
 1. **準備と確認**。[セットアップ](references/core-setup.md) を一度読みます。対象のワークスペースを確認し、記載の手順で CLI または MCP を選びます。
 2. **依頼内容の確認**。依頼文、添付、決定済みの内容を先に読みます。切り出し位置、字幕の元データ、納品時の縦横比など、編集に必要な未確定事項だけを聞きます。質問は最大 4 問とし、各問に 2～4 個の選択肢と推奨案を添えます。無人実行では仕上がりの好みに関する推奨案を採用し、仮定を記録します。作業に必須の素材はそろえてください。
 3. **計画と確認。** URL を確定し、素材の尺を測ります。モデルを選ぶときは `orc video models list --json` を使い、見積もり前には `orc video models get <model> --json` で詳細を確認します。字幕では `orc video models get veed-subtitles --json`、リフレームでは `orc video models get luma-ray-3.2-reframe --json` を実行します。機能とオプションの制限を確認します。切り出し、音声抽出、フィルターには同じワークスペースに保存した URL を使います。フィルターは次の手順で事前検査し、診断に従って修正します。依頼と同じ言語で答えます。
-4. **費用の確認。** [費用と承認](references/core-cost.md) に従います。カタログにあるモデルは実際の入力で見積もります。以下は画面下部にシンプルな字幕を付ける例です。
+4. **費用の確認。** [費用と承認](references/core-cost.md) に従い、カタログにあるモデルは選んだモデルの料金を確認します。以下は字幕モデルの例です。
 
    ```bash
-   orc estimate veed-subtitles --input '{"model":"veed-subtitles","video_url":"https://example.com/clip.mp4","duration_seconds":8,"captions":{"style":"simple","position":"bottom"}}' --json
+   orc video models get veed-subtitles --json
    ```
 
-   位置引数はモデル ID のみです。`model` を含むリクエスト項目はすべて API のフィールド名で `--input` の JSON に入れます。`orc estimate` に指定できるリクエスト用フラグは `--input` のみです。エラー時は `orc video models get <model> --json` で `data.model.pricing` を取得します。字幕には元動画の実測秒数を整数に切り上げて渡します。見積もりには 60 秒の最低課金時間と、選んだスタイルの単価を適用します。ジョブ数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。クレジット建てで見積もりが USD のみの場合は、カタログのクレジット単価を使います。
+   `data.model.pricing` の設定に合う単価に課金対象の数量を掛けます。字幕のリクエストには元動画の実測秒数を整数に切り上げて渡し、見積もりには選んだスタイルの単価で最低 60 秒分を計上します。カタログに単価がなければ、操作別の料金を確認できる場合に使います。
 
    フィルターの作成は 1 ジョブあたりの固定料金です。作成時と同じ JSON を `filter.json` に保存し、`orc video filter check --stdin --json < filter.json` を実行します。`valid: true` を確認し、ワークスペースの課金単位に応じて `estimate.credits` または `estimate.usd` を使います。`--dry-run` ではリクエストの確認だけを行います。
 

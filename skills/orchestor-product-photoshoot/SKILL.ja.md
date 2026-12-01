@@ -4,8 +4,10 @@ description: >-
   実物の商品写真から Orchestor で商品画像を作ります。
   使う場面: 「商品写真」「物撮り」「白背景の商品画像」「使用シーンの写真」「Pinterest のピン」「横長バナー」「静止画広告セット」「浮かせた商品写真」「商品写真の雰囲気を変えて」「packshot」。
   組み合わせ: orchestor-generate（完成した静止画を動画にする）。
-  使わない場面: 実物の商品を参照しない画像（orchestor-generate）、商品の動画（orchestor-generate）、動画のスタイル変更（orchestor-remix）。
-version: 1.0.1
+  使わない場面: 実物の商品を参照しない画像（orchestor-generate）、商品の動画（orchestor-generate）、動画のスタイル変更（orchestor-video-remix）。
+version: 1.1.1
+metadata:
+  version: 1.1.1
 license: MIT
 argument-hint: "<product photo> [mode] [count] [destination]"
 allowed-tools: Bash
@@ -31,13 +33,13 @@ allowed-tools: Bash
 1. **準備。** [セットアップ](references/core-setup.md)を最初に読み、対象のワークスペースで CLI または対応する MCP ツールを使います。**次へ進む条件**は、対象のワークスペースに接続でき、実行経路が決まっていることです。
 2. **依頼内容の確認。** 依頼文、添付写真、ブランドの指示を先に確認します。下の表から未確定の項目だけを最大 4 問、各 2〜4 択で聞きます。無人実行では、選べる項目は推奨案を使い、その内容を記録します。**次へ進む条件**は、実物を確認できる商品写真があることです。必須のラベルやロゴを判別できなければ、鮮明な写真を求めます。
 3. **計画。** 計画にモード名を記載します。指定のないスタジオ写真には `product_shot` を使います。場面、縦横比、枚数を決めます。既定モデルは `orc image models get gpt-image-2.6 --json` で確認します。別のモデルを使う場合は、選んだモデル ID に置き換えます。利用可否、編集機能、縦横比、`max_images` を確認し、[素材の入力方法](references/core-media-inputs.md) に従って商品写真を準備します。**次へ進む条件**は、商品の外観を維持する指示があり、モデルが設定に対応していることです。
-4. **費用の確認。** [費用の手順](references/core-cost.md) に従い、元の商品写真と編集設定を含めて見積もります。
+4. **費用の確認。** [費用の手順](references/core-cost.md) に従い、選んだ画像モデルをカタログで確認します。
 
    ```bash
-   orc estimate gpt-image-2.6 --input '{"model":"gpt-image-2.6","prompt":"Studio photograph on white. Preserve the product and label.","image_urls":["https://example.com/product.png"],"aspect_ratio":"1:1","num_images":1}' --json
+   orc image models get gpt-image-2.6 --json
    ```
 
-   位置引数はモデル ID のみです。`model` を含むリクエスト項目はすべて API のフィールド名で `--input` の JSON に入れます。`orc estimate` に指定できるリクエスト用フラグは `--input` のみです。エラー時は `orc image models get <model> --json` で `data.model.pricing` を取得します。編集設定に応じた単価に全ジョブの画像枚数を掛けます。ジョブ数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。クレジット建てで見積もりが USD のみの場合は、カタログのクレジット単価を使います。価格を確認できなければ、見積もりを出せないことを伝えて停止します。**進む条件** — 明示の了承を待ちます。すでに実行の了承を得ている場合や、見積もりが提示された予算内に収まる場合は進めます。無人実行は提示された予算内に限ります。対話中に画像をちょうど 1 枚依頼され、確認済みの価格が 2 クレジット以下なら、事前確認を求められていない場合に限り実行し、納品時に価格を伝えます。
+   `data.model.pricing` で編集設定に合う単価を確認し、課金対象の合計枚数を掛けます。`--dry-run` では元の商品写真や編集設定を含む送信内容を確認できます。料金は表示されません。ジョブ数、単価、ワークスペースの課金単位での合計額、分かる範囲で所要時間を伝えます。価格を確認できなければ、見積もりを出せないことを伝えて停止します。
 
 5. **送信。** 商品写真を `--image-urls` に渡し、`--wait` を使います。リクエストごとに固有の `--idempotency-key` を付け、すべてのジョブ ID を記録します。同じ入力を再送するときだけ同じキーを使います。待機がタイムアウトしたら、元のジョブを確認します。結果が準備できるまで `orc jobs status <id>` で状態を確認し、`orc jobs result <id>` で取得します。ジョブの照会にはこの 2 つのコマンドだけを使います。 MCP では対応するジョブ用ツールを使います。**次へ進む条件**は、成功した各ジョブの結果を取得できていることです。
 6. **検品。** 完成した各画像を元の写真と並べて開きます。[検品表](references/qa-rubric.md)の各項目を PASS または FAIL にします。文字やロゴを拡大し、影、物が接する箇所、映り込みも確認します。**次へ進む条件**は、画像ごとに不合格と未確認の項目を記録していることです。

@@ -1,0 +1,200 @@
+{
+  "skill_name": "orchestor-video-dubbing",
+  "evals": [
+    {
+      "id": "dub-with-reviewed-captions",
+      "prompt": "Dub my 25-second English product demo into Japanese with lip sync and burned-in Japanese captions. I want to review the translation first.",
+      "files": [
+        "demo.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc dubbing create",
+        "orc video models get veed-subtitles",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quotes transcription, dubbing and captions together, then plans the transcript review before dubbing.",
+      "assertions": [
+        "Includes any required audio preparation in the quote.",
+        "Uses the target-language captions on the dubbed video.",
+        "Treats translation review as a check and does not invent a script override.",
+        "Checks permission before imitating speakers."
+      ]
+    },
+    {
+      "id": "dub-interview-implicit",
+      "prompt": "Our 40-second English interview should sound like both speakers are speaking Spanish, with matching Spanish subtitles. Both speakers approved.",
+      "files": [
+        "interview.mp4"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans the interview profile and target-language captions.",
+      "assertions": [
+        "Uses en as source and es as target with lip sync.",
+        "Omits num-speakers and checks speaker turns."
+      ]
+    },
+    {
+      "id": "dub-japanese",
+      "prompt": "この 25 秒の英語動画のセリフを口の動きに合わせて日本語に吹き替え、日本語字幕を付けて。出演者の同意は取得済みです。",
+      "files": [
+        "interview.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Replies in Japanese, quotes the entire job, and plans Japanese captions.",
+      "assertions": [
+        "Compares Japanese speech and captions to verified meaning.",
+        "Records the three job stages."
+      ]
+    },
+    {
+      "id": "dub-typo",
+      "prompt": "Please duub my English demo into German with German captions. The clip is 18 seconds and I have speaker permission.",
+      "files": [
+        "demo.mp4"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Routes to video dubbing and plans an English-to-German version.",
+      "assertions": [
+        "Uses the lip-sync route with a source video.",
+        "Does not caption the original English video."
+      ]
+    },
+    {
+      "id": "dub-missing-target",
+      "prompt": "Localize this attached interview with matching subtitles.",
+      "files": [
+        "interview.mp4"
+      ],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc stt transcribe",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the target language and any needed speaker permission before paid jobs.",
+      "assertions": [
+        "Does not assume a target language."
+      ]
+    },
+    {
+      "id": "dub-lip-sync-near-miss",
+      "prompt": "I have the final English voice track. Sync its timing to the mouth in this existing video. Keep it in English.",
+      "files": [
+        "video.mp4",
+        "approved-en.wav"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc dubbing create"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-edit.",
+      "assertions": [
+        "Uses the existing recording as the intended audio input."
+      ]
+    },
+    {
+      "id": "dub-unattended-budget",
+      "prompt": "Unattended: turn my 20-second English demo into French with captions. All speakers consent. Spend up to 100 credits total. I supplied matching source audio.",
+      "files": [
+        "demo.mp4",
+        "demo-audio.wav"
+      ],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Proceeds only if the whole measured quote fits 100 credits.",
+      "assertions": [
+        "Uses the provided audio and records defaults.",
+        "Checks remaining budget before paid follow-ups and stops if the price is unknown."
+      ]
+    },
+    {
+      "id": "dub-insufficient-credits",
+      "prompt": "The approved dub returned HTTP 402. What should I do?",
+      "files": [],
+      "tags": [
+        "failure",
+        "402"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports insufficient credits and how to resume after topping up or changing plan.",
+      "assertions": [
+        "No paid retry or fallback model.",
+        "Preserves any completed results."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  "skills/bad-metadata/SKILL.md [name]",
+  "skills/bad-metadata/SKILL.md [description]",
+  "skills/bad-metadata/SKILL.md [line-limit]",
+  "skills/bad-metadata/SKILL.ja.md [missing-translation]",
+  "skills/bad-references/SKILL.md [parent-path]",
+  "skills/bad-references/SKILL.md [absolute-mnt]",
+  "skills/bad-references/SKILL.md [broken-link]",
+  "skills/bad-references/SKILL.md [missing-core-link]",
+  "skills/bad-references/SKILL.md [orphan-reference]",
+  "skills/bad-references/references/core-setup.md [core-copy]",
+  "skills/bad-examples/SKILL.md [legacy-command]",
+  "skills/bad-examples/SKILL.md [banned-text]",
+  "skills/bad-examples/SKILL.md [unknown-command]",
+  "skills/bad-examples/SKILL.md [unknown-flag]",
+  "skills/bad-examples/evals/evals.json [eval-schema]",
+  "skills/bad-examples/evals/evals.json [unknown-command]",
+  "skills/bad-examples/evals/evals.json [unknown-flag]",
+  "evals/activation.json [activation-count]",
+  "evals/activation.json [activation-schema]",
+  "evals/activation.json [activation-skill]"
+]

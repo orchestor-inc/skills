@@ -1,0 +1,210 @@
+[
+  {
+    "prompt": "Generate a square image of a red cube on a white background.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Animate this sketch into a five-second shot with a slow camera push.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "このイラストを参考に、夜景の画像を作って。",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Genrate an image from this text prompt.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Use these two stills as the first and last frames of a new clip.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Remove the mug from the image and generate a new version with the same lighting.",
+    "expected_skill": "orchestor-generate"
+  },
+  {
+    "prompt": "Use the attached photo to make three packshots of this exact bottle.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Put this sneaker on a concrete plinth and keep its logo and stitching.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "この商品写真から、背景を白にした物撮り画像を作って。",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Take the same product from this photo and set it on a kitchen counter for a lifestyle shot.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Make a hero image and a detail shot from this reference without changing the package text.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Turn the provided product photo into a consistent set of listing images.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Upscale this existing clip to 1080p.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Burn subtitles into this interview video and reframe it for vertical viewing.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "この動画の最初の 4 秒を削って。",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Remove the background from this PNG and preserve the subject.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Make this portrait speak using the attached narration track.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Extract just the audio from this MP4 as a separate file.",
+    "expected_skill": "orchestor-video-edit"
+  },
+  {
+    "prompt": "Read this script aloud in a calm Japanese voice.",
+    "expected_skill": "orchestor-audio"
+  },
+  {
+    "prompt": "Give me the transcript and word timestamps for this recording.",
+    "expected_skill": "orchestor-audio"
+  },
+  {
+    "prompt": "この動画を英語に吹き替えて。",
+    "expected_skill": "orchestor-audio"
+  },
+  {
+    "prompt": "Make a short instrumental music bed with a soft piano.",
+    "expected_skill": "orchestor-audio"
+  },
+  {
+    "prompt": "List the available voices for a speech synthesis job.",
+    "expected_skill": "orchestor-audio"
+  },
+  {
+    "prompt": "Change the voice in my recording to a voice I have permission to use.",
+    "expected_skill": "orchestor-audio"
+  },
+  {
+    "prompt": "Use this public dance video as the motion reference for my character image.",
+    "expected_skill": "orchestor-remix"
+  },
+  {
+    "prompt": "Import this Instagram Reel so I can use it as a reference clip.",
+    "expected_skill": "orchestor-remix"
+  },
+  {
+    "prompt": "この動画の動きを、添付したキャラクター画像に移して。",
+    "expected_skill": "orchestor-remix"
+  },
+  {
+    "prompt": "Show me the available restyle presets for a reference-video remix.",
+    "expected_skill": "orchestor-remix"
+  },
+  {
+    "prompt": "Use Kling motion control to copy the pose sequence onto my character.",
+    "expected_skill": "orchestor-remix"
+  },
+  {
+    "prompt": "The person in my artwork should follow the movements of this clip.",
+    "expected_skill": "orchestor-remix"
+  },
+  {
+    "prompt": "Join these three clips and put the narration and music under them.",
+    "expected_skill": "orchestor-timeline"
+  },
+  {
+    "prompt": "Make a cut list for these clips before rendering.",
+    "expected_skill": "orchestor-timeline"
+  },
+  {
+    "prompt": "この 2 本の動画をつないで、BGM を重ねて。",
+    "expected_skill": "orchestor-timeline"
+  },
+  {
+    "prompt": "Put a second video in the top-right corner of my main video.",
+    "expected_skill": "orchestor-timeline"
+  },
+  {
+    "prompt": "Cut the listed ranges from this narration and join the remaining parts.",
+    "expected_skill": "orchestor-timeline"
+  },
+  {
+    "prompt": "Render the arranged video and soundtrack to one finished file.",
+    "expected_skill": "orchestor-timeline"
+  },
+  {
+    "prompt": "Install the Orchestor CLI and show me how to sign in.",
+    "expected_skill": "orchestor-setup"
+  },
+  {
+    "prompt": "Connect the Orchestor MCP server to Codex.",
+    "expected_skill": "orchestor-setup"
+  },
+  {
+    "prompt": "Orchestor のスキルを Cursor に入れて。",
+    "expected_skill": "orchestor-setup"
+  },
+  {
+    "prompt": "My access works in the browser but orc status shows the wrong workspace.",
+    "expected_skill": "orchestor-setup"
+  },
+  {
+    "prompt": "Switch the CLI to another workspace for this project.",
+    "expected_skill": "orchestor-setup"
+  },
+  {
+    "prompt": "Check whether my installed Orchestor skills need updating.",
+    "expected_skill": "orchestor-setup"
+  },
+  {
+    "prompt": "Write only a script for a video ad. I will record and edit it myself.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Give me feedback on the existing video without changing it.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Choose a thumbnail from these existing files without creating or editing any images.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Write alt text for this product photo.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "この画像の構図を講評して。画像の作成や編集は不要です。",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Summarize this written interview transcript.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Translate these existing subtitle lines as text for a translator.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Design a database schema for tracking video render jobs.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Teach me how a video codec compresses a frame.",
+    "expected_skill": null
+  },
+  {
+    "prompt": "Install the AWS CLI in this project.",
+    "expected_skill": null
+  }
+]

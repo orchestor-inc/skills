@@ -1,0 +1,2265 @@
+{
+  "generated_at": "2026-12-01T03:12:23.639Z",
+  "source": "orc agent-help",
+  "commands": {
+    "orc actions get": {
+      "args": [
+        {
+          "name": "action-id",
+          "required": true,
+          "description": "一覧で取得した Action の ID。別ワークスペースの ID は取得できません。"
+        }
+      ],
+      "flags": []
+    },
+    "orc actions get-by-vanity-path": {
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "description": "所有ワークスペースの URL 名。共有先からも所有者の名前でアクセスします。"
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "description": "所有者内で一意の URL 名。変更すると handle と組み合わせた呼出し先も変わります。"
+        }
+      ],
+      "flags": []
+    },
+    "orc actions list": {
+      "args": [],
+      "flags": [
+        {
+          "name": "status",
+          "type": "string",
+          "description": "処理や設定の現在状態。許可値に応じてポーリングや入力修正を判断します。; enum: active|inactive",
+          "required": false
+        },
+        {
+          "name": "trigger-type",
+          "type": "string",
+          "description": "cron は定期実行、api は API からの実行要求を表します。; enum: cron|api",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of items to return"
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "description": "Opaque cursor for the next page"
+        }
+      ]
+    },
+    "orc agent-help": {
+      "args": [
+        {
+          "name": "command",
+          "required": false,
+          "description": "Command prefix, e.g. \"image generate\" or \"estimate\""
+        }
+      ],
+      "flags": [
+        {
+          "name": "all",
+          "type": "boolean",
+          "description": "Include hidden legacy and internal commands"
+        }
+      ]
+    },
+    "orc auth login": {
+      "args": [],
+      "flags": [
+        {
+          "name": "api-key",
+          "type": "string",
+          "description": "API key (deprecated; pipe via standard input instead)"
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "description": "Named credential profile to activate"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "description": "Credential scope: org:admin"
+        },
+        {
+          "name": "web",
+          "type": "boolean",
+          "description": "Browser authorization (explicit alias)"
+        }
+      ]
+    },
+    "orc auth logout": {
+      "args": [],
+      "flags": []
+    },
+    "orc auth status": {
+      "args": [],
+      "flags": []
+    },
+    "orc catalog list": {
+      "args": [],
+      "flags": []
+    },
+    "orc dubbing create": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "audio-url",
+          "type": "string",
+          "description": "通常の吹き替え用の音声 URL。通常の吹き替えは停止中です。"
+        },
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "公開 HTTPS 動画 URL。リップシンク付きの吹き替えで必須です。"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "入力の長さの参考値。受付条件と料金はサーバーの実測値で決まります。"
+        },
+        {
+          "name": "target-lang",
+          "type": "string",
+          "description": "(required) 吹き替え先の言語コード。; max 16 chars"
+        },
+        {
+          "name": "source-lang",
+          "type": "string",
+          "description": "入力素材の言語コード。省略時は自動判定します。; max 16 chars"
+        },
+        {
+          "name": "lip-sync",
+          "type": "string",
+          "description": "現在は true を指定します。実測で 8〜600 秒の動画が必要です。"
+        },
+        {
+          "name": "num-speakers",
+          "type": "number",
+          "description": "話者数。0 または省略時は自動判定します。lip_sync と併用できません。"
+        }
+      ]
+    },
+    "orc estimate": {
+      "args": [
+        {
+          "name": "model",
+          "required": true,
+          "description": "モデルカタログの ID。モデルが受け付ける入力と制約は対応するカタログ行で確認します。"
+        }
+      ],
+      "flags": [
+        {
+          "name": "input",
+          "type": "string",
+          "description": "(required) 生成に使用した入力。ジョブの再現や送信内容の確認に使います。"
+        }
+      ]
+    },
+    "orc files content get": {
+      "args": [
+        {
+          "name": "file-id",
+          "required": true,
+          "description": "File identifier returned by registration or the file list. The file must be accessible in the selected workspace."
+        }
+      ],
+      "flags": []
+    },
+    "orc files content update": {
+      "args": [
+        {
+          "name": "file-id",
+          "required": true,
+          "description": "File identifier returned by registration or the file list. The file must be accessible in the selected workspace."
+        }
+      ],
+      "flags": [
+        {
+          "name": "file",
+          "type": "string",
+          "required": true,
+          "description": "Path to the local file to upload as binary content"
+        }
+      ]
+    },
+    "orc files create": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "Retry identity for operations that support idempotency. Use a unique key for each new operation, and reuse it only when retrying the same HTTP method, path, query values and exact request body. JSON whitespace changes can count as a different body. Keys contain 1–255 characters after trimming and expire after 24 hours. A completed JSON response is replayed without repeating the operation. A different request using the same key returns 409 idempotency_error. An in-progress request returns 409 idempotency_in_progress with Retry-After: 2. Whether this header is required depends on the operation.",
+          "required": false
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "description": "(required) File usage category. Determines applicable upload policy. Use document for a general document or chat-attachment for an attachment.; enum: agent-context|brand-asset|chat-attachment|document|screenshot|export|profile-image|docs-asset|domain-favicon"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "(required) Display filename. Leading and trailing whitespace is removed; the result must not be empty."
+        },
+        {
+          "name": "mime-type",
+          "type": "string",
+          "description": "(required) MIME type of the binary content, such as text/plain. Accepted types depend on purpose."
+        },
+        {
+          "name": "byte-size",
+          "type": "number",
+          "description": "(required) Expected binary content size in bytes. Must be a non-negative integer; purpose-specific size limits also apply."
+        },
+        {
+          "name": "copy-from",
+          "type": "string",
+          "description": "Copy an uploaded docs-asset video in the same workspace without transferring its bytes. Supply matching purpose, mime_type and byte_size, and the desired filename. The new independent record references the same immutable storage object; no upload is required."
+        },
+        {
+          "name": "sha256",
+          "type": "string",
+          "description": "Optional 64-character hexadecimal hash for workspace-scoped deduplication. Normalized to lowercase. Omit to register a new storage key."
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "Optional caller-defined metadata object. Defaults to {}.; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "owner-ref",
+          "type": "string",
+          "description": "Optional ownership reference. Issue attachments must use\n`{ \"type\": \"issue\", \"id\": \"<issue id>\" }`."
+        }
+      ]
+    },
+    "orc files get": {
+      "args": [
+        {
+          "name": "file-id",
+          "required": true,
+          "description": "File identifier returned by registration or the file list. The file must be accessible in the selected workspace."
+        }
+      ],
+      "flags": []
+    },
+    "orc files list": {
+      "args": [],
+      "flags": [
+        {
+          "name": "purpose",
+          "type": "string",
+          "description": "Include only files with this purpose. Omit for all purposes in the workspace.; enum: agent-context|brand-asset|chat-attachment|document|screenshot|export|profile-image|docs-asset|domain-favicon",
+          "required": false
+        },
+        {
+          "name": "owner-type",
+          "type": "string",
+          "description": "Owner type for an ownership filter. Must be paired with one or\nmore repeated `owner_id` values. Issue attachments use `issue`.; enum: issue",
+          "required": false
+        },
+        {
+          "name": "owner-id",
+          "type": "string",
+          "description": "Owner ID values for an ownership filter. Repeat this parameter\nto return files owned by any of several issues in one read.; csv",
+          "required": false
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "description": "Sort order by created_at, then id.; enum: asc|desc",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of items to return"
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "description": "Opaque cursor for the next page"
+        }
+      ]
+    },
+    "orc files upload-url create": {
+      "args": [],
+      "flags": [
+        {
+          "name": "content-type",
+          "type": "string",
+          "description": "ファイルの MIME タイプ。省略する場合は対応する拡張子を含む filename が必要です。"
+        },
+        {
+          "name": "size-bytes",
+          "type": "number",
+          "description": "(required) ファイルの正確なサイズ。単位はバイト。"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "元ファイルの名前。1〜255 文字。content_type を省略する場合は必須です。; max 255 chars"
+        }
+      ]
+    },
+    "orc formats contents get": {
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "description": "所有ワークスペースの URL 名。共有先からも所有者の名前でアクセスします。"
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "description": "所有者内で一意の URL 名。変更すると handle と組み合わせた呼出し先も変わります。"
+        },
+        {
+          "name": "path",
+          "required": true,
+          "description": "パッケージルートからの相対パス。絶対パスと .. は使えません。"
+        }
+      ],
+      "flags": []
+    },
+    "orc formats contents list": {
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "description": "所有ワークスペースの URL 名。共有先からも所有者の名前でアクセスします。"
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "description": "所有者内で一意の URL 名。変更すると handle と組み合わせた呼出し先も変わります。"
+        }
+      ],
+      "flags": [
+        {
+          "name": "recursive",
+          "type": "string",
+          "description": "1 または true で全ファイルの base64 本文を含めて再帰取得します。; enum: 0|1|false|true",
+          "required": false
+        }
+      ]
+    },
+    "orc formats get": {
+      "args": [
+        {
+          "name": "format-id",
+          "required": true,
+          "description": "一覧で取得した Format の ID。handle の変更に依存せず指定できます。"
+        }
+      ],
+      "flags": []
+    },
+    "orc formats get-by-vanity-path": {
+      "args": [
+        {
+          "name": "handle",
+          "required": true,
+          "description": "所有ワークスペースの URL 名。共有先からも所有者の名前でアクセスします。"
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "description": "所有者内で一意の URL 名。変更すると handle と組み合わせた呼出し先も変わります。"
+        }
+      ],
+      "flags": []
+    },
+    "orc formats grants accept": {
+      "args": [
+        {
+          "name": "grant-id",
+          "required": true,
+          "description": "受け入れる共有招待の ID。共有先管理者として呼び出します。"
+        }
+      ],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ承諾要求を再送する場合に使うキー。MCP では必須です。",
+          "required": false
+        }
+      ]
+    },
+    "orc formats grants list": {
+      "args": [],
+      "flags": []
+    },
+    "orc formats list": {
+      "args": [],
+      "flags": [
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of items to return"
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "description": "Opaque cursor for the next page"
+        }
+      ]
+    },
+    "orc image generate": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "(required) カタログに掲載されたモデル ID を指定します。利用可能な入力と料金は、呼び出すワークスペースのカタログ行で確認してください。; enum: higgsfield-soul|soul-2.0|gpt-image-2.5|gpt-image-2.5-sunburst|gpt-image-2.6|gpt-image-2.6-sunburst|gpt-image-2|nano-banana-2.1|nano-banana-2-lite|nano-banana-2|ideogram-vector|ideogram-4-5-precise-edit|seedream-5.5|minimax-h3-image|flux-3-image|gpt-image-1.5|nano-banana-pro|seedream-5-lite|seedream-4-5-edit|grok-image|seedream-v4|flux-2-pro|flux-2-flex|ideogram-v3|recraft-v4|qwen-image-layered|qwen-image-angles|ideogram-v4.5|nano-banana|flux-kontext-max|wan-2.2|recraft-v4.1|seedream-5-flash|z-image|flux-2-max|kling-image-o1|kling-image-3-omni|seedream-5-pro|higgsfield-soul-standard|higgsfield-soul-cinema|grok-imagine-2|recraft-v4.1-utility|kling-image-3|higgsfield-ai-influencer|higgsfield-ads-studio"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "(required) 生成する内容、または編集で変更したい内容を記述する文章。"
+        },
+        {
+          "name": "character-element-id",
+          "type": "string",
+          "description": "Soul 2 で使用する、このワークスペースの学習済みキャラクター要素の ID。"
+        },
+        {
+          "name": "medias",
+          "type": "string",
+          "description": "同じワークスペース内のアップロードまたは完了済みジョブを参照します。role は image または image_references です。解決した画像は image_urls の後ろに追加されます。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "image-urls",
+          "type": "string",
+          "description": "編集や参照に使う画像の HTTPS URL。入力は認証なしで取得できる必要があります。; csv"
+        },
+        {
+          "name": "mask-url",
+          "type": "string",
+          "description": "編集する領域を指定するマスク画像の HTTPS URL。対応モデルで使用します。"
+        },
+        {
+          "name": "aspect-ratio",
+          "type": "string",
+          "description": "出力の幅と高さの比。auto は入力画像に合わせます。モデルの対応値を確認してください。; enum: auto|1:1|16:9|9:16|4:3|3:4|3:2|2:3|4:5|5:4|9:8|1:2|2:1|1:3|3:1|1:4|4:1|1:8|8:1|9:21|21:9|10:16|16:10|20:9|19.5:9|9:19.5|9:20|6:10|14:10|10:14"
+        },
+        {
+          "name": "image-size",
+          "type": "string",
+          "description": "プリセット、WIDTHxHEIGHT、または width と height のオブジェクト。aspect_ratio より優先されます。"
+        },
+        {
+          "name": "quality",
+          "type": "string",
+          "description": "モデルが受け付ける生成品質。対応する値はカタログで確認します。"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "description": "出力の解像度。モデルが対応する値をカタログで確認します。; enum: 0.5K|1K|2K|4K|720p|1080p"
+        },
+        {
+          "name": "num-images",
+          "type": "number",
+          "description": "一つのジョブで生成する画像数。共通スキーマの範囲内でもモデル固有の上限が適用されます。"
+        },
+        {
+          "name": "output-format",
+          "type": "string",
+          "description": "成果物のファイル形式。対応する値はモデルによって異なります。; enum: png|jpeg|jpg|webp|gif|svg"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "利用者の追跡用データ。ジョブと関連付けて保存し、モデルには送りません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、webhook は終端通知、sync と subscribe は時間を区切って完了を待ちます。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        },
+        {
+          "name": "model-params",
+          "type": "string",
+          "description": "モデル固有設定。通常は省略または空オブジェクト。higgsfield-ai-influencer は tier（normal、freak、total）と selection（グループ ID から最大 4 個の選択 ID への対応）を指定できます。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "description": "GPT Image 2.5 系の背景指定。auto、transparent、opaque。対応モデルだけに指定します。; enum: auto|transparent|opaque"
+        },
+        {
+          "name": "rendering-speed",
+          "type": "string",
+          "description": "生成速度と品質の配分。TURBO、BALANCED、QUALITY から対応モデルの値を選びます。; enum: TURBO|BALANCED|QUALITY"
+        },
+        {
+          "name": "complexity",
+          "type": "string",
+          "description": "描画前の計画量。low、medium、high。GPT Image 2.6 系で使用し、既定は high です。quality とは別の設定です。; enum: low|medium|high"
+        },
+        {
+          "name": "frame-count",
+          "type": "number",
+          "description": "GIF のフレーム数。GPT Image 2.6 の GIF 出力で 2〜16、既定は 9。image_size は各フレームのサイズです。"
+        },
+        {
+          "name": "frame-duration-ms",
+          "type": "number",
+          "description": "GIF の 1 フレームの表示時間。20〜2,000 ミリ秒を 10 ミリ秒単位に丸めます。既定は 200。"
+        },
+        {
+          "name": "wait",
+          "type": "boolean",
+          "description": "Wait for an asynchronous operation to finish and print its result"
+        },
+        {
+          "name": "timeout",
+          "type": "string",
+          "description": "Maximum wait duration (for example 30s or 5m)"
+        },
+        {
+          "name": "poll-interval",
+          "type": "string",
+          "default": "5s",
+          "description": "Delay between status requests (default: 5s)"
+        }
+      ]
+    },
+    "orc image models get": {
+      "args": [
+        {
+          "name": "model-id",
+          "required": true,
+          "description": "モデルカタログの ID。モデルが受け付ける入力と制約は対応するカタログ行で確認します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc image models list": {
+      "args": [],
+      "flags": []
+    },
+    "orc image remove-background": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同一の入力を再送するときに同じ値を使う再送キー。異なる入力との再利用は409になります。",
+          "required": false
+        },
+        {
+          "name": "image-url",
+          "type": "string",
+          "description": "(required) 背景を除去する画像の公開 HTTPS URL。アップロード済みの画像を推奨します。"
+        },
+        {
+          "name": "sync-mode",
+          "type": "string",
+          "description": "提供元の同期処理設定。省略時は提供元の既定値を使います。"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "呼び出し元がジョブに保存する補足情報。提供元には送信しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時受付、sync と subscribe は上限付き待機、webhook は終端通知です。待機が切れたら状態 URL を確認します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受け取る公開 HTTPS URL。ローカル・プライベートネットワーク宛ては拒否します。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。0〜30秒で、ジョブ自体の実行時間は制限しません。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc jobs cancel": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "操作対象のリソース ID。同じワークスペースに属するものを指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc jobs events": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "操作対象のリソース ID。同じワークスペースに属するものを指定します。"
+        }
+      ],
+      "flags": [
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of items to return"
+        }
+      ]
+    },
+    "orc jobs get": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "操作対象のリソース ID。同じワークスペースに属するものを指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc jobs list": {
+      "args": [],
+      "flags": [
+        {
+          "name": "type",
+          "type": "string",
+          "description": "取得する生成ジョブの種類。省略するとすべての種類を取得します。",
+          "required": false
+        },
+        {
+          "name": "types",
+          "type": "string",
+          "description": "複数の種類をまとめて取得する場合に、types=image-router&types=video-router のように繰り返して指定します。type と同時には指定できません。; csv",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "取得する生成ジョブのモデル ID。",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "description": "取得するジョブの処理状態。; enum: queued|processing|completed|failed|canceled",
+          "required": false
+        },
+        {
+          "name": "hide-failed",
+          "type": "string",
+          "description": "true を指定すると、失敗またはキャンセルされたジョブを除外します。",
+          "required": false
+        },
+        {
+          "name": "liked",
+          "type": "string",
+          "description": "true を指定すると、ワークスペースでお気に入りに登録された成果物を 1 件以上持つジョブを取得します。",
+          "required": false
+        },
+        {
+          "name": "created-after",
+          "type": "string",
+          "description": "指定した日時以降に作成されたジョブを取得します。",
+          "required": false
+        },
+        {
+          "name": "created-before",
+          "type": "string",
+          "description": "指定した日時以前に作成されたジョブを取得します。",
+          "required": false
+        },
+        {
+          "name": "starting-after",
+          "type": "string",
+          "description": "前のページの next_cursor。省略すると新しいジョブから取得します。",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of items to return"
+        }
+      ]
+    },
+    "orc jobs result": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "操作対象のリソース ID。同じワークスペースに属するものを指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc jobs status": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "操作対象のリソース ID。同じワークスペースに属するものを指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc kling motion-control": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ内容の再送を同じジョブに結び付けるキー。再送時は値を変えず、別の生成には新しい値を使います。",
+          "required": false
+        },
+        {
+          "name": "image-url",
+          "type": "string",
+          "description": "(required) 参照する静止画の取得可能な公開 HTTPS URL。"
+        },
+        {
+          "name": "motion-video-url",
+          "type": "string",
+          "description": "(required) 動作の参照元となる公開 HTTPS 動画 URL。30秒以内の素材を指定します。"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "生成で表現したい見た目や場面を文章で指定します。; max 2000 chars"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "(required) 出力や料金予約の基準になる長さを秒で指定します。各操作の上限以内の値を使います。"
+        },
+        {
+          "name": "keep-original-sound",
+          "type": "string",
+          "description": "true では動作参照動画の音声を残し、false では無音にします。"
+        },
+        {
+          "name": "character-orientation",
+          "type": "string",
+          "description": "video は動作参照動画、image は静止画の構図を優先します。; enum: video|image"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "候補選択に使える公開メタデータ。要求時の任意データはプロバイダーへ転送しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、sync と subscribe は最大30秒待機、webhook は終端通知を使います。待機が終わっても未完了なら status_url で追跡します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        }
+      ]
+    },
+    "orc media-imports create": {
+      "args": [],
+      "flags": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "(required) 取り込む TikTok または Instagram の公開動画・リール URL。YouTube とその他のホストは受理しません。"
+        },
+        {
+          "name": "get-transcript",
+          "type": "string",
+          "description": "true で TikTok が提供する文字起こしも取得します。Instagram では無視します。"
+        },
+        {
+          "name": "source-media-url",
+          "type": "string",
+          "description": "投稿元の TikTok または Instagram CDN にある動画 URL。直接取得できない場合は投稿 URL から取得します。"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時受付、sync と subscribe は上限付き待機、webhook は終端通知です。待機が切れたら状態 URL を確認します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受け取る公開 HTTPS URL。ローカル・プライベートネットワーク宛ては拒否します。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。0〜30秒で、ジョブ自体の実行時間は制限しません。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc media-imports get": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "受付時に返されたリソース ID。同じワークスペースで作成した値を指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc music generate": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "生成で使用するカタログ ID。対応する入力・設定をモデル一覧で確認してください。; enum: orchestor/music-auto|lyria-3-pro"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "(required) 曲の雰囲気、楽器、テンポ、展開を指定する文章。歌声を避ける場合もこの文章に指示します。; max 5000 chars"
+        },
+        {
+          "name": "negative-prompt",
+          "type": "string",
+          "description": "省略または空文字列のみ。除外したい内容は prompt に含め、非空の値を送らないでください。"
+        },
+        {
+          "name": "image-url",
+          "type": "string",
+          "description": "曲の雰囲気の参照に使う公開 HTTPS 画像。対応モデルだけで指定し、null で解除します。; (use \"null\" or \"reset\" to clear)"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "追跡用にジョブへ保存する値。生成先には送信されません。秘密や個人情報を含めないでください。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "結果の受け取り方。async は即時受付、sync と subscribe は最大30秒の待機、webhook は終端通知です。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受ける公開 HTTPS URL。単独指定時は webhook モードになります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。時間切れ後も同じジョブを追跡します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペース内でジョブを保存するプロジェクト。存在しない場合は課金前に拒否されます。; max 200 chars"
+        }
+      ]
+    },
+    "orc music generate-default": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "(required) 曲の雰囲気、楽器、テンポ、展開を指定する文章。歌声を避ける場合もこの文章に指示します。; max 5000 chars"
+        },
+        {
+          "name": "negative-prompt",
+          "type": "string",
+          "description": "省略または空文字列のみ。除外したい内容は prompt に含め、非空の値を送らないでください。"
+        },
+        {
+          "name": "image-url",
+          "type": "string",
+          "description": "曲の雰囲気の参照に使う公開 HTTPS 画像。対応モデルだけで指定し、null で解除します。; (use \"null\" or \"reset\" to clear)"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "追跡用にジョブへ保存する値。生成先には送信されません。秘密や個人情報を含めないでください。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "結果の受け取り方。async は即時受付、sync と subscribe は最大30秒の待機、webhook は終端通知です。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受ける公開 HTTPS URL。単独指定時は webhook モードになります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。時間切れ後も同じジョブを追跡します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペース内でジョブを保存するプロジェクト。存在しない場合は課金前に拒否されます。; max 200 chars"
+        }
+      ]
+    },
+    "orc music models get": {
+      "args": [
+        {
+          "name": "model-id",
+          "required": true,
+          "description": "取得対象のモデル ID。表示名ではなくカタログの値を指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc music models list": {
+      "args": [],
+      "flags": []
+    },
+    "orc remix motion-transfer": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ内容の再送を同じジョブに結び付けるキー。再送時は値を変えず、別の生成には新しい値を使います。",
+          "required": false
+        },
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "(required) 4〜15秒、200 MiB以下の公開 HTTPS 動画 URL。元動画の音声と縦横比を引き継ぎます。"
+        },
+        {
+          "name": "image-urls",
+          "type": "string",
+          "description": "置き換える人物や物体を示す画像の HTTPS URL を順番に指定します。; csv"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "生成で表現したい見た目や場面を文章で指定します。; max 10000 chars"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "description": "出力の解像度を選びます。対応する値は操作ごとの列挙値で確認してください。; enum: 480p|720p"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "元動画の秒数を切り上げた4〜15の整数。省略時は動画ヘッダーから測り、出力長と課金に使います。"
+        }
+      ]
+    },
+    "orc remix restyle-presets": {
+      "args": [],
+      "flags": []
+    },
+    "orc remix-lite motion-transfer": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ内容の再送を同じジョブに結び付けるキー。再送時は値を変えず、別の生成には新しい値を使います。",
+          "required": false
+        },
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "(required) 4〜15秒、200 MiB以下の公開 HTTPS 動画 URL。元動画の音声と縦横比を引き継ぎます。"
+        },
+        {
+          "name": "image-urls",
+          "type": "string",
+          "description": "置き換える人物や物体を示す画像の HTTPS URL を順番に指定します。; csv"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "生成で表現したい見た目や場面を文章で指定します。; max 10000 chars"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "description": "出力の解像度を選びます。対応する値は操作ごとの列挙値で確認してください。; enum: 480p"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "元動画の秒数を切り上げた4〜15の整数。省略時は動画ヘッダーから測り、出力長と課金に使います。"
+        }
+      ]
+    },
+    "orc setup mcp": {
+      "args": [],
+      "flags": [
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Config target: project (.mcp.json) or claude-desktop"
+        }
+      ]
+    },
+    "orc setup skills": {
+      "args": [],
+      "flags": [
+        {
+          "name": "status",
+          "type": "boolean",
+          "description": "List installed / missing / broken / version-drift state"
+        },
+        {
+          "name": "uninstall",
+          "type": "boolean",
+          "description": "Remove installed Orchestor skill symlinks from agent skill paths"
+        },
+        {
+          "name": "force",
+          "type": "boolean",
+          "description": "Replace existing symlinks without prompting; non-symlink paths are skipped"
+        },
+        {
+          "name": "only",
+          "type": "string",
+          "description": "Comma-separated skill slugs to install (default: all bundled skills)"
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "description": "Target one agent runtime (for example: codex or claude-code)"
+        },
+        {
+          "name": "all",
+          "type": "boolean",
+          "description": "Target every supported agent skill directory"
+        },
+        {
+          "name": "global",
+          "type": "boolean",
+          "description": "Install to user-level agent directories instead of the current project"
+        }
+      ]
+    },
+    "orc status": {
+      "args": [],
+      "flags": []
+    },
+    "orc stt transcribe": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "audio-url",
+          "type": "string",
+          "description": "(required) 処理が終わるまで取得可能な公開 HTTPS 音声 URL。ローカルファイルは先にアップロードします。"
+        },
+        {
+          "name": "segmentation",
+          "type": "string",
+          "description": "単語の時刻から文単位の区間を作る設定。TTS では timestamps.words も有効にします。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "language-code",
+          "type": "string",
+          "description": "文字起こしの言語ヒント。省略時は自動判定し、結果では検出した言語を返します。; max 16 chars"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "入力の長さの参考値。受付条件と料金はサーバーの実測値で決まります。"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "追跡用にジョブへ保存する値。生成先には送信されません。秘密や個人情報を含めないでください。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "結果の受け取り方。async は即時受付、sync と subscribe は最大30秒の待機、webhook は終端通知です。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受ける公開 HTTPS URL。単独指定時は webhook モードになります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。時間切れ後も同じジョブを追跡します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペース内でジョブを保存するプロジェクト。存在しない場合は課金前に拒否されます。; max 200 chars"
+        }
+      ]
+    },
+    "orc timeline audio": {
+      "args": [],
+      "flags": [
+        {
+          "name": "operation",
+          "type": "string",
+          "description": "(required) Body field: operation; enum: concat|split"
+        },
+        {
+          "name": "parts",
+          "type": "string",
+          "description": "順番に結合する音声区間。各要素で入力位置と長さを指定できます。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "候補選択に使える公開メタデータ。要求時の任意データはプロバイダーへ転送しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、sync と subscribe は最大30秒待機、webhook は終端通知を使います。待機が終わっても未完了なら status_url で追跡します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "この要素が参照する保存済み素材の HTTPS URL です。"
+        },
+        {
+          "name": "ranges",
+          "type": "string",
+          "description": "元の素材から読み出す開始・終了の秒区間を順に指定します。; JSON array of objects (use --stdin for large resources)"
+        }
+      ]
+    },
+    "orc timeline compose": {
+      "args": [],
+      "flags": [
+        {
+          "name": "operation",
+          "type": "string",
+          "description": "(required) stack は静止画と動画を二つの領域に分け、overlay は動画の上に静止画を重ねます。; enum: stack|overlay"
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "description": "(required) 合成で固定して表示する静止画の指定です。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "video",
+          "type": "string",
+          "description": "(required) 合成で時間軸を持つ動画、またはタイムラインに順番に配置する映像区間です。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "layout",
+          "type": "string",
+          "description": "stack では split・image_region・ratio・image_fit、overlay では position・width_ratio・margin_ratio を指定します。別方式の項目を混ぜると400です。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "候補選択に使える公開メタデータ。要求時の任意データはプロバイダーへ転送しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、sync と subscribe は最大30秒待機、webhook は終端通知を使います。待機が終わっても未完了なら status_url で追跡します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        }
+      ]
+    },
+    "orc timeline plan": {
+      "args": [],
+      "flags": [
+        {
+          "name": "audio",
+          "type": "string",
+          "description": "(required) 音声軸には duration_seconds と、url または parts を指定します。mode: silence では URL・parts・gain_db を送りません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "soundtrack",
+          "type": "string",
+          "description": "ナレーションの下に重ねる BGM。生成用の文章か既存の音声 URL を選びます。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "video",
+          "type": "string",
+          "description": "(required) 音声軸の開始時刻に合わせて並べる映像区間。先頭には transition を指定できません。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "render",
+          "type": "string",
+          "description": "auto は必要に応じて分割します。single は12区間以下、chunked は分割処理を明示します。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "候補選択に使える公開メタデータ。要求時の任意データはプロバイダーへ転送しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        }
+      ]
+    },
+    "orc timeline render": {
+      "args": [],
+      "flags": [
+        {
+          "name": "audio",
+          "type": "string",
+          "description": "(required) 音声軸には duration_seconds と、url または parts を指定します。mode: silence では URL・parts・gain_db を送りません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "soundtrack",
+          "type": "string",
+          "description": "ナレーションの下に重ねる BGM。生成用の文章か既存の音声 URL を選びます。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "video",
+          "type": "string",
+          "description": "(required) 音声軸の開始時刻に合わせて並べる映像区間。先頭には transition を指定できません。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "render",
+          "type": "string",
+          "description": "auto は必要に応じて分割します。single は12区間以下、chunked は分割処理を明示します。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "候補選択に使える公開メタデータ。要求時の任意データはプロバイダーへ転送しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、sync と subscribe は最大30秒待機、webhook は終端通知を使います。待機が終わっても未完了なら status_url で追跡します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        }
+      ]
+    },
+    "orc tts generate": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "(required) 生成で使用するカタログ ID。対応する入力・設定をモデル一覧で確認してください。; enum: sonic-3.6|sonic-3.5|sonic-3|sonic-latest|sonic-preview|sonic-2|sonic-turbo|eleven-v4|eleven-v4-turbo|eleven-v3|eleven-multilingual-v2|eleven-turbo-v2.5|seed-audio-1.0|qwen-audio-3.0-tts|minimax-speech-2.8-hd|seed-speech|fish-audio-s2.1-pro|fish-audio-s2-pro"
+        },
+        {
+          "name": "dialogue",
+          "type": "string",
+          "description": "ElevenLabs v4 または v3 で読み上げる話者と文章の配列。文章の合計にモデルの文字数上限を適用します。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "transcript-source",
+          "type": "string",
+          "description": "受理済み原稿の版と文 ID による入力。transcript、transcript_source、dialogue のうち 1 つを指定します。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "transcript",
+          "type": "string",
+          "description": "読み上げる文章。transcript、transcript_source、dialogue のうち 1 つを指定し、モデルの文字数上限も守ります。; max 20000 chars"
+        },
+        {
+          "name": "avatar-id",
+          "type": "string",
+          "description": "同じワークスペース内のアバターから声を選ぶ ID。voice.id と併記する場合は同じ声である必要があります。"
+        },
+        {
+          "name": "avatar-handle",
+          "type": "string",
+          "description": "アバターのハンドルで声を選びます。avatar_id も指定するときは同じアバターを指す必要があります。; max 31 chars"
+        },
+        {
+          "name": "voice",
+          "type": "string",
+          "description": "使用する声の指定。モデルの voice_family に一致する一覧から ID を選びます。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "confirm-language-mismatch",
+          "type": "string",
+          "description": "声と言語の不一致を利用者が確認した後だけ true にします。初回は省略します。"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": "読み上げる言語の BCP-47 または ISO 639 コード。日本語なら ja を明示します。; max 16 chars"
+        },
+        {
+          "name": "style-instruction",
+          "type": "string",
+          "description": "Qwen の話し方や声の雰囲気を指定します。; max 128 chars"
+        },
+        {
+          "name": "text-normalization",
+          "type": "string",
+          "description": "MiniMax で英語の数字などを読み上げ用に正規化します。"
+        },
+        {
+          "name": "reference-audios",
+          "type": "string",
+          "description": "Seed Audio の参照音声の公開 HTTPS URL。原稿中では @Audio1、@Audio2、@Audio3 で参照します。; csv"
+        },
+        {
+          "name": "reference-image",
+          "type": "string",
+          "description": "Seed Audio の参照画像の公開 HTTPS URL。参照音声とは併用できません。; max 2048 chars"
+        },
+        {
+          "name": "output-format",
+          "type": "string",
+          "description": "出力音声の形式。モデルの capabilities.output_formats にある組み合わせを指定します。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "pronunciation-dict-id",
+          "type": "string",
+          "description": "読み方を補正する既存の発音辞書の ID。; max 128 chars"
+        },
+        {
+          "name": "generation-config",
+          "type": "string",
+          "description": "モデルが capabilities.settings に公開している音量・速度・感情の設定だけを指定します。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "speed",
+          "type": "string",
+          "description": "読み上げ速度。generation_config では数値倍率、直下では旧形式の slow・normal・fast です。; enum: slow|normal|fast"
+        },
+        {
+          "name": "timestamps",
+          "type": "string",
+          "description": "単語ごとの開始・終了時刻を音声の結果に含める設定。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "segmentation",
+          "type": "string",
+          "description": "単語の時刻から文単位の区間を作る設定。TTS では timestamps.words も有効にします。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "追跡用にジョブへ保存する値。生成先には送信されません。秘密や個人情報を含めないでください。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "結果の受け取り方。async は即時受付、sync と subscribe は最大30秒の待機、webhook は終端通知です。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受ける公開 HTTPS URL。単独指定時は webhook モードになります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。時間切れ後も同じジョブを追跡します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペース内でジョブを保存するプロジェクト。存在しない場合は課金前に拒否されます。; max 200 chars"
+        },
+        {
+          "name": "voice-settings",
+          "type": "string",
+          "description": "Eleven 系列が公開している声の設定。モデルの対応項目だけを指定します。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "apply-text-normalization",
+          "type": "string",
+          "description": "数字や略語を読み上げ用に展開する設定。対応モデルだけで使います。; enum: auto|on|off"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "description": "音声の再現性を近づける乱数シード。対応する Eleven v4 系列で使い、完全一致は保証しません。"
+        },
+        {
+          "name": "wait",
+          "type": "boolean",
+          "description": "Wait for an asynchronous operation to finish and print its result"
+        },
+        {
+          "name": "timeout",
+          "type": "string",
+          "description": "Maximum wait duration (for example 30s or 5m)"
+        },
+        {
+          "name": "poll-interval",
+          "type": "string",
+          "default": "5s",
+          "description": "Delay between status requests (default: 5s)"
+        }
+      ]
+    },
+    "orc tts models get": {
+      "args": [
+        {
+          "name": "model-id",
+          "required": true,
+          "description": "取得対象のモデル ID。表示名ではなくカタログの値を指定します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc tts models list": {
+      "args": [],
+      "flags": []
+    },
+    "orc tts voices list": {
+      "args": [],
+      "flags": [
+        {
+          "name": "family",
+          "type": "string",
+          "description": "モデルと声を組み合わせる系列。別系列の ID を混在させないでください。; enum: sonic|eleven|seed_audio|qwen|minimax|seed_speech|fish",
+          "required": true
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "description": "voice_change と family=eleven を指定すると、アカウントで利用できる ElevenLabs の既定ボイスを返します。; enum: voice_change",
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": "family=fish の声を言語コードで絞り込みます。; max 16 chars",
+          "required": false
+        }
+      ]
+    },
+    "orc update": {
+      "args": [],
+      "flags": [
+        {
+          "name": "check",
+          "type": "boolean",
+          "description": "Show the install owner, latest version, and update command without updating"
+        }
+      ]
+    },
+    "orc veed fabric": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ内容の再送を同じジョブに結び付けるキー。再送時は値を変えず、別の生成には新しい値を使います。",
+          "required": false
+        },
+        {
+          "name": "image-url",
+          "type": "string",
+          "description": "(required) 発話させる静止画の公開 HTTPS URL。"
+        },
+        {
+          "name": "audio-url",
+          "type": "string",
+          "description": "(required) 使用する保存済み音声の HTTPS URL。音声駆動の人物動画ではメディアホスト上の10 MB以下の音声を指定します。"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "(required) 音声の秒数。1〜300 秒です。料金は取得した音声の実測秒数を切り上げて計算します。"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "description": "出力の解像度を選びます。対応する値は操作ごとの列挙値で確認してください。; enum: 480p|720p"
+        },
+        {
+          "name": "speed-tier",
+          "type": "string",
+          "description": "互換用の速度指定。Fabric では受理されますが処理速度は変わりません。; enum: standard|fast"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "候補選択に使える公開メタデータ。要求時の任意データはプロバイダーへ転送しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、sync と subscribe は最大30秒待機、webhook は終端通知を使います。待機が終わっても未完了なら status_url で追跡します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        }
+      ]
+    },
+    "orc video audio-detach": {
+      "args": [],
+      "flags": [
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "(required) 同じワークスペースの保存済み動画 URL。外部の動画は先に media-imports で取り込みます。"
+        },
+        {
+          "name": "export-format",
+          "type": "string",
+          "description": "出力ファイルの符号化形式。用途に合わせて指定します。; enum: wav|mp3"
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "description": "抽出する音声区間。省略時は全体、end の省略時は末尾までです。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "channels",
+          "type": "string",
+          "description": "source は元のチャンネル配置を保ち、mono はモノラルへ変換します。; enum: source|mono"
+        },
+        {
+          "name": "sample-rate",
+          "type": "number",
+          "description": "抽出音声のサンプルレートを Hz で指定します。省略時は入力に従います。; enum: 16000|44100|48000"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "呼び出し元がジョブに保存する補足情報。提供元には送信しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時受付、sync と subscribe は上限付き待機、webhook は終端通知です。待機が切れたら状態 URL を確認します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受け取る公開 HTTPS URL。ローカル・プライベートネットワーク宛ては拒否します。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。0〜30秒で、ジョブ自体の実行時間は制限しません。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc video filter check": {
+      "args": [],
+      "flags": []
+    },
+    "orc video filter create": {
+      "args": [],
+      "flags": [
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "(required) 同じワークスペースの保存済み動画 URL。外部の動画は先に media-imports で取り込みます。"
+        },
+        {
+          "name": "ops",
+          "type": "string",
+          "description": "指定順に適用する dim・crop の配列。filtergraph より先に実行します。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "filtergraph",
+          "type": "string",
+          "description": "許可された画素フィルターのみを記述します。ファイル読込、入出力指定、ストリーム指定は使えません。; max 2048 chars"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "呼び出し元がジョブに保存する補足情報。提供元には送信しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時受付、sync と subscribe は上限付き待機、webhook は終端通知です。待機が切れたら状態 URL を確認します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受け取る公開 HTTPS URL。ローカル・プライベートネットワーク宛ては拒否します。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。0〜30秒で、ジョブ自体の実行時間は制限しません。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc video generate": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "(required) カタログのモデル ID、または auto- を指定します。auto- は入力に応じてモデルを選ぶため、カタログの個別モデル行には含まれません。; enum: higgsfield-genjutsu|higgsfield-genjutsu-object-swap|higgsfield-genjutsu-light|higgsfield-genjutsu-light-object-swap|seedance-2.5|magi-2|seedance-2-mini|seedance-2|seedance-2-fast|kling-3|wan-3.0|grok-imagine-video-1.5|minimax-h3|minimax-h3-max|minimax-h3-lite|minimax-h3-highspeed|wan-2.5-fast|gemini-omni-flash-1-2-extend|gemini-omni-flash-1.1|gemini-omni-flash-1.2|vidu-q4|vidu-q4-reference|veo-3.1|veo-3.1-fast|veo-3.1-lite|kling-4|kling-4-omni|kling-o1-video|flux-3-video-edit|minimax-02-fast|minimax-02|kling-3-omni-edit|kling-o1-video-edit|wan-2.2|wan-2.2-fast|grok-video-edit|kling-4-0-flash|flux-3-video|kling-2.5-turbo|wan-2.7|wan-2.6|wan-2.5|seedance-pro|seedance-pro-fast|grok-imagine-video|grok-imagine-video-1.5-lite|kling-motion-control|kling-3-motion-control|gemini-omni-flash-1-2-edit|seedance-2.5-edit|vidu-q3-pro|vidu-q3-turbo|vidu-q3|vidu-q3-mix|pixverse-c1|pixverse-v6|wand-vega-1.0-lite|wand-vega-1.0-pro|wand-vega-1.5-pro|mingmou-1|hailuo-h3-regen|heygen-video-1|kling-2.6|kling-3-turbo|kling-3-omni|hailuo-2.3|hailuo-2.3-fast|happy-horse-1.0|happy-horse-1.1|wan-3.0-prime|higgsfield-cinema-studio-4|heygen-avatar-6|heygen-avatar-6-turbo|hedra-character-3|veed-fabric-1.0|kling-avatar-2.0-pro|kling-avatar-2.0|omnihuman-1.5|omnihuman-2|infinitalk|wan-2.2-speech-to-video|sync-lipsync-3|sync-lipsync-2-pro|sync-lipsync-2|kling-lipsync|latentsync|veed-lipsync|pixverse-lipsync|infinitalk-video|veed-subtitles|veed-dubbing|topaz-video|flux-video-upscale|topaz-starlight|bytedance-video-upscale|sam-3.1-video|luma-ray-3.2-reframe|depth-anything-video|topaz-interpolate|topaz-sdr-to-hdr|ltx-2.5-hdr|orchestor/wand|auto-"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "生成する内容、または編集で変更したい内容を記述する文章。HeyGen Avatar 6 と Turbo では動きを指定でき、上限は 1,200 文字です。MAGI-2 は最大 15,000 文字で、テキスト入力と参照入力では必須です。"
+        },
+        {
+          "name": "medias",
+          "type": "string",
+          "description": "同じワークスペース内のアップロードまたは完了済みジョブを参照します。参照画像は image または image_references、開始フレームは start_image、終了フレームは end_image を指定します。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "image-url",
+          "type": "string",
+          "description": "動画の最初のフレーム、または顔画像に使う公開 HTTPS URL。"
+        },
+        {
+          "name": "end-image-url",
+          "type": "string",
+          "description": "動画の最後のフレームの公開 HTTPS URL。image_url と組み合わせて指定します。MAGI-2 では開始・終了フレームと参照素材を併用できません。"
+        },
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "編集・延長などの入力動画の公開 HTTPS URL。"
+        },
+        {
+          "name": "motion-video-url",
+          "type": "string",
+          "description": "モーション元の動画。motion control モデルのみ"
+        },
+        {
+          "name": "character-orientation",
+          "type": "string",
+          "description": "video は動作参照動画、image は静止画の構図を優先します。; enum: image|video"
+        },
+        {
+          "name": "keep-original-sound",
+          "type": "string",
+          "description": "true では動作参照動画の音声を残し、false では無音にします。"
+        },
+        {
+          "name": "reference-images",
+          "type": "string",
+          "description": "参照画像を URL または種類付きのオブジェクトで指定します。モデルごとの上限は capabilities を確認してください。MAGI-2 は最大 10 枚で、各ファイルは 30 MB 以下の JPEG、PNG、WebP に対応します。; csv"
+        },
+        {
+          "name": "reference-videos",
+          "type": "string",
+          "description": "参照動画を URL または種類付きのオブジェクトで指定します。モデルごとの上限は capabilities を確認してください。MAGI-2 は最大 5 本で、各ファイルは 200 MB 以下の MP4 または MOV です。各 2〜30 秒、合計 30 秒以内で指定します。; csv"
+        },
+        {
+          "name": "reference-audio",
+          "type": "string",
+          "description": "参照音声を URL または種類付きのオブジェクトで指定します。モデルごとの上限と合計上限は capabilities を確認してください。MAGI-2 は最大 5 件で、各ファイルは 15 MB 以下の MP3 または WAV です。各 2〜30 秒、合計 30 秒以内で指定します。; csv"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "description": "出力の解像度。モデルが対応する値をカタログで確認します。MAGI-2 は 1080p のみです。HeyGen Avatar 6 と Turbo は 1080p（既定値）と 2k（2K も可）に対応します。; enum: 360p|480p|540p|720p|768p|1080p|2K|2k|4K|4k|8K|hd|fhd"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "生成する動画の長さを秒で指定します。共通範囲は 1〜600 秒で、モデルごとの範囲も適用されます。MAGI-2 は 4〜30 秒（既定値 5 秒）です。HeyGen Avatar 6 と Turbo では省略します。"
+        },
+        {
+          "name": "aspect-ratio",
+          "type": "string",
+          "description": "出力の幅と高さの比。auto は入力画像に合わせます。モデルの対応値を確認してください。MAGI-2 は 16:9（既定値）、21:9、4:3、1:1、3:4、9:16 に対応します。; enum: auto|adaptive|21:9|2:1|16:9|4:3|1:1|3:4|9:16|3:2|2:3|9:21"
+        },
+        {
+          "name": "generate-audio",
+          "type": "string",
+          "description": "対応するモデルで動画と同時に音声を生成するかどうか。"
+        },
+        {
+          "name": "genre",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のジャンル。自動設定では省略します。; enum: epic|drama|noir|comedy|horror|action"
+        },
+        {
+          "name": "era",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 の年代。自動設定では省略します。; enum: 1960s|1980s|1990s|2000s|2020s"
+        },
+        {
+          "name": "pacing",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のテンポ。自動設定では省略します。; enum: chaotic|dynamic|calm|single-shot"
+        },
+        {
+          "name": "light",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のライティング。自動設定では省略します。; enum: silhouette|practicals|window|overhead-fall|contre-jour|soft-cross"
+        },
+        {
+          "name": "camera-model",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のカメラ。自動設定では省略します。; enum: modern|35mm-film|8mm-film|dv-camcorder"
+        },
+        {
+          "name": "camera-lens",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のレンズ。自動設定では省略します。; enum: clean-sharp|anamorphic|vintage-anamorphic|warm-vintage|halation-vintage"
+        },
+        {
+          "name": "camera-aperture",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 の絞り。自動設定では省略します。; enum: f14-wide-open|f4-moderate|f11-deep-focus"
+        },
+        {
+          "name": "camera-movement",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のムーブメント。自動設定では省略します。; enum: snorricam|robot-arm|tilt-up|rack-focus|tilt-down|pov|pan-left|crane-up|pan-right|crane-down|side-tracking|pedestal-up|pedestal-down|handheld|tracking|drone-orbit|dolly-zoom|aerial-pullback|static-shot|bullet-time|whip-pan|slow-zoom-in|arc-left|slow-zoom-out|arc-right|truck-right|dolly-in|truck-left|dolly-out|slider-right|crush-zoom|slider-left|helicopter-shot"
+        },
+        {
+          "name": "color-palette",
+          "type": "string",
+          "description": "higgsfield-cinema-studio-4 のカラーパレット。自動設定では省略します。; enum: static-noon|twilight-fable|back-row-kissing-seats|on-the-other-side-of-the-porthole|the-emerald-ambush|highway-standoff|the-faded-fresco|oil-ochre|the-mountain-convent|ghost-in-the-code|pink-velvet|two-days-to-the-horizon|industrial-fog|stairs-go-up|field-post|home-is-the-next-gas-station|glossy-flesh|the-crimson-ballet|neon-rain-at-midnight|the-morning-after-rain|the-iron-borough|the-ground|the-investigation|turquoise-mirage|a-dream-in-color|breakfast-on-schedule|favela-gold|a-hotel-for-one|after-dark|crimson-vigi|the-neighbors-saw-everything|the-grey-channel|mirage-at-noon|bubblegum-boulevard|yellow-room|the-earth-keeps-things-reluctantly|tropic-fever-dream|bioluminescent-night|dont-turn-it-off-im-watching|the-silk-curtain-falls|the-butterfly|playtime|wallpaper-romance|overtime|the-way-home-is-longer|everyone-speaks-in-whispers|runaway-summer|amber-wasteland|the-circus|gasoline-sunset"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "利用者の追跡用データ。ジョブと関連付けて保存し、モデルには送りません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時応答、webhook は終端通知、sync と subscribe は時間を区切って完了を待ちます。; enum: async|sync|subscribe|webhook|text_to_video|image_to_video|reference_to_video|t2v|i2v|ref2va"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端イベントを受け取る公開 HTTPS URL（2048 文字以内、既定のポート）。async または webhook モードで指定し、sync とは併用できません。localhost、プライベート、ループバック、リンクローカルのアドレス宛ては指定できません。ジョブが完了、失敗、取消のいずれかになると、ワークスペースの署名シークレットで署名した通知を 1 件送ります。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "HTTP 応答を待つ秒数。0〜30。時間を過ぎてもジョブは継続します。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "ジョブまたは配置先を関連付けるプロジェクトの ID。; max 200 chars"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "description": "再現性の調整に使う乱数シード。0〜4,294,967,295。"
+        },
+        {
+          "name": "task",
+          "type": "string",
+          "description": "auto- の自動モデル選択に渡す制作意図。名前を指定したモデルでは使用しません。"
+        },
+        {
+          "name": "audio-url",
+          "type": "string",
+          "description": "リップシンク用の音声の公開 HTTPS URL。顔画像には image_url、顔動画には video_url を使います。HeyGen Avatar 6 と Turbo は音声の長さで動画の長さを決めます。"
+        },
+        {
+          "name": "model-params",
+          "type": "string",
+          "description": "モデル固有設定の予約領域。現在は省略するか空オブジェクトを指定します。追加のキーは受け付けません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "prompt-enhancement",
+          "type": "string",
+          "description": "heygen-video-1 の文章補正。15 秒超では turbo、quality、default を使います。default は turbo と同じ指定です。; enum: turbo|quality|ultraquality|disabled|default"
+        },
+        {
+          "name": "end-user-id",
+          "type": "string",
+          "description": "heygen-video-1 に渡す利用者の不透明な ID。1〜128 文字、空白と個人情報を含めません。; max 128 chars"
+        },
+        {
+          "name": "callback-id",
+          "type": "string",
+          "description": "heygen-video-1 の追跡用 ID。最大 256 文字で metadata.callback_id に保存し、通知にも含めます。; max 256 chars"
+        },
+        {
+          "name": "draft",
+          "type": "string",
+          "description": "seedance-2.5 で 480p の下書きを作成します。duration_seconds が必須で、video_url、extend、source_duration、draft_job_id は併用できません。"
+        },
+        {
+          "name": "draft-job-id",
+          "type": "string",
+          "description": "seedance-2.5 の完了済み下書きの ID。model とこの ID を送ると、元の生成入力を引き継ぎます。resolution: 1080p と保存先の project_id を指定できます。作成後 14 日以内に使用します。"
+        },
+        {
+          "name": "extend",
+          "type": "string",
+          "description": "seedance-2.5 で video_url の続きを生成します。duration_seconds は追加部分の 4〜30 秒です。"
+        },
+        {
+          "name": "source-duration",
+          "type": "number",
+          "description": "延長する元動画の秒数を切り上げた整数。1〜30。seedance-2.5 の extend で使用し、省略時は 15 秒として料金を計算します。"
+        },
+        {
+          "name": "dubbing",
+          "type": "string",
+          "description": "veed-dubbing の翻訳吹替設定。video_url と 8〜600 秒の duration_seconds が必要で、prompt・resolution・aspect_ratio は指定しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "captions",
+          "type": "string",
+          "description": "veed-subtitles の字幕設定。video_url と 2〜600 秒の duration_seconds が必要です。課金対象は最低 60 秒、既定の resolution は 1080p です。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "upscale",
+          "type": "string",
+          "description": "Model-specific upscale options. FLUX requires resolution and creativity, Starlight accepts resolution, or factor with the Topaz Video preset model \"Starlight Precise 2.5\" (served by Starlight Precise 2.6). ByteDance requires resolution, fps, tier and preset. Billing uses the server-measured duration.; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "description": "SAM segmentation options. The prompt identifies the subject. Billing uses the measured source duration (2–60 seconds).; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "hdr",
+          "type": "string",
+          "description": "Body field: hdr; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "interpolate",
+          "type": "string",
+          "description": "Body field: interpolate; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "depth",
+          "type": "string",
+          "description": "Body field: depth; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "bitrate-mode",
+          "type": "string",
+          "description": "出力のビットレート設定。standard または high を対応モデルで使用します。; enum: standard|high"
+        },
+        {
+          "name": "frame-images",
+          "type": "string",
+          "description": "auto- で使用する開始・終了フレーム。最大 2 件で、image_url と併用できます。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "input-references",
+          "type": "string",
+          "description": "auto- で使用する参照メディア。最大 20 件で、type と同じ種類の URL オブジェクトを指定します。; JSON array of objects (use --stdin for large resources)"
+        },
+        {
+          "name": "wait",
+          "type": "boolean",
+          "description": "Wait for an asynchronous operation to finish and print its result"
+        },
+        {
+          "name": "timeout",
+          "type": "string",
+          "description": "Maximum wait duration (for example 30s or 5m)"
+        },
+        {
+          "name": "poll-interval",
+          "type": "string",
+          "default": "5s",
+          "description": "Delay between status requests (default: 5s)"
+        }
+      ]
+    },
+    "orc video models get": {
+      "args": [
+        {
+          "name": "model-id",
+          "required": true,
+          "description": "モデルカタログの ID。モデルが受け付ける入力と制約は対応するカタログ行で確認します。"
+        }
+      ],
+      "flags": []
+    },
+    "orc video models list": {
+      "args": [],
+      "flags": []
+    },
+    "orc video trim": {
+      "args": [],
+      "flags": [
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "(required) 同じワークスペースの保存済み動画 URL。外部の動画は先に media-imports で取り込みます。"
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "description": "(required) 元の動画または音声の先頭から開始位置までの秒数。"
+        },
+        {
+          "name": "end",
+          "type": "number",
+          "description": "切出し終了の秒数。duration とどちらか一方を指定します。入力の末尾を超える場合は末尾で止めます。"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "切り出す長さを秒で指定します。end と同時には指定できません。"
+        },
+        {
+          "name": "precision",
+          "type": "string",
+          "description": "exact は再エンコードして正確に切り出し、keyframe は再圧縮せずキーフレーム境界で切り出します。; enum: exact|keyframe"
+        },
+        {
+          "name": "audio",
+          "type": "string",
+          "description": "切り出し時は音声の保持・削除を選び、分析結果では検出した音声情報を返します。; enum: keep|drop"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "呼び出し元がジョブに保存する補足情報。提供元には送信しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時受付、sync と subscribe は上限付き待機、webhook は終端通知です。待機が切れたら状態 URL を確認します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受け取る公開 HTTPS URL。ローカル・プライベートネットワーク宛ては拒否します。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。0〜30秒で、ジョブ自体の実行時間は制限しません。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc video upscale": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同一の入力を再送するときに同じ値を使う再送キー。異なる入力との再利用は409になります。",
+          "required": false
+        },
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "(required) 処理する動画の HTTPS URL。処理中も取得可能な状態を保ちます。"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "入力動画の申告秒数。料金は実ファイルから測った秒数を切り上げて計算し、申告値では変わりません。"
+        },
+        {
+          "name": "enhancement-tier",
+          "type": "string",
+          "description": "高解像度化の処理品質。既定は fast。pro は同じ解像度の通常単価の10倍です。; enum: fast|standard|pro"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "description": "高解像度化する出力サイズ。1080p・2K・4K から選び、既定は1080pです。; enum: 1080p|2K|4K"
+        },
+        {
+          "name": "metadata",
+          "type": "string",
+          "description": "呼び出し元がジョブに保存する補足情報。提供元には送信しません。; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "description": "async は即時受付、sync と subscribe は上限付き待機、webhook は終端通知です。待機が切れたら状態 URL を確認します。; enum: async|sync|subscribe|webhook"
+        },
+        {
+          "name": "webhook-url",
+          "type": "string",
+          "description": "終端通知を受け取る公開 HTTPS URL。ローカル・プライベートネットワーク宛ては拒否します。; max 2048 chars"
+        },
+        {
+          "name": "wait-timeout-seconds",
+          "type": "number",
+          "description": "sync または subscribe で HTTP 応答を待つ秒数。0〜30秒で、ジョブ自体の実行時間は制限しません。"
+        },
+        {
+          "name": "project-id",
+          "type": "string",
+          "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc voice change": {
+      "args": [],
+      "flags": [
+        {
+          "name": "idempotency-key",
+          "type": "string",
+          "description": "同じ入力の再送で同じジョブを返すキー。1〜255 文字の印字可能 ASCII。同じキーで異なる入力を送ると 409 です。",
+          "required": false
+        },
+        {
+          "name": "file-id",
+          "type": "string",
+          "description": "Body field: file_id"
+        },
+        {
+          "name": "audio-url",
+          "type": "string",
+          "description": "Body field: audio_url; max 4096 chars"
+        },
+        {
+          "name": "video-url",
+          "type": "string",
+          "description": "Body field: video_url; max 4096 chars"
+        },
+        {
+          "name": "duration-seconds",
+          "type": "number",
+          "description": "入力の再生秒数。料金はサーバーの実測値で決まります。"
+        },
+        {
+          "name": "voice",
+          "type": "string",
+          "description": "(required) Body field: voice; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "voice-settings",
+          "type": "string",
+          "description": "Body field: voice_settings; (JSON object, e.g. '{\"custom_id\":\"x\"}')"
+        },
+        {
+          "name": "remove-background-noise",
+          "type": "string",
+          "description": "Body field: remove_background_noise"
+        },
+        {
+          "name": "output-format",
+          "type": "string",
+          "description": "音声出力の形式。PCM は WAV で返します。動画の出力形式は入力クリップに合わせます。; enum: mp3_44100_128|mp3_44100_192|pcm_8000|pcm_16000|pcm_22050|pcm_24000|pcm_44100|pcm_48000"
+        },
+        {
+          "name": "wait",
+          "type": "boolean",
+          "description": "Wait for an asynchronous operation to finish and print its result"
+        },
+        {
+          "name": "timeout",
+          "type": "string",
+          "description": "Maximum wait duration (for example 30s or 5m)"
+        },
+        {
+          "name": "poll-interval",
+          "type": "string",
+          "default": "5s",
+          "description": "Delay between status requests (default: 5s)"
+        }
+      ]
+    },
+    "orc whoami": {
+      "args": [],
+      "flags": []
+    },
+    "orc workspace current": {
+      "args": [],
+      "flags": []
+    },
+    "orc workspace link": {
+      "args": [
+        {
+          "name": "id",
+          "required": false,
+          "description": "Workspace id to bind to this directory"
+        }
+      ],
+      "flags": []
+    },
+    "orc workspace unlink": {
+      "args": [],
+      "flags": []
+    },
+    "orc workspace use": {
+      "args": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "Workspace id to persist as the default tenant"
+        }
+      ],
+      "flags": []
+    },
+    "orc workspaces list": {
+      "args": [],
+      "flags": [
+        {
+          "name": "include-archived",
+          "type": "string",
+          "description": "Include archived workspaces in the response.; enum: true|false",
+          "required": false
+        },
+        {
+          "name": "include-management",
+          "type": "string",
+          "description": "Include brand, monitoring configuration, and production prompt entitlement summaries for accessible workspaces.; enum: true|false",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "Maximum number of items to return"
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "description": "Opaque cursor for the next page"
+        }
+      ]
+    }
+  }
+}

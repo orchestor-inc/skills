@@ -1,21 +1,13 @@
-# Benchmark decisions
+# Skill design references
 
-## Reference
+| Pinned reference | Practice used here |
+| --- | --- |
+| [Higgsfield skills at 2700040](https://github.com/higgsfield-ai/skills/tree/27000402070db19d958789d05b3b52b6f4718d7c) | Trigger and near-miss descriptions, portable skill folders, reference validation, and cookbook recipes. |
+| [Superpowers at bb92a77](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/writing-skills/SKILL.md#the-iron-law-same-as-tdd) | Demonstrate a failing eval before editing a skill and rerun it in a fresh session. |
+| [Impeccable at 3e3a917](https://github.com/pbakaus/impeccable/tree/3e3a9179e01a60265000ce239c0a99803ec1e60d) | Test routing across skills with positive requests and nearby negative cases. |
+| [Scenario skills at 0a105d2](https://github.com/scenario-labs/skills/tree/0a105d211a153584e697583b1f33d3562bcd6ab9) | Evaluate the command plan before execution and require a stated budget for unattended spend. |
+| [Vercel Agent Skills at 063bee9](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278) | Discovery index, archive digests, and repository layout. See [third-party notices](THIRD_PARTY_NOTICES.md). |
+| [Supabase agent skills at c9be0e9](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7) | Show per-agent installation paths and preserve single-skill installation. |
+| [Cloudflare docs at 5acee0d](https://github.com/cloudflare/cloudflare-docs/tree/5acee0d8151a171c59d7df276a7a27f2ba0fcf1d) | Provide a pasteable prompt to let an agent follow the installation guide. |
 
-[higgsfield-ai/skills at 2700040](https://github.com/higgsfield-ai/skills/tree/27000402070db19d958789d05b3b52b6f4718d7c)
-is the reference for this repository's layout, skill units and writing:
-
-- Top-level `README.md`, `INSTALL.md` and `COOKBOOK.md`.
-- One skill per workflow, named `<brand>-<workflow>`, each with `SKILL.md` and optional `references/`.
-- `SKILL.md` frontmatter with `version`, `name`, a `description` that lists "Use when" phrases and "NOT for" routes, `argument-hint` and `allowed-tools`.
-- A Step 0 bootstrap (install the CLI, ask the user to sign in), UX rules, a workflow, and troubleshooting.
-
-## Differences
-
-- Skills live under `skills/` because the discovery workflow and the plugin sync read that path.
-- Every English file has a Japanese `.ja.md` translation, checked by `scripts/check-localization.mjs`.
-- Orchestor has no backend prompt enhancer for product photography, so `orchestor-product-photoshoot` carries its mode templates in the skill.
-- Higgsfield skills for features Orchestor does not offer (Soul ID, brand kits, websites, marketplace cards, faceless video, YouTube thumbnails) have no Orchestor counterpart.
-
-Existing distribution mechanisms are unchanged: [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278)
-discovery archives (attribution in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) and skills.sh installation.
+Orchestor-specific flags, media requirements, and error behavior come from the installed CLI, the public API contract, and MCP tool definitions. Regenerate `evals/cli-surface.json` with `npm run snapshot-cli` when the CLI changes.

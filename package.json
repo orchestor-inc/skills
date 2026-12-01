@@ -5,5 +5,15 @@
   "dependencies": {
     "yaml": "2.9.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "sync-shared": "node scripts/sync-shared.mjs",
+    "snapshot-cli": "node scripts/snapshot-cli-surface.mjs",
+    "dry-run-examples": "node scripts/dry-run-examples.mjs",
+    "eval:plan": "node evals/run-plan.mjs"
+  }
 }

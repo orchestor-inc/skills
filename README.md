@@ -1,72 +1,115 @@
 English | [日本語](README.ja.md)
 
-# Orchestor Agent Skills
+# Orchestor skills
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Skills](https://img.shields.io/badge/skills-4-blueviolet.svg)](#skills)
+Agent skills for generating and editing images, video, and audio with Orchestor. Use the hosted MCP connection or the `orc` CLI.
 
-AI agent skills for image, video and audio generation via [Orchestor](https://www.orchestor.io),
-the AI creative platform. Works with Claude Code, Cursor, Codex, and other AI
-coding agents that load Markdown-based skills.
+## Choose a skill
+
+| Skill | Use when you want to |
+| --- | --- |
+| [orchestor-generate](skills/orchestor-generate/SKILL.md) | Generate images or clips, edit an image with references, or animate first and last frames. |
+| [orchestor-product-photoshoot](skills/orchestor-product-photoshoot/SKILL.md) | Turn a product photo into packshots, lifestyle images, or other product stills while preserving product details. |
+| [orchestor-video-edit](skills/orchestor-video-edit/SKILL.md) | Trim, upscale, reframe, caption, or filter a video, remove a background, or make a portrait speak. |
+| [orchestor-audio](skills/orchestor-audio/SKILL.md) | Synthesize speech, change a voice, transcribe audio, generate music, or dub a clip. |
+| [orchestor-remix](skills/orchestor-remix/SKILL.md) | Import a reference video, transfer its motion to a new subject, or find a restyle preset. |
+| [orchestor-timeline](skills/orchestor-timeline/SKILL.md) | Assemble clips, narration, and music, edit audio ranges, or compose picture-in-picture. |
+| [orchestor-setup](skills/orchestor-setup/SKILL.md) | Install or update the skills, sign in, choose a workspace, or connect MCP. |
 
 ## Install
 
-Pick one. Each skill installs the `orc` CLI and asks you to sign in on first use.
+Pick one install method for your agent. See the [installation guide](INSTALL.md) for per-agent paths and connection steps.
 
-### `npx skills` — recommended, cross-agent
+<details open>
+<summary>Skills installer</summary>
 
 ```bash
 npx skills@latest add orchestor-inc/skills
+npx skills@latest add orchestor-inc/skills --skill orchestor-generate
 ```
 
-### Claude Code plugin
+The first command offers the collection. The second installs only the named skill.
 
-The [Orchestor plugin](https://github.com/orchestor-inc/orchestor-plugin) ships
-these skills with the hosted MCP connection:
+</details>
+
+<details>
+<summary>Claude Code plugin</summary>
 
 ```bash
 claude plugin marketplace add orchestor-inc/orchestor-plugin
 claude plugin install orchestor@orchestor
 ```
 
-More options in [INSTALL.md](./INSTALL.md).
+Reload plugins and authorize Orchestor in `/mcp`. The plugin ships its own pinned skills bundle.
 
-## Skills
+</details>
 
-| Skill | Description |
-|---|---|
-| [`orchestor-generate`](./skills/orchestor-generate) | Image and video generation across the Orchestor catalog (GPT Image 2.6, Seedream, Seedance 2.5, Veo 3.1, Kling, …), image edits with references, image-to-video, and generation jobs. |
-| [`orchestor-video-edit`](./skills/orchestor-video-edit) | Edit an existing video: upscale, background removal, captions, reframe, lip sync, talking avatars, and motion control. |
-| [`orchestor-audio`](./skills/orchestor-audio) | Text to speech with preset voices, voice change for recordings, and transcription. |
-| [`orchestor-product-photoshoot`](./skills/orchestor-product-photoshoot) | Brand-quality product images from a product photo. 7 modes (studio, lifestyle, Pinterest, hero banner, ad pack, conceptual, restyle). |
+<details>
+<summary>Codex or Cursor</summary>
 
-The skills chain: `orchestor-product-photoshoot` makes the stills, `orchestor-generate`
-animates them, `orchestor-audio` writes the narration, and `orchestor-video-edit`
-lip syncs, captions and reframes the result. See [COOKBOOK.md](./COOKBOOK.md).
+For the [plugin installer](https://github.com/orchestor-inc/orchestor-plugin#installation), run the command and choose Codex or Cursor when asked. The plugin requires Node.js 24 or later.
+
+```bash
+npx plugins add orchestor-inc/orchestor-plugin
+```
+
+To install only skills, choose the matching command.
+
+```bash
+npx skills@latest add orchestor-inc/skills --agent codex
+npx skills@latest add orchestor-inc/skills --agent cursor
+```
+
+</details>
+
+<details>
+<summary>Orchestor CLI bundle</summary>
+
+```bash
+orc setup skills
+```
+
+This installs the skills bundled with the installed CLI. Use `orc setup skills --status` to check them.
+
+</details>
+
+<details>
+<summary>Manual copy</summary>
+
+From a checkout of this repository, copy a whole skill directory into the agent's skills directory. For Claude Code:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/orchestor-generate ~/.claude/skills/
+```
+
+</details>
 
 ## Quick reference
 
-| What you want | Skill | Note |
-|---|---|---|
-| Generate an image from a prompt | `orchestor-generate` | Defaults to `gpt-image-2.6`; `seedream-5-flash` when the user asks for cheaper |
-| Edit an image with a reference | `orchestor-generate` | `--image-urls` |
-| Generate a video, or animate a photo | `orchestor-generate` | Defaults to `seedance-2.5`; `--image-url` for the first frame |
-| Product photo on a studio, lifestyle or banner background | `orchestor-product-photoshoot` | Reference image + mode template |
-| Upscale a video to 4K | `orchestor-video-edit` | `topaz-video` |
-| Remove a video's background | `orchestor-video-edit` | `sam-3.1-video` |
-| Add captions | `orchestor-video-edit` | `veed-subtitles` |
-| Change a video to 9:16 | `orchestor-video-edit` | `luma-ray-3.2-reframe` |
-| Lip sync a face to new audio | `orchestor-video-edit` | `sync-lipsync-2`, or `kling-avatar-2.0` from a photo |
-| Narration from a script | `orchestor-audio` | `qwen-audio-3.0-tts` or `eleven-v3` |
-| Replace the voice in a recording | `orchestor-audio` | `orc creative voice change` |
-| Transcribe audio | `orchestor-audio` | `orc creative stt transcribe` |
+| Task | CLI command |
+| --- | --- |
+| Check your connection | `orc status` |
+| Browse image or video models | `orc image models list` / `orc video models list` |
+| Generate an image or video | `orc image generate` / `orc video generate` |
+| Quote and then track a job | `orc estimate`, then `orc jobs status` / `orc jobs result` after submission |
+| Edit a video | `orc video trim` / `orc video upscale` |
+| Synthesize speech or transcribe a recording | `orc tts generate` / `orc stt transcribe` |
+| Import or remix a reference clip | `orc media-imports create` / `orc remix motion-transfer` |
+| Plan and render a cut | `orc timeline plan` / `orc timeline render` |
+
+Try asking your agent, “Turn this product photo into three white-background packshots. Keep the packaging and label unchanged.” See the [cookbook](COOKBOOK.md) for six recipes that combine the skills.
+
+## Update
+
+Run `npx skills update` if you installed with the skills installer. If you installed a plugin, update it through your agent. For the CLI bundle, update the CLI and rerun `orc setup skills`.
 
 ## Documentation
 
-- [CLI reference](https://www.orchestor.io/docs/en/cli)
-- [MCP setup](https://www.orchestor.io/docs/en/mcp)
+- [CLI](https://www.orchestor.io/docs/en/cli)
+- [MCP](https://www.orchestor.io/docs/en/mcp)
 - [Models](https://www.orchestor.io/docs/en/models)
+- [Agent skills](https://www.orchestor.io/docs/en/agent-resources/skills)
+- [Errors](https://orchestor.io/docs/errors)
 
-## License
-
-MIT — see [LICENSE](./LICENSE).
+[MIT license](LICENSE)

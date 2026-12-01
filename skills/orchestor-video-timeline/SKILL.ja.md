@@ -1,11 +1,13 @@
 ---
-name: orchestor-timeline
+name: orchestor-video-timeline
 description: >-
-  Orchestor でクリップ、ナレーション、BGM から動画を組み立て、音声を結合・分割したり、動画に静止画を重ねたりします。
+  動画のタイムライン編集を Orchestor で行います。クリップ、ナレーション、BGM を組み合わせ、音声を結合・分割したり、動画に静止画を重ねたりします。
   使う場面: 「assemble these clips」「render my timeline」「put clips under narration」「join these audio files」「split audio into ranges」「put a picture over this video」「動画をつないで」「音声を結合して」。
-  組み合わせ: orchestor-video-edit（クリップを用意する）、orchestor-audio（ナレーションや BGM を用意する）。
-  使わない場面: 新しいシーンの生成（orchestor-generate）、単一動画の字幕付けや切り出し（orchestor-video-edit）、新しい音声や音楽の作成（orchestor-audio）。
-version: 1.0.1
+  組み合わせ: orchestor-video-edit（クリップを用意する）、orchestor-text-to-speech（ナレーションを用意する）、orchestor-background-music（BGM を作る）。
+  使わない場面: 新しいシーンの生成（orchestor-generate）、単一動画の字幕付けや切り出し（orchestor-video-edit）、読み上げ音声の作成（orchestor-text-to-speech）、BGM の生成（orchestor-background-music）。
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
@@ -13,7 +15,7 @@ allowed-tools: Bash
 
 <!-- translation-source-sha256: 3f2956ec981d643c12325676ab9d2c0bac42763b3dc5fc12292faec32f5543dc -->
 
-# Orchestor タイムライン
+# 動画のタイムライン編集
 
 保存済みの素材をつないで動画を仕上げたり、音声を結合・分割したり、静止画と動画を合成したりします。依頼に沿ってクリップの順序、タイミング、音声を保ちます。レンダリングする設定は、必ずその内容で事前検査します。
 

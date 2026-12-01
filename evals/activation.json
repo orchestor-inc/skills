@@ -73,75 +73,75 @@
   },
   {
     "prompt": "Read this script aloud in a calm Japanese voice.",
-    "expected_skill": "orchestor-audio"
+    "expected_skill": "orchestor-text-to-speech"
   },
   {
     "prompt": "Give me the transcript and word timestamps for this recording.",
-    "expected_skill": "orchestor-audio"
+    "expected_skill": "orchestor-text-to-speech"
   },
   {
     "prompt": "この動画を英語に吹き替えて。",
-    "expected_skill": "orchestor-audio"
+    "expected_skill": "orchestor-video-dubbing"
   },
   {
     "prompt": "Make a short instrumental music bed with a soft piano.",
-    "expected_skill": "orchestor-audio"
+    "expected_skill": "orchestor-background-music"
   },
   {
     "prompt": "List the available voices for a speech synthesis job.",
-    "expected_skill": "orchestor-audio"
+    "expected_skill": "orchestor-text-to-speech"
   },
   {
     "prompt": "Change the voice in my recording to a voice I have permission to use.",
-    "expected_skill": "orchestor-audio"
+    "expected_skill": "orchestor-text-to-speech"
   },
   {
     "prompt": "Use this public dance video as the motion reference for my character image.",
-    "expected_skill": "orchestor-remix"
+    "expected_skill": "orchestor-video-remix"
   },
   {
     "prompt": "Import this Instagram Reel so I can use it as a reference clip.",
-    "expected_skill": "orchestor-remix"
+    "expected_skill": "orchestor-video-remix"
   },
   {
     "prompt": "この動画の動きを、添付したキャラクター画像に移して。",
-    "expected_skill": "orchestor-remix"
+    "expected_skill": "orchestor-video-remix"
   },
   {
     "prompt": "Show me the available restyle presets for a reference-video remix.",
-    "expected_skill": "orchestor-remix"
+    "expected_skill": "orchestor-video-remix"
   },
   {
     "prompt": "Use Kling motion control to copy the pose sequence onto my character.",
-    "expected_skill": "orchestor-remix"
+    "expected_skill": "orchestor-video-remix"
   },
   {
     "prompt": "The person in my artwork should follow the movements of this clip.",
-    "expected_skill": "orchestor-remix"
+    "expected_skill": "orchestor-video-remix"
   },
   {
     "prompt": "Join these three clips and put the narration and music under them.",
-    "expected_skill": "orchestor-timeline"
+    "expected_skill": "orchestor-video-timeline"
   },
   {
     "prompt": "Make a cut list for these clips before rendering.",
-    "expected_skill": "orchestor-timeline"
+    "expected_skill": "orchestor-video-timeline"
   },
   {
     "prompt": "この 2 本の動画をつないで、BGM を重ねて。",
-    "expected_skill": "orchestor-timeline"
+    "expected_skill": "orchestor-video-timeline"
   },
   {
     "prompt": "Put a second video in the top-right corner of my main video.",
-    "expected_skill": "orchestor-timeline"
+    "expected_skill": "orchestor-video-timeline"
   },
   {
     "prompt": "Cut the listed ranges from this narration and join the remaining parts.",
-    "expected_skill": "orchestor-timeline"
+    "expected_skill": "orchestor-video-timeline"
   },
   {
     "prompt": "Render the arranged video and soundtrack to one finished file.",
-    "expected_skill": "orchestor-timeline"
+    "expected_skill": "orchestor-video-timeline"
   },
   {
     "prompt": "Install the Orchestor CLI and show me how to sign in.",
@@ -206,5 +206,49 @@
   {
     "prompt": "Install the AWS CLI in this project.",
     "expected_skill": null
+  },
+  {
+    "prompt": "Text-to-speach this checkout script in a preset voice.",
+    "expected_skill": "orchestor-text-to-speech"
+  },
+  {
+    "prompt": "Remix my reference video by applying its dance moves to this character still.",
+    "expected_skill": "orchestor-video-remix"
+  },
+  {
+    "prompt": "I already have the music and clips. Put them together with the voiceover and render the cut.",
+    "expected_skill": "orchestor-video-timeline"
+  },
+  {
+    "prompt": "Generate a 20-second instrumental cue and fit it under my finished video.",
+    "expected_skill": "orchestor-background-music"
+  },
+  {
+    "prompt": "この商品紹介動画に合う 15 秒の BGM を歌声なしで作って。",
+    "expected_skill": "orchestor-background-music"
+  },
+  {
+    "prompt": "I need a loopable music bed for a game menu, with light percussion and no vocals.",
+    "expected_skill": "orchestor-background-music"
+  },
+  {
+    "prompt": "Localize this English interview into Spanish with lip sync and Spanish subtitles.",
+    "expected_skill": "orchestor-video-dubbing"
+  },
+  {
+    "prompt": "Make the people in this demo sound like they are speaking German, and add German captions.",
+    "expected_skill": "orchestor-video-dubbing"
+  },
+  {
+    "prompt": "Translate the dialogue in my video into French and keep each speaker distinct.",
+    "expected_skill": "orchestor-video-dubbing"
+  },
+  {
+    "prompt": "I already licensed the music. Trim it to 15 seconds and put it under my finished ad.",
+    "expected_skill": "orchestor-video-timeline"
+  },
+  {
+    "prompt": "Add English subtitles to this English interview and keep the original dialogue audio.",
+    "expected_skill": "orchestor-video-edit"
   }
 ]

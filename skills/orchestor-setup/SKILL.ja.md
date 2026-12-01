@@ -3,9 +3,11 @@ name: orchestor-setup
 description: >-
   Orchestor の CLI、MCP、エージェント用スキルを導入・接続し、設定の問題を診断します。
   使う場面: 「install the Orchestor CLI」「sign in to Orchestor」「select a workspace」「connect Orchestor MCP」「install Orchestor skills」「fix orc status」「Orchestor をセットアップして」「ワークスペースを切り替えて」。
-  組み合わせ: orchestor-audio（接続後に音声を処理）。
+  組み合わせ: orchestor-text-to-speech（接続後に音声を処理）。
   使わない場面: 画像や動画の生成（orchestor-generate）、既存動画の編集（orchestor-video-edit）。
-version: 1.0.1
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
@@ -74,7 +76,7 @@ CI では、シークレットストアからジョブの環境変数 `ORCHESTOR
 
 ```bash
 npx skills@latest add orchestor-inc/skills
-npx skills@latest add orchestor-inc/skills --skill orchestor-audio
+npx skills@latest add orchestor-inc/skills --skill orchestor-text-to-speech
 npx skills update
 ```
 

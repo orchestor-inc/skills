@@ -3,8 +3,10 @@ name: orchestor-setup
 description: >-
   Install and connect the Orchestor CLI, MCP server, and agent skills, or diagnose their setup.
   Use when: "install the Orchestor CLI", "sign in to Orchestor", "select a workspace", "connect Orchestor MCP", "install Orchestor skills", "fix orc status", "Orchestor をセットアップして", "ワークスペースを切り替えて".
-  Chain with: orchestor-audio (use the connection for audio work). NOT for: generating images or video (use orchestor-generate) or editing existing video (use orchestor-video-edit).
-version: 1.0.1
+  Chain with: orchestor-text-to-speech (use the connection for audio work). NOT for: generating images or video (use orchestor-generate) or editing existing video (use orchestor-video-edit).
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
@@ -73,7 +75,7 @@ To install skills from the public repository, run the first command for the full
 
 ```bash
 npx skills@latest add orchestor-inc/skills
-npx skills@latest add orchestor-inc/skills --skill orchestor-audio
+npx skills@latest add orchestor-inc/skills --skill orchestor-text-to-speech
 npx skills update
 ```
 

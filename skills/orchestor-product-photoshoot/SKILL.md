@@ -4,8 +4,10 @@ description: >-
   Create product stills with Orchestor using a photo of the actual product.
   Use when: "product photo", "packshot", "white background", "lifestyle image", "Pinterest pin", "hero banner", "static ad pack", "levitating product", "restyle this product photo", "商品写真", "物撮り".
   Chain with: orchestor-generate (animate a finished still).
-  NOT for: images without an existing product (use orchestor-generate), product video (use orchestor-generate), or video restyling (use orchestor-remix).
-version: 1.0.1
+  NOT for: images without an existing product (use orchestor-generate), product video (use orchestor-generate), or video restyling (use orchestor-video-remix).
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<product photo> [mode] [count] [destination]"
 allowed-tools: Bash

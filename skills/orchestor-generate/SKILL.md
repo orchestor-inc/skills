@@ -3,9 +3,11 @@ name: orchestor-generate
 description: >-
   Create and edit images, generate videos, and retrieve generation results with Orchestor.
   Use when: "generate an image", "make a picture", "edit this image", "make a video", "animate this photo", "first and last frame", "which model should I use", "check my generation job", "画像を生成", "写真を動画に".
-  Chain with: orchestor-timeline (assemble generated clips), orchestor-audio (add narration).
-  NOT for: product stills from a product photo (use orchestor-product-photoshoot), edits to existing videos (use orchestor-video-edit), or motion transfer and video restyling (use orchestor-remix).
-version: 1.0.1
+  Chain with: orchestor-video-timeline (assemble generated clips), orchestor-text-to-speech (add narration).
+  NOT for: product stills from a product photo (use orchestor-product-photoshoot), edits to existing videos (use orchestor-video-edit), or motion transfer and video restyling (use orchestor-video-remix).
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<prompt or job ID> [reference images] [model]"
 allowed-tools: Bash

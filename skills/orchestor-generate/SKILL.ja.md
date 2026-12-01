@@ -3,9 +3,11 @@ name: orchestor-generate
 description: >-
   Orchestor で画像の生成・編集、動画の生成、生成結果の取得を行います。
   使う場面: 「画像を生成」「画像を編集」「動画を作って」「写真を動画に」「最初と最後のフレームを指定」「モデルを選んで」「生成状況を確認」「generate an image」「animate this photo」。
-  組み合わせ: orchestor-timeline（生成したクリップの編集と結合）、orchestor-audio（ナレーションの作成）。
-  使わない場面: 商品写真を使った商品画像（orchestor-product-photoshoot）、既存動画の編集（orchestor-video-edit）、動きの転写や動画のスタイル変更（orchestor-remix）。
-version: 1.0.1
+  組み合わせ: orchestor-video-timeline（生成したクリップの編集と結合）、orchestor-text-to-speech（ナレーションの作成）。
+  使わない場面: 商品写真を使った商品画像（orchestor-product-photoshoot）、既存動画の編集（orchestor-video-edit）、動きの転写や動画のスタイル変更（orchestor-video-remix）。
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<prompt or job ID> [reference images] [model]"
 allowed-tools: Bash

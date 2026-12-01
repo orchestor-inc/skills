@@ -1,17 +1,19 @@
 ---
-name: orchestor-timeline
+name: orchestor-video-timeline
 description: >-
-  Assemble a cut from clips, narration, and soundtrack, join or cut audio, or overlay a still on a video in Orchestor.
+  Video timeline assembly and audio editing with Orchestor. Combine clips, narration, and a soundtrack, cut or join audio, or compose an overlay.
   Use when: "assemble these clips", "render my timeline", "put clips under narration", "join these audio files", "split audio into ranges", "put a picture over this video", "動画をつないで", "音声を結合して".
-  Chain with: orchestor-video-edit (prepare clips), orchestor-audio (prepare narration or soundtrack).
-  NOT for: generating a new scene (use orchestor-generate), burning captions or trimming a single video (use orchestor-video-edit), or making new speech or music (use orchestor-audio).
-version: 1.0.1
+  Chain with: orchestor-video-edit (prepare clips), orchestor-text-to-speech (prepare narration), orchestor-background-music (make a soundtrack).
+  NOT for: generating a new scene (use orchestor-generate), burning captions or trimming a single video (use orchestor-video-edit), or making new speech (use orchestor-text-to-speech) or music (use orchestor-background-music).
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
 ---
 
-# Orchestor Timeline
+# Video timeline assembly with Orchestor
 
 Assemble saved media into a finished cut, join or split audio, or place a still image with video. Preserve the intended clip order, timing, and soundtrack. Always plan the exact timeline program before rendering it.
 

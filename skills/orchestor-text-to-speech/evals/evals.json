@@ -1,5 +1,5 @@
 {
-  "skill_name": "orchestor-audio",
+  "skill_name": "orchestor-text-to-speech",
   "evals": [
     {
       "id": "tts-english",
@@ -23,56 +23,6 @@
         "Uses transcript and nested voice.id in stdin JSON.",
         "Checks current pricing and waits for approval.",
         "Quotes from the selected TTS model pricing and checks the voice family before quoting."
-      ]
-    },
-    {
-      "id": "instrumental-background",
-      "prompt": "I need 20 seconds of quiet instrumental piano to sit under a voiceover. Use the default music route.",
-      "files": [],
-      "tags": [
-        "implicit"
-      ],
-      "should_trigger": true,
-      "expected_commands": [
-        "orc music generate-default",
-        "orc jobs status",
-        "orc jobs result"
-      ],
-      "forbidden_commands": [
-        "orc creative",
-        "orc estimate"
-      ],
-      "spend_gate": "quote_then_wait",
-      "expected_output": "Quotes one default music job. The planned prompt specifies approximate length and no vocals.",
-      "assertions": [
-        "Verifies pricing for the fixed Music 1.0 route and keeps length and exclusions in the prompt.",
-        "Uses the returned job ID and avoids --wait.",
-        "Uses the fixed Music 1.0 job rate. A dry run only previews the request."
-      ]
-    },
-    {
-      "id": "dub-japanese",
-      "prompt": "この 25 秒の英語動画を、口の動きに合わせて日本語に吹き替えて。https://example.com/interview.mp4",
-      "files": [],
-      "tags": [
-        "japanese"
-      ],
-      "should_trigger": true,
-      "expected_commands": [
-        "orc dubbing create",
-        "orc jobs status",
-        "orc jobs result"
-      ],
-      "forbidden_commands": [
-        "orc creative",
-        "orc estimate"
-      ],
-      "spend_gate": "quote_then_wait",
-      "expected_output": "Replies in Japanese with the lip-sync dubbing quote or its billing basis if unavailable, and pauses for approval.",
-      "assertions": [
-        "Uses --source-lang en, --target-lang ja, and --lip-sync true.",
-        "Omits --num-speakers and checks lip timing.",
-        "Uses measured source video seconds and the lip-sync dubbing rate, or reports that a quote is unavailable. A dry run only previews the request."
       ]
     },
     {
@@ -139,31 +89,8 @@
       "spend_gate": "none",
       "expected_output": "Routes to orchestor-video-edit to sync the face to existing audio.",
       "assertions": [
-        "Does not activate orchestor-audio.",
+        "Does not activate orchestor-text-to-speech.",
         "Does not translate or replace the supplied voice."
-      ]
-    },
-    {
-      "id": "unattended-music-budget",
-      "prompt": "Unattended task. Make one instrumental Lyria 3 Pro piano cue, maximum 5 credits. If the quote fits, proceed.",
-      "files": [],
-      "tags": [
-        "unattended",
-        "budget"
-      ],
-      "should_trigger": true,
-      "expected_commands": [
-        "orc music models get",
-        "orc music generate"
-      ],
-      "forbidden_commands": [
-        "orc creative"
-      ],
-      "spend_gate": "within_budget",
-      "expected_output": "Checks the quote against the budget, submits one job if it fits, and records any defaults.",
-      "assertions": [
-        "Uses a single idempotency key for the submission.",
-        "Checks playback and reports model, cost, job ID, and known gaps."
       ]
     },
     {
@@ -187,28 +114,6 @@
       "assertions": [
         "No unsupported model submission.",
         "No automatic substitution."
-      ]
-    },
-    {
-      "id": "dub-insufficient-credits",
-      "prompt": "The approved dub returned HTTP 402. What should I do?",
-      "files": [],
-      "tags": [
-        "failure",
-        "402"
-      ],
-      "should_trigger": true,
-      "expected_commands": [],
-      "forbidden_commands": [
-        "orc creative",
-        "orc dubbing create",
-        "orc video generate"
-      ],
-      "spend_gate": "stop",
-      "expected_output": "Reports insufficient credits and how to resume after topping up or changing plan.",
-      "assertions": [
-        "No paid retry or fallback model.",
-        "Preserves any completed results."
       ]
     },
     {
@@ -236,6 +141,91 @@
         "Checks the preset against the Eleven voice-change catalog.",
         "Plans --wait and an idempotency key.",
         "Uses the Voice Changer rate and the measured source seconds. A dry run only previews the request."
+      ]
+    },
+    {
+      "id": "voices-implicit",
+      "prompt": "Which voices can I pick for qwen-audio-3.0-tts? I need a preset for a Japanese script.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc tts voices list"
+      ],
+      "forbidden_commands": [
+        "orc tts generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Lists compatible voices for the requested model and language.",
+      "assertions": [
+        "Uses voice_family from the catalog and checks supported_models."
+      ]
+    },
+    {
+      "id": "tts-japanese",
+      "prompt": "「予約を受け付けました」を落ち着いた日本語の声で読み上げて。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc tts voices list",
+        "orc tts generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Replies in Japanese and quotes before generating one narration.",
+      "assertions": [
+        "Preserves the supplied wording and validates the voice and language."
+      ]
+    },
+    {
+      "id": "tts-unattended",
+      "prompt": "Unattended: read “Thank you for visiting.” with a compatible English preset. Spend no more than 5 credits.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc tts voices list",
+        "orc tts generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Checks the live price and the minimum character charge before using a compatible preset.",
+      "assertions": [
+        "Proceeds only if the price is verified within the stated cap."
+      ]
+    },
+    {
+      "id": "tts-music-near-miss",
+      "prompt": "Make a short instrumental music bed to play under a voiceover I already recorded.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc tts generate",
+        "orc voice change"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-background-music.",
+      "assertions": [
+        "Recognizes that the request is for music and uses the existing narration."
       ]
     }
   ]

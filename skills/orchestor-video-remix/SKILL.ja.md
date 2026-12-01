@@ -1,11 +1,13 @@
 ---
-name: orchestor-remix
+name: orchestor-video-remix
 description: >-
-  Orchestor で参照動画を取り込み、スタイル変換のプリセットを調べ、キャラクター画像に参照動画の動きを移します。
-  使う場面: 「import this TikTok」「import this Instagram Reel」「show restyle presets」「copy this dance onto my character」「use Remix Lite」「use Kling motion control」「この動画の動きを移して」「リールを取り込んで」。
-  組み合わせ: orchestor-video-edit（参照動画の切り出しや仕上げ）、orchestor-timeline（完成動画の組み立て）。
+  動画のリミックスと動きの転写を Orchestor で行います。参照動画を取り込み、スタイル変換のプリセットを調べ、参照動画の動きをキャラクター画像に移します。
+  使う場面: 「import this TikTok」「import this Instagram Reel」「show restyle presets」「remix a reference video」「copy this dance onto my character」「use Remix Lite」「use Kling motion control」「この動画の動きを移して」「リールを取り込んで」。
+  組み合わせ: orchestor-video-edit（参照動画の切り出しや仕上げ）、orchestor-video-timeline（完成動画の組み立て）。
   使わない場面: 単一クリップの切り出しや字幕付け（orchestor-video-edit）、プロンプトから新しいシーンを生成する作業（orchestor-generate）。
-version: 1.0.1
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
@@ -13,7 +15,7 @@ allowed-tools: Bash
 
 <!-- translation-source-sha256: 128118a28a751084f6dbb0cfefe253daa5a0fa27f4ec090d2180962b78fafba3 -->
 
-# Orchestor リミックス
+# 動画のリミックスと動きの転写
 
 参照動画を取り込み、スタイル変換のプリセットを確認し、キャラクター画像に参照動画の動きを移します。利用者自身が権利を持つ映像か、使用許諾を得た映像だけを使います。目的の使い方と残す音声が許諾の範囲に含まれるか確認します。使用権のあるキャラクター画像を使い、実在する人物になりすます動画は作りません。
 
@@ -36,7 +38,7 @@ allowed-tools: Bash
 
    | 操作 | 料金表の項目と課金単位 |
    | --- | --- |
-   | `orc remix motion-transfer` | Remix Motion Transfer（`orchestor-remix`）。選んだ 480p または 720p の単価。 |
+   | `orc remix motion-transfer` | Remix Motion Transfer（モデル ID は `orchestor-remix`）。選んだ 480p または 720p の単価。 |
    | `orc remix-lite motion-transfer` | Remix Lite Motion Transfer（`orchestor-remix-lite`）。480p の単価。 |
    | `orc kling motion-control` | Kling 3 Motion Control（`kling-3-motion-control`）。元動画の実測秒数を整数に切り上げます。 |
 

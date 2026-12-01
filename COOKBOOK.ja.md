@@ -20,7 +20,7 @@
 
 ### 実行するコマンド
 
-商品画像は `orchestor-product-photoshoot`、動画素材は `orchestor-generate` で作ります。`orchestor-audio` で短いナレーションを作り、`orchestor-timeline` で構成を確認して書き出します。音声一覧から使う声の ID を選びます。
+商品画像は `orchestor-product-photoshoot`、動画素材は `orchestor-generate` で作ります。`orchestor-text-to-speech` で短いナレーションを作り、`orchestor-video-timeline` で構成を確認して書き出します。音声一覧から使う声の ID を選びます。
 
 ```bash
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/product.png --prompt "White background packshot. Preserve the exact shape, label, colors, and logo." --wait --json
@@ -59,7 +59,7 @@ orc timeline render --audio "$AUDIO" --video "$VIDEO" --mode async --json
 
 ### 実行するコマンド
 
-`orchestor-product-photoshoot` で縦型の商品画像を作ります。`orchestor-generate` で動画にし、`orchestor-audio` で承認済みの原稿を読み上げます。商品発売用のレシピにあるタイムラインのコマンドに、新しい動画と音声の URL を渡します。
+`orchestor-product-photoshoot` で縦型の商品画像を作ります。`orchestor-generate` で動画にし、`orchestor-text-to-speech` で承認済みの原稿を読み上げます。商品発売用のレシピにあるタイムラインのコマンドに、新しい動画と音声の URL を渡します。
 
 ```bash
 orc image generate --model gpt-image-2.6 --image-urls https://example.com/bottle.png --aspect-ratio 9:16 --prompt "Phone-camera photo of the exact bottle on a desk. Keep the label, shape, and colors unchanged." --wait --json
@@ -87,7 +87,7 @@ orc tts generate --model qwen-audio-3.0-tts --transcript "Here is the bottle on 
 
 ### 実行するコマンド
 
-`orchestor-remix` で SNS の URL を取り込み、処理結果を確認してから、取得した動画の URL をモーション転送に使います。`SOCIAL_URL` は対応サイトの公開 URL に置き換えます。
+`orchestor-video-remix` で SNS の URL を取り込み、処理結果を確認してから、取得した動画の URL をモーション転送に使います。`SOCIAL_URL` は対応サイトの公開 URL に置き換えます。
 
 ```bash
 orc media-imports create --url SOCIAL_URL --json
@@ -115,13 +115,13 @@ orc remix motion-transfer --video-url https://example.com/imported-dance.mp4 --i
 
 ### 実行するコマンド
 
-`orchestor-video-edit` で元の音声を取り出します。`orchestor-audio` で文字起こしし、元動画を吹き替えます。文字起こしと吹き替え結果を確認してから、`orchestor-video-edit` で字幕を付けます。
+`orchestor-video-dubbing` で全工程を見積もり、元の音声を文字起こしし、元動画を吹き替え、確認済みの吹き替えに字幕を付けます。元動画と一致する音声があれば再利用します。次のコマンドは、日本語から英語への吹き替えのリクエストを確認するためのものです。
 
 ```bash
-orc video audio-detach --video-url https://example.com/interview-ja.mp4 --json
-orc stt transcribe --audio-url https://example.com/original-audio.mp3 --language-code ja --json
-orc dubbing create --video-url https://example.com/interview-ja.mp4 --duration-seconds 20 --source-lang ja --target-lang en --lip-sync true --json
-orc video generate --model veed-subtitles --video-url https://example.com/dubbed-en.mp4 --duration-seconds 20 --captions '{"style":"simple","position":"bottom"}' --wait --json
+orc video audio-detach --video-url https://example.com/interview-ja.mp4 --export-format mp3 --json --dry-run
+orc stt transcribe --audio-url https://example.com/original-audio.mp3 --language-code ja --segmentation '{"mode":"sentence"}' --idempotency-key interview-ja-transcript --json --dry-run
+orc dubbing create --video-url https://example.com/interview-ja.mp4 --source-lang ja --target-lang en --lip-sync true --idempotency-key interview-en-dub --json --dry-run
+orc video generate --model veed-subtitles --video-url https://example.com/dubbed-en.mp4 --duration-seconds 20 --captions '{"style":"simple","position":"bottom"}' --idempotency-key interview-en-captions --wait --json --dry-run
 ```
 
 ### コツ
@@ -144,7 +144,7 @@ orc video generate --model veed-subtitles --video-url https://example.com/dubbed
 
 ### 実行するコマンド
 
-`orchestor-audio` で声を選び、原稿を読み上げます。`orchestor-video-edit` で人物写真を動画にします。尺は承認済みの音声から測ります。
+`orchestor-text-to-speech` で声を選び、原稿を読み上げます。`orchestor-video-edit` で人物写真を動画にします。尺は承認済みの音声から測ります。
 
 ```bash
 orc tts voices list --family qwen --json
@@ -191,7 +191,9 @@ orc video upscale --video-url https://example.com/captioned.mp4 --resolution 108
 | 新しい画像や動画を生成する | `orchestor-generate` |
 | 商品の見た目を保ったまま画像を作る | `orchestor-product-photoshoot` |
 | 動画を編集する、背景を除去する、人物写真を話す動画にする | `orchestor-video-edit` |
-| 読み上げや音楽を生成する、文字起こしや吹き替えを行う | `orchestor-audio` |
-| 参考動画を取り込み、その動きを別の被写体に移す | `orchestor-remix` |
-| クリップや音声をつないで 1 本の動画にする | `orchestor-timeline` |
+| 読み上げ、声の変換、文字起こしを行う | `orchestor-text-to-speech` |
+| BGM を作る、作った BGM を動画に重ねる | `orchestor-background-music` |
+| 動画を吹き替え、翻訳先の言語で字幕を付ける | `orchestor-video-dubbing` |
+| 参考動画を取り込み、その動きを別の被写体に移す | `orchestor-video-remix` |
+| クリップや音声をつないで 1 本の動画にする | `orchestor-video-timeline` |
 | スキルを導入する、サインインする、ワークスペースを選ぶ、MCP に接続する | `orchestor-setup` |

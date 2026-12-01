@@ -74,7 +74,7 @@ The snapshot is from December 1, 2026. Use cases are based on the listed operati
 
 ### Editing, enhancement, and motion transfer
 
-Use `orchestor-video-edit` for existing video edits, enhancement, and talking avatars. Use `orchestor-remix` for motion transfer.
+Use `orchestor-video-edit` for existing video edits, enhancement, and talking avatars. Use `orchestor-video-remix` for motion transfer.
 
 | Model ID | Use | Key capabilities and limits | Pricing |
 | --- | --- | --- | --- |

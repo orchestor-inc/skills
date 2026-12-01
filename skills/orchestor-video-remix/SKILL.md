@@ -1,17 +1,19 @@
 ---
-name: orchestor-remix
+name: orchestor-video-remix
 description: >-
-  Import reference videos, list restyle presets, and transfer source motion onto a character image in Orchestor.
-  Use when: "import this TikTok", "import this Instagram Reel", "show restyle presets", "copy this dance onto my character", "use Remix Lite", "use Kling motion control", "この動画の動きを移して", "リールを取り込んで".
-  Chain with: orchestor-video-edit (trim the reference or finish the output), orchestor-timeline (assemble the finished cut).
+  Video remix and motion transfer with Orchestor. Import reference videos, find restyle presets, and apply source motion to a character image.
+  Use when: "import this TikTok", "import this Instagram Reel", "show restyle presets", "remix a reference video", "copy this dance onto my character", "use Remix Lite", "use Kling motion control", "この動画の動きを移して", "リールを取り込んで".
+  Chain with: orchestor-video-edit (trim the reference or finish the output), orchestor-video-timeline (assemble the finished cut).
   NOT for: trimming or captioning a single clip (use orchestor-video-edit), or generating a scene from a prompt (use orchestor-generate).
-version: 1.0.1
+version: 1.1.0
+metadata:
+  version: 1.1.0
 license: MIT
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
 ---
 
-# Orchestor Remix
+# Video remix with Orchestor
 
 Import a reference, look up restyle presets, or apply reference motion to a character image. Remix only footage the user owns or is licensed to use. Confirm that the license covers the intended use and retained audio. Use authorized character images and do not impersonate real people.
 
@@ -34,7 +36,7 @@ Import a reference, look up restyle presets, or apply reference motion to a char
 
    | Route | Rate row and quantity |
    | --- | --- |
-   | `orc remix motion-transfer` | Remix Motion Transfer (`orchestor-remix`) at the selected 480p or 720p resolution. |
+   | `orc remix motion-transfer` | Remix Motion Transfer (model ID `orchestor-remix`) at the selected 480p or 720p resolution. |
    | `orc remix-lite motion-transfer` | Remix Lite Motion Transfer (`orchestor-remix-lite`) at 480p. |
    | `orc kling motion-control` | Kling 3 Motion Control (`kling-3-motion-control`), per measured source second rounded up. |
 

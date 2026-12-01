@@ -1,68 +1,108 @@
 ---
-version: 0.4.0
 name: orchestor-product-photoshoot
-description: |
-  商品写真を参照画像にした Orchestor の画像生成で、ブランド品質の商品画像
-  を作ります。
-  使う場面:「商品写真」「スタジオ撮影」「白背景」「ライフスタイル画像」
-  「Pinterest のピン」「ヒーローバナー」「広告クリエイティブ」「Meta 広告」
-  「キッチンに置いた商品」「浮いている商品」「この商品写真の雰囲気を変えて」、
-  そのほか商品や SNS 広告用の静止画。
-  モード: product_shot、lifestyle_scene、moodboard_pin、hero_banner、
-  ad_creative_pack、conceptual_product、restyle。
-  使わない場面: 商品のない画像（orchestor-generate）、商品の動画（写真を最初の
-  フレームにして orchestor-generate）。
-argument-hint: "<product-image-url> [--mode <mode>] [--count N]"
+description: >-
+  実物の商品写真から Orchestor で商品画像を作ります。
+  Use when: 「商品写真」「物撮り」「白背景の商品画像」「使用シーンの写真」「Pinterest のピン」「横長バナー」「静止画広告セット」「浮かせた商品写真」「商品写真の雰囲気を変えて」「packshot」。
+  Chain with: orchestor-generate（完成した静止画を動画にする）。
+  NOT for: 実物の商品を参照しない画像（orchestor-generate）、商品の動画（orchestor-generate）、動画のスタイル変更（orchestor-remix）。
+license: MIT
+metadata:
+  version: 1.0.0
+argument-hint: "<product photo> [mode] [count] [destination]"
 allowed-tools: Bash
 ---
 
-[English](SKILL.md) | 日本語
+<!-- translation-source-sha256: 30ea5f0a45f2dc3310e5db38185d96e97497a128de07cc799993c1dc989442e6 -->
 
 # Orchestor Product Photoshoot
 
-`orc creative image generate` に、商品写真を参照として `--image-urls` で渡し、下のモード別テンプレートで組み立てたプロンプトを使って商品画像を作ります。準備とジョブの扱いは [orchestor-generate](../orchestor-generate/SKILL.ja.md) に従います。
+実物の商品写真を参照して静止画を作ります。商品の形、色、ラベル、ロゴを維持し、依頼に応じて背景、光、構図を変えます。パッケージに元からある文字や表示を残します。新しい宣伝文句、バッジ、効能や性能などの表示は付け加えません。
 
-## UX ルール
+## 早見表
 
-1. 質問は短く 3 つまで、選択肢付きで聞きます。枚数 `[1 / 3 / 4]`、モード、使う場所（縦横比が決まります）。文脈から明らかなものは聞きません。
-2. 商品は撮影されたとおりに保ちます。形、色、ラベル、ロゴ。すべてのプロンプトでそう指示します。
-3. 返すのは画像の URL だけです。
+| 目的 | コマンドまたはモデル | 注意点 |
+| --- | --- | --- |
+| カタログ用またはスタジオ風の写真 | `orc image generate` · `gpt-image-2.6` | 商品写真を `--image-urls` に渡します。 |
+| 費用を抑えたプレビュー | `seedream-5-flash` | 編集時の最新価格とモデルの制約を確認します。 |
+| 複数の掲載枠に合わせた静止画広告 | `orc image generate` | 縦横比ごとに 1 ジョブを計画し、セット全体を見積もります。 |
+| 季節や雰囲気を変えた写真 | `orc image generate` の `--image-urls` | 商品と元の構図を維持します。 |
+
+## 作業手順
+
+1. **準備。** [セットアップ](references/core-setup.md)を最初に読み、対象のワークスペースで CLI または対応する MCP ツールを使います。**次へ進む条件**は、対象のワークスペースに接続でき、実行経路が決まっていることです。
+2. **依頼内容の確認。** 依頼文、添付写真、ブランドの指示を先に確認します。下の表から未確定の項目だけを最大 4 問、各 2〜4 択で聞きます。無人実行では、選べる項目は推奨案を使い、その内容を記録します。**次へ進む条件**は、実物を確認できる商品写真があることです。必須のラベルやロゴを判別できなければ、鮮明な写真を求めます。
+3. **計画。** モード、場面、縦横比、枚数を決めます。既定のモデルは `gpt-image-2.6` です。最新のモデル詳細で、利用可否、編集機能、縦横比、`max_images` を確認し、[素材の入力方法](references/core-media-inputs.md)に従って商品写真を準備します。**次へ進む条件**は、商品の外観を維持する指示があり、モデルが設定に対応していることです。
+4. **費用の確認。** [費用の手順](references/core-cost.md)に従い、予定している入力で、先に `orc estimate <model> --input '<json>'` を試します。失敗したら画像モデル詳細の `pricing` を使います。モデル詳細は `orc image models get` にモデル ID と `--json` を付けて取得します。編集設定に応じた単価から、全ジョブの費用を合計します。ジョブ数、単価、合計クレジット数、分かる範囲で所要時間を伝えます。了承が必要な場合は「実行してよいですか？」と聞きます。価格を確認できなければ、見積もりを出せないことを伝えて停止します。**次へ進む条件**は、明示の了承があることです。実行の了承を得ている場合や、提示された予算内に収まる場合は進めます。対話中に画像をちょうど 1 枚依頼され、確認済みの価格が 2 クレジット以下なら、事前確認を求められていない場合に限り実行し、納品時に価格を伝えます。無人実行では、明示された予算内に収まらなければ見積もりを報告して止めます。
+5. **送信。** 商品写真を `--image-urls` に渡し、CLI では `--wait` を使います。リクエストごとに固有の `--idempotency-key` を付け、すべてのジョブ ID を記録します。同じ入力を再送するときだけ同じキーを使います。待機がタイムアウトしたら、そのジョブを確認します。MCP では対応するジョブ用ツールを使います。**次へ進む条件**は、各ジョブが終了状態に達していることです。状態はジョブ ID で確認します。
+6. **検品。** 完成した各画像を元の写真と並べて開きます。[検品表](references/qa-rubric.md)の各項目を PASS または FAIL にします。文字やロゴを拡大し、影、物が接する箇所、映り込みも確認します。**次へ進む条件**は、画像ごとに不合格と未確認の項目を記録していることです。
+7. **修正。** 不合格の原因に対応できる方法のうち、最も安いものから試します。商品を維持できる場合は、切り抜きなどの部分修正を先に試します。生成が必要なら 1 回に 1 項目だけ変え、再度費用を確認します。修正は最大 3 回です。失敗した有料ジョブを別のモデルでやり直す場合は、先に了承を得ます。**次へ進む条件**は、必須項目に合格するか、残った問題を記録して修正を打ち切ることです。
+8. **納品。** 以下の書式を使います。一部だけ成功した場合は、確認済みの画像と、不足している写真や縦横比を伝えます。**完了条件**は、各 URL に対応するジョブ、費用、検品結果がそろっていることです。
+
+## 確認時の選択肢
+
+| 未確定の項目 | 選択肢 |
+| --- | --- |
+| 商品写真をどう共有しますか？ | **推奨**。ラベルが読める鮮明な写真を添付してください。アクセス可能な HTTPS URL でも共有できます。 |
+| どんな写真が必要ですか？ | **推奨**。依頼に合うモードを選びます。用途の指定がなければ `product_shot` を使います。下のモードから用途に合う別案を最大 3 つ示します。 |
+| 何枚必要ですか？ | **推奨**。1 枚。セットなら、モデルの上限と予算に応じて 3 枚または 4 枚も選べます。 |
+| どこで使いますか？ | **推奨**。掲載先に合わせます。未定なら、モードの標準比率を使います。正方形のカタログ、縦長の投稿、縦の全画面、横長バナーなどから、関連するものを最大 4 つ示します。 |
 
 ## モード
 
-| モード | ユーザーが欲しいもの | 縦横比 |
+| モード | 写真の用途や構図 | 標準の縦横比 |
 | --- | --- | --- |
-| `product_shot` | すっきりしたスタジオやカタログ背景の商品 | `1:1` |
-| `lifestyle_scene` | 実際の場所で使われている商品 | `4:3` または `4:5` |
-| `moodboard_pin` | 縦長の Pinterest 風ピン | `2:3` |
-| `hero_banner` | Web サイト、メール、キャンペーン用の横長ヘッダー | `16:9` |
-| `ad_creative_pack` | SNS 広告用の静止画バリエーション | `1:1`、`4:5`、`9:16` |
-| `conceptual_product` | 浮遊、スプラッシュ、シュール、彫刻的な商品 | `1:1` |
-| `restyle` | 同じ商品で、季節、雰囲気、配色を変える | 入力に合わせる |
+| `product_shot` | 無地背景のカタログ写真やスタジオ写真 | `1:1` |
+| `lifestyle_scene` | 使用中の商品や、実際に使う場所に置いた商品 | `4:3` または `4:5` |
+| `moodboard_pin` | 小物を並べて真上から撮る写真や、縦長のピン | `2:3` |
+| `hero_banner` | 後から文字を載せる余白のある横長写真 | `16:9` |
+| `ad_creative_pack` | トーンをそろえた複数の静止画広告 | `1:1`、`4:5`、`9:16` |
+| `conceptual_product` | 浮かせた商品、水しぶき、立体的な演出 | `1:1` |
+| `restyle` | 商品と構図を保ち、季節や雰囲気だけを変えた写真 | 元の画像に合わせる |
 
-## プロンプトのテンプレート
+場面、照明、カメラの設定は[モード別ガイド](references/modes.md)を参照します。プロンプトでは構図を指定し、参照した商品の形、色、ラベル、ロゴを維持するよう指示します。文字を載せる余白は空けたままにします。広告セットでは、縦横比ごとに 1 ジョブを作ります。商品、照明、カメラの方針をそろえ、掲載枠ごとに構図を調整します。別案を作るときだけ場面を変えます。同じ縦横比では、モデルの上限まで `--num-images` を使えます。
 
-```text
-<mode scene>. The product from the reference image, unchanged: same shape, color, label and logo. <lighting>. <camera and lens>. Photorealistic commercial product photography, no added text.
-```
-
-シーン、ライティング、カメラはモードに合わせて埋めます。
-
-- `product_shot`: 継ぎ目のないライトグレーの背景、左からのソフトボックス光、85mm、中央配置。
-- `lifestyle_scene`: ユーザーが指定した場所（キッチンカウンター、デスク、ジム）、窓からの自然光、35mm、浅い被写界深度。
-- `moodboard_pin`: 1 つの配色で小物をそろえたフラットレイ、真上から、柔らかい昼光。
-- `hero_banner`: 商品を右 3 分の 1 に置き、左にコピー用の余白、印象的なリムライト、50mm。
-- `conceptual_product`: しぶきや破片とともに浮かぶ商品、高速フラッシュ、暗い背景。
-- `restyle`: 参照画像の構図を保ち、ユーザーが頼んだ季節、配色、雰囲気だけを変えます。
-
-`ad_creative_pack` では、縦横比ごとにジョブを 1 つ送り、シーンだけを変えます。
-
-## 送信
+以下はカタログ写真 1 枚分の送信内容を確認する例です。商品写真の URL を差し替え、承認済みのリクエストには固有のキーを使います。費用の確認を終えてから `--dry-run` を外します。
 
 ```bash
-orc creative image generate --model gpt-image-2.6 --image-urls https://example.com/product.png --aspect-ratio 1:1 --num-images 1 --prompt "Seamless light-gray backdrop. The product from the reference image, unchanged: same shape, color, label and logo. Soft box light from the left. 85mm, centered. Photorealistic commercial product photography, no added text." --wait --field result.artifacts.0.url --raw
+orc image generate --model gpt-image-2.6 --image-urls https://example.com/product.png --aspect-ratio 1:1 --num-images 1 --prompt 'Centered studio photograph on seamless light gray. Use the product in the reference. Preserve its shape, color, label and logo. Soft light from the left, 85 mm lens. Keep existing label text legible. No added text or claims.' --idempotency-key 'example-catalog-shot-01' --wait --json --dry-run
 ```
 
-`--num-images` で 1 つのジョブから複数のバリエーションを作れます（モデルの `max_images` まで）。ローカルの商品写真は先にアップロードします（[メディア入力](../orchestor-generate/references/media-inputs.ja.md)）。
+## 納品
 
-<!-- translation-source-sha256: 088f645b4f26613f9c9802a805a04c5893045f7dfc7c4061c08bec32d39485ef -->
+依頼者の言語で報告します。モデル ID、ジョブ ID、フラグは原文のまま記載します。実際の消費額を取得できる場合はその額を記載します。見積もりを記載する場合は、その旨を明記します。生の JSON は貼らず、縦横比が異なるセットはジョブごとに次の書式で報告します。項目名も依頼者の言語に合わせます。
+
+```text
+**<deliverable> × n** — <url> …
+- Model: <id> · Cost: <credits> credits · Job: <job id>
+- Checks: <rubric rows passed>
+- Known gaps: <or none>
+```
+
+## エラー
+
+| 状況 | 対処 |
+| --- | --- |
+| 写真がない、取得できない、または不鮮明 | 鮮明な写真の添付か、ファイルを直接取得できる HTTPS URL を求めます。商品の特徴を確認できなければ一時停止します。 |
+| ラベル、ロゴ、商品の形が変わった | 該当項目を FAIL にします。維持する箇所をより具体的に指示するか、同じ商品の鮮明な写真を使います。1 回に変えるのは 1 項目です。 |
+| モデルが縦横比や枚数を受け付けない | モデルの制約を確認します。指定の縦横比を保ち、必要に応じて対応可能な枚数に分けて見積もり直します。 |
+| HTTP `402` | 停止し、ワークスペースのクレジット追加またはプラン変更が必要だと伝えます。 |
+
+共通のエラーは[エラー対応](references/core-errors.md)を参照してください。
+
+## よくある間違い
+
+- 商品の説明だけを渡し、元の写真を添えない。
+- 照明のせいで商品の実際の色が分からなくなる。
+- バナーの余白に文字を入れたり、パッケージにない表示を加えたりする。
+- 縦横比の異なるセットで、最初のジョブだけを見積もる。
+- 原寸でラベルとロゴを確認する前に納品する。
+
+## 参照資料
+
+- CLI と MCP のどちらを使うか決める前に読む。[セットアップ](references/core-setup.md)
+- ジョブの状態確認や復旧の前に読む。[ジョブ](references/core-jobs.md)
+- 見積もりやクレジットの消費前に読む。[費用](references/core-cost.md)
+- 商品写真を準備する前に読む。[素材の入力方法](references/core-media-inputs.md)
+- 共通エラーに対処する前に読む。[エラー対応](references/core-errors.md)
+- 場面、カメラ、縦横比を決める前に読む。[モード別ガイド](references/modes.md)
+- 画像を確認する前に読む。[検品表](references/qa-rubric.md)

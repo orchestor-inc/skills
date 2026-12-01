@@ -1,10 +1,9 @@
 ---
 name: bad-examples
 description: >-
-  Makes a fixture. Use when: "fixture". NOT for: "production".
+  Makes a fixture. 使う場面: "fixture". 使わない場面: "production".
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "fixture"
 allowed-tools: Bash
 ---

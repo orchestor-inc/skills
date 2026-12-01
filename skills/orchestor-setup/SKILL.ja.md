@@ -2,11 +2,11 @@
 name: orchestor-setup
 description: >-
   Orchestor の CLI、MCP、エージェント用スキルを導入・接続し、設定の問題を診断します。
-  Use when: "install the Orchestor CLI", "sign in to Orchestor", "select a workspace", "connect Orchestor MCP", "install Orchestor skills", "fix orc status", "Orchestor をセットアップして", "ワークスペースを切り替えて".
-  Chain with: orchestor-audio (接続後に音声を処理). NOT for: 画像や動画の生成 (orchestor-generate)、既存動画の編集 (orchestor-video-edit).
+  使う場面: 「install the Orchestor CLI」「sign in to Orchestor」「select a workspace」「connect Orchestor MCP」「install Orchestor skills」「fix orc status」「Orchestor をセットアップして」「ワークスペースを切り替えて」。
+  組み合わせ: orchestor-audio（接続後に音声を処理）。
+  使わない場面: 画像や動画の生成（orchestor-generate）、既存動画の編集（orchestor-video-edit）。
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
 ---
@@ -20,6 +20,7 @@ Orchestor CLI のインストール、ホスト型 MCP サーバーへの接続�
 | やりたいこと | コマンド・方法 | 補足 |
 | --- | --- | --- |
 | CLI をインストールする | 公式インストーラー | OS 向けに公開されたものを使います。 |
+| 一度にまとめて設定する | `orc init` | サインイン、Workspace の保存、スキルの導入、検出したエージェントへの MCP の設定を行います。 |
 | CLI にサインインする・状態を確認する | `orc auth login`、`orc status` | 手元ではブラウザー、CI では `ORCHESTOR_API_KEY` を使います。 |
 | ワークスペースを選ぶ | `orc workspaces list`、`orc workspace use` | 実際に選ばれたワークスペースを `orc status` で確認します。 |
 | エージェントを MCP に接続する | ホスト型の HTTPS 接続と OAuth | エージェントごとの設定を使います。 |
@@ -43,6 +44,13 @@ macOS または Linux では公式インストーラーを使います。
 
 ```bash
 curl -fsSL https://orchestor.io/install | sh
+```
+
+いちばん短い手順は `orc init` です。有効な資格情報があれば再利用してサインインし、既定の Workspace を保存します。`--skills --mcp` を付けると、選んだエージェントにスキルを導入し、ホスト型 MCP を設定します。2 行目は対話なしの形で、`wks_example` は選んだ ID に置き換えます。
+
+```bash
+orc init
+orc init --workspace wks_example --agent claude-code --skills --mcp --non-interactive
 ```
 
 Windows では、環境のアーキテクチャに合うリリースを使用します。[CLI のインストールガイド](https://www.orchestor.io/docs/en/cli/installation) を参照します。
@@ -70,12 +78,12 @@ npx skills@latest add orchestor-inc/skills --skill orchestor-audio
 npx skills update
 ```
 
-CLI の同梱スキルを使う場合は、先に利用できるスキル名を確認します。次の 2 つのコマンドで、同梱の `orchestor` を導入する操作と、Claude Code 用リンクを外す操作をそれぞれプレビューします。同梱の一覧にこの名前がなければ、対象のスキル名に置き換えます。依頼された変更の範囲を確認してから `--dry-run` を外し、変更後に状態を再確認します。
+CLI の同梱スキルを使う場合は、先に利用できるスキル名を確認します。次の 2 つのコマンドで、同梱の `orchestor-generate` を導入する操作と、Claude Code 用リンクを外す操作をそれぞれプレビューします。依頼された変更の範囲を確認してから `--dry-run` を外し、変更後に状態を再確認します。
 
 ```bash
 orc setup skills --agent claude-code --status
-orc setup skills --agent claude-code --only orchestor --dry-run
-orc setup skills --agent claude-code --only orchestor --uninstall --dry-run
+orc setup skills --agent claude-code --only orchestor-generate --dry-run
+orc setup skills --agent claude-code --only orchestor-generate --uninstall --dry-run
 ```
 
 `--agent` で対象を選び、`--only` でスキル名をカンマ区切りで指定します。エージェントを明示した場合、既定の対象はプロジェクトです。ユーザー単位にするには `--global` を加えます。アンインストールで外れるのはエージェント用リンクです。共有ディレクトリのコピーは引き続き検出されることがあります。

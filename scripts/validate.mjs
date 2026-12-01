@@ -197,7 +197,13 @@ function validate(root) {
       report(path, 'description', 'Use a description of at most 1024 characters');
     } else if (english && (!description.includes('Use when:') || !description.includes('NOT for:'))) {
       report(path, 'description', 'Include Use when: and NOT for: in the description');
+    } else if (!english && (!description.includes('使う場面:') || !description.includes('使わない場面:'))) {
+      report(path, 'description', 'Include 使う場面: and 使わない場面: in the Japanese description');
     }
+    if (typeof frontmatter.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(frontmatter.version)) {
+      report(path, 'version', 'Frontmatter needs a top-level semver version (the docs catalog reads it)');
+    }
+    if (!nonempty(frontmatter['argument-hint'])) report(path, 'argument-hint', 'Frontmatter needs argument-hint');
   }
 
   function validateEvals(path, name) {

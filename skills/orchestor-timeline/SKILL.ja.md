@@ -2,12 +2,11 @@
 name: orchestor-timeline
 description: >-
   Orchestor でクリップ、ナレーション、BGM から動画を組み立て、音声を結合・分割したり、動画に静止画を重ねたりします。
-  Use when: "assemble these clips", "render my timeline", "put clips under narration", "join these audio files", "split audio into ranges", "put a picture over this video", "動画をつないで", "音声を結合して"。
-  Chain with: orchestor-video-edit（クリップを用意する）、orchestor-audio（ナレーションや BGM を用意する）。
-  NOT for: 新しいシーンの生成（orchestor-generate）、単一動画の字幕付けや切り出し（orchestor-video-edit）、新しい音声や音楽の作成（orchestor-audio）。
+  使う場面: 「assemble these clips」「render my timeline」「put clips under narration」「join these audio files」「split audio into ranges」「put a picture over this video」「動画をつないで」「音声を結合して」。
+  組み合わせ: orchestor-video-edit（クリップを用意する）、orchestor-audio（ナレーションや BGM を用意する）。
+  使わない場面: 新しいシーンの生成（orchestor-generate）、単一動画の字幕付けや切り出し（orchestor-video-edit）、新しい音声や音楽の作成（orchestor-audio）。
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
 ---

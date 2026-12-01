@@ -18,5 +18,7 @@
   "skills/bad-examples/evals/evals.json [unknown-flag]",
   "evals/activation.json [activation-count]",
   "evals/activation.json [activation-schema]",
-  "evals/activation.json [activation-skill]"
+  "evals/activation.json [activation-skill]",
+  "skills/bad-metadata/SKILL.md [version]",
+  "skills/bad-metadata/SKILL.md [argument-hint]"
 ]

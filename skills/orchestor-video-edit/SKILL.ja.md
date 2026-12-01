@@ -2,12 +2,11 @@
 name: orchestor-video-edit
 description: >-
   Orchestor で既存の動画を編集し、音声を抽出し、画像の背景を除去し、人物画像に音声を合わせて話す動画を作ります。
-  Use when: "upscale this video", "trim this clip", "extract the audio", "dim the video", "remove the background", "burn in subtitles", "make it 9:16", "lip sync this clip", "make this portrait talk", "動画を切り出して", "字幕を焼き付けて"。
-  Chain with: orchestor-audio（音声を用意する）、orchestor-timeline（編集済みのクリップをつなぐ）。
-  NOT for: 新しいシーンの生成（orchestor-generate）、動きの転写（orchestor-remix）、音声の翻訳（orchestor-audio）。
+  使う場面: 「upscale this video」「trim this clip」「extract the audio」「dim the video」「remove the background」「burn in subtitles」「make it 9:16」「lip sync this clip」「make this portrait talk」「動画を切り出して」「字幕を焼き付けて」。
+  組み合わせ: orchestor-audio（音声を用意する）、orchestor-timeline（編集済みのクリップをつなぐ）。
+  使わない場面: 新しいシーンの生成（orchestor-generate）、動きの転写（orchestor-remix）、音声の翻訳（orchestor-audio）。
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<media> <edit> [target settings]"
 allowed-tools: Bash
 ---

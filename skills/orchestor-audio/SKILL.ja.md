@@ -2,11 +2,11 @@
 name: orchestor-audio
 description: >-
   Orchestor で読み上げ音声や音楽を生成し、録音の声の変換、文字起こし、動画の吹き替えを行います。
-  Use when: "read this aloud", "make a voiceover", "text to speech", "change my voice", "transcribe this recording", "make background music", "dub this video", "日本語で読み上げて", "文字起こしして".
-  Chain with: orchestor-timeline (音声を編集済みの動画に配置). NOT for: 既存音声に口の動きを合わせる作業 (orchestor-video-edit)、新規動画の生成 (orchestor-generate).
+  使う場面: 「read this aloud」「make a voiceover」「text to speech」「change my voice」「transcribe this recording」「make background music」「dub this video」「日本語で読み上げて」「文字起こしして」。
+  組み合わせ: orchestor-timeline（音声を編集済みの動画に配置）。
+  使わない場面: 既存音声に口の動きを合わせる作業（orchestor-video-edit）、新規動画の生成（orchestor-generate）。
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "[tts|voice-change|transcribe|music|dub] [text-or-media]"
 allowed-tools: Bash
 ---

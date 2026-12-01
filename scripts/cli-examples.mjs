@@ -163,7 +163,14 @@ export function inspectCommand(words, commands) {
   let length = args.length;
   while (length > 1 && !Object.hasOwn(commands, args.slice(0, length).join(' '))) length--;
   const command = args.slice(0, length).join(' ');
-  if (length === 1) return { issues: [['unknown-command', `Unknown command: ${args.join(' ')}`]] };
+  if (length === 1) {
+    // `orc <namespace> [<sub>] --help` is valid when the prefix names a namespace in the snapshot.
+    const prefix = args.filter(arg => !arg.startsWith('-')).join(' ');
+    if (args.includes('--help') && Object.keys(commands).some(name => name.startsWith(`${prefix} `))) {
+      return { command: prefix, issues: [], flags: new Map() };
+    }
+    return { issues: [['unknown-command', `Unknown command: ${args.join(' ')}`]] };
+  }
   const contract = commands[command];
   const supported = new Map([...globalFlags, ...contract.flags.map(flag => [flag.name, flag])]);
   const flags = new Map();

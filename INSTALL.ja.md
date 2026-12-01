@@ -12,7 +12,14 @@
 npx skills@latest add orchestor-inc/skills
 ```
 
-CLI を使う場合は、インストールしてサインインし、選択中のワークスペースを確認します。
+CLI を入れて `orc init` を実行すると、サインインと Workspace の保存を行います。`--skills --mcp` を付けると、検出したエージェントにこのスキルを導入し、ホスト型 MCP を設定します。
+
+```bash
+curl -fsSL https://orchestor.io/install | sh
+orc init --skills --mcp
+```
+
+同じ手順を 1 つずつ行う場合は、次のとおりです。
 
 ```bash
 curl -fsSL https://orchestor.io/install | sh

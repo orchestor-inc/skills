@@ -2,9 +2,8 @@
 name: good-skill
 description: >-
   Makes a fixture. Use when: "fixture". NOT for: "production".
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "fixture"
 allowed-tools: Bash
 ---

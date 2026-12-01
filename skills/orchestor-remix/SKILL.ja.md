@@ -2,12 +2,11 @@
 name: orchestor-remix
 description: >-
   Orchestor で参照動画を取り込み、スタイル変換のプリセットを調べ、キャラクター画像に参照動画の動きを移します。
-  Use when: "import this TikTok", "import this Instagram Reel", "show restyle presets", "copy this dance onto my character", "use Remix Lite", "use Kling motion control", "この動画の動きを移して", "リールを取り込んで"。
-  Chain with: orchestor-video-edit（参照動画の切り出しや仕上げ）、orchestor-timeline（完成動画の組み立て）。
-  NOT for: 単一クリップの切り出しや字幕付け（orchestor-video-edit）、プロンプトから新しいシーンを生成する作業（orchestor-generate）。
+  使う場面: 「import this TikTok」「import this Instagram Reel」「show restyle presets」「copy this dance onto my character」「use Remix Lite」「use Kling motion control」「この動画の動きを移して」「リールを取り込んで」。
+  組み合わせ: orchestor-video-edit（参照動画の切り出しや仕上げ）、orchestor-timeline（完成動画の組み立て）。
+  使わない場面: 単一クリップの切り出しや字幕付け（orchestor-video-edit）、プロンプトから新しいシーンを生成する作業（orchestor-generate）。
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
 ---

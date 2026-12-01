@@ -4,9 +4,8 @@ description: >-
   Install and connect the Orchestor CLI, MCP server, and agent skills, or diagnose their setup.
   Use when: "install the Orchestor CLI", "sign in to Orchestor", "select a workspace", "connect Orchestor MCP", "install Orchestor skills", "fix orc status", "Orchestor をセットアップして", "ワークスペースを切り替えて".
   Chain with: orchestor-audio (use the connection for audio work). NOT for: generating images or video (use orchestor-generate) or editing existing video (use orchestor-video-edit).
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "[cli|mcp|skills|status] [agent-or-workspace]"
 allowed-tools: Bash
 ---
@@ -20,6 +19,7 @@ Install the Orchestor CLI, connect an agent to the hosted MCP server, install sk
 | User wants | Command or method | Note |
 | --- | --- | --- |
 | Install the CLI | Official installer | Use the published installer for the operating system. |
+| Set up everything in one step | `orc init` | Signs in, saves the workspace, installs skills and configures hosted MCP for detected agents. |
 | Sign in or check the CLI | `orc auth login`, `orc status` | Use browser login locally and `ORCHESTOR_API_KEY` in CI. |
 | Choose a workspace | `orc workspaces list`, `orc workspace use` | Confirm the effective workspace with `orc status`. |
 | Connect an agent to MCP | Hosted HTTPS with OAuth | Use the agent-specific configuration. |
@@ -47,7 +47,14 @@ curl -fsSL https://orchestor.io/install | sh
 
 On Windows, use the release for your architecture. See the [CLI installation guide](https://www.orchestor.io/docs/en/cli/installation).
 
-For an interactive session, authorize the CLI in the browser. List accessible workspaces, replace `wks_example` with the chosen ID, and check the final selection.
+The shortest path is `orc init`: it signs in (reusing valid credentials), saves the default workspace, and with `--skills --mcp` installs the skills and configures hosted MCP for the chosen agents. The second command is the non-interactive form; replace `wks_example` with the chosen ID.
+
+```bash
+orc init
+orc init --workspace wks_example --agent claude-code --skills --mcp --non-interactive
+```
+
+To do the steps one at a time, authorize the CLI in the browser. List accessible workspaces, replace `wks_example` with the chosen ID, and check the final selection.
 
 ```bash
 orc auth login
@@ -70,12 +77,12 @@ npx skills@latest add orchestor-inc/skills --skill orchestor-audio
 npx skills update
 ```
 
-To use the CLI bundle, check its available slugs first. The next two commands preview installing the bundled `orchestor` skill and removing its Claude Code link. If your bundle uses a different slug, substitute it. Remove `--dry-run` to apply a requested change after checking the scope. Recheck status afterward.
+To use the CLI bundle, check its available slugs first. The next two commands preview installing the bundled `orchestor-generate` skill and removing its Claude Code link. Remove `--dry-run` to apply a requested change after checking the scope. Recheck status afterward.
 
 ```bash
 orc setup skills --agent claude-code --status
-orc setup skills --agent claude-code --only orchestor --dry-run
-orc setup skills --agent claude-code --only orchestor --uninstall --dry-run
+orc setup skills --agent claude-code --only orchestor-generate --dry-run
+orc setup skills --agent claude-code --only orchestor-generate --uninstall --dry-run
 ```
 
 Use `--agent` to choose the runtime and `--only` to limit the bundle to comma-separated slugs. An explicit agent targets the project unless you add `--global`. Uninstall removes agent links. The shared copy can still be discoverable.

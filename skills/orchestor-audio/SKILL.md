@@ -4,9 +4,8 @@ description: >-
   Generate speech and music, change a recorded voice, transcribe audio, or dub a video with Orchestor.
   Use when: "read this aloud", "make a voiceover", "text to speech", "change my voice", "transcribe this recording", "make background music", "dub this video", "日本語で読み上げて", "文字起こしして".
   Chain with: orchestor-timeline (place audio in a cut). NOT for: syncing a face to existing audio (use orchestor-video-edit) or generating a new video (use orchestor-generate).
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "[tts|voice-change|transcribe|music|dub] [text-or-media]"
 allowed-tools: Bash
 ---

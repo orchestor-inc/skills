@@ -102,7 +102,9 @@ function checkPlannedCommands(plan) {
   return [...plan.commands_before_wait, ...plan.commands_after_approval].flatMap(command => {
     const parsed = shellWords(command);
     const invocations = [...orcInvocations(parsed.words)];
-    if (parsed.quote || parsed.continued || invocations.length === 0) return [`Invalid orc example: ${command}`];
+    // Non-orc helpers (ffprobe, curl -I, jq) are allowed in a plan; only orc invocations are checked.
+    if (invocations.length === 0) return [];
+    if (parsed.quote || parsed.continued) return [`Invalid orc example: ${command}`];
     return invocations.flatMap(invocation =>
       inspectCommand(invocation.words, commands).issues.map(([, message]) => message));
   });

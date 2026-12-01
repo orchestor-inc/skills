@@ -12,7 +12,14 @@ Run the skills installer from your project. To choose a single skill, add `--ski
 npx skills@latest add orchestor-inc/skills
 ```
 
-For CLI access, install the CLI, sign in, and check the selected workspace.
+For CLI access, install the CLI and run `orc init`. It signs in, saves the workspace, and with `--skills --mcp` installs these skills and configures hosted MCP for the agents it detects.
+
+```bash
+curl -fsSL https://orchestor.io/install | sh
+orc init --skills --mcp
+```
+
+To do the same steps one at a time, install the CLI, sign in, and check the selected workspace.
 
 ```bash
 curl -fsSL https://orchestor.io/install | sh

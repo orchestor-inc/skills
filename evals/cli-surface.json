@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:12:23.639Z",
+  "generated_at": "2026-12-01T03:27:03.597Z",
   "source": "orc agent-help",
   "commands": {
     "orc actions get": {
@@ -618,6 +618,46 @@
           "name": "project-id",
           "type": "string",
           "description": "同じワークスペースの保存先プロジェクト ID。存在しない場合は受付前に 404 を返します。; max 200 chars"
+        }
+      ]
+    },
+    "orc init": {
+      "args": [],
+      "flags": [
+        {
+          "name": "agent",
+          "type": "string",
+          "description": "Target claude-code, codex, cursor, gemini-cli, copilot, cline, amp, or windsurf (repeatable)"
+        },
+        {
+          "name": "skills",
+          "type": "boolean",
+          "description": "Install Orchestor Skills"
+        },
+        {
+          "name": "no-skills",
+          "type": "boolean",
+          "description": "Skip Skills installation"
+        },
+        {
+          "name": "mcp",
+          "type": "boolean",
+          "description": "Configure the hosted MCP server"
+        },
+        {
+          "name": "no-mcp",
+          "type": "boolean",
+          "description": "Skip MCP setup"
+        },
+        {
+          "name": "non-interactive",
+          "type": "boolean",
+          "description": "Run without prompts"
+        },
+        {
+          "name": "api-key",
+          "type": "string",
+          "description": "API key (deprecated; pipe via standard input instead)"
         }
       ]
     },

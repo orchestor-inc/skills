@@ -5,9 +5,8 @@ description: >-
   Use when: "upscale this video", "trim this clip", "extract the audio", "dim the video", "remove the background", "burn in subtitles", "make it 9:16", "lip sync this clip", "make this portrait talk", "動画を切り出して", "字幕を焼き付けて".
   Chain with: orchestor-audio (prepare the recording), orchestor-timeline (assemble edited clips).
   NOT for: generating a new scene (use orchestor-generate), transferring motion (use orchestor-remix), or translating speech (use orchestor-audio).
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<media> <edit> [target settings]"
 allowed-tools: Bash
 ---

@@ -2,12 +2,11 @@
 name: orchestor-product-photoshoot
 description: >-
   実物の商品写真から Orchestor で商品画像を作ります。
-  Use when: 「商品写真」「物撮り」「白背景の商品画像」「使用シーンの写真」「Pinterest のピン」「横長バナー」「静止画広告セット」「浮かせた商品写真」「商品写真の雰囲気を変えて」「packshot」。
-  Chain with: orchestor-generate（完成した静止画を動画にする）。
-  NOT for: 実物の商品を参照しない画像（orchestor-generate）、商品の動画（orchestor-generate）、動画のスタイル変更（orchestor-remix）。
+  使う場面: 「商品写真」「物撮り」「白背景の商品画像」「使用シーンの写真」「Pinterest のピン」「横長バナー」「静止画広告セット」「浮かせた商品写真」「商品写真の雰囲気を変えて」「packshot」。
+  組み合わせ: orchestor-generate（完成した静止画を動画にする）。
+  使わない場面: 実物の商品を参照しない画像（orchestor-generate）、商品の動画（orchestor-generate）、動画のスタイル変更（orchestor-remix）。
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<product photo> [mode] [count] [destination]"
 allowed-tools: Bash
 ---

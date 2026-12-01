@@ -7,7 +7,7 @@ import { globalFlags, orcBinary } from './cli-examples.mjs';
 
 const prefixes = [
   'actions', 'agent-help', 'auth', 'catalog', 'dubbing', 'estimate', 'files', 'formats',
-  'image', 'jobs', 'kling', 'media-imports', 'music', 'remix', 'remix-lite', 'setup',
+  'image', 'init', 'jobs', 'kling', 'media-imports', 'music', 'remix', 'remix-lite', 'setup',
   'status', 'stt', 'timeline', 'tts', 'update', 'veed', 'video', 'voice', 'whoami',
   'workspace', 'workspaces list',
 ];

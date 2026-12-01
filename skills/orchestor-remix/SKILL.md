@@ -5,9 +5,8 @@ description: >-
   Use when: "import this TikTok", "import this Instagram Reel", "show restyle presets", "copy this dance onto my character", "use Remix Lite", "use Kling motion control", "この動画の動きを移して", "リールを取り込んで".
   Chain with: orchestor-video-edit (trim the reference or finish the output), orchestor-timeline (assemble the finished cut).
   NOT for: trimming or captioning a single clip (use orchestor-video-edit), or generating a scene from a prompt (use orchestor-generate).
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<reference-video-or-post-url> [character-image] [route]"
 allowed-tools: Bash
 ---

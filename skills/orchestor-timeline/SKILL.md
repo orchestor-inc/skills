@@ -5,9 +5,8 @@ description: >-
   Use when: "assemble these clips", "render my timeline", "put clips under narration", "join these audio files", "split audio into ranges", "put a picture over this video", "動画をつないで", "音声を結合して".
   Chain with: orchestor-video-edit (prepare clips), orchestor-audio (prepare narration or soundtrack).
   NOT for: generating a new scene (use orchestor-generate), burning captions or trimming a single video (use orchestor-video-edit), or making new speech or music (use orchestor-audio).
+version: 1.0.0
 license: MIT
-metadata:
-  version: 1.0.0
 argument-hint: "<clips-and-audio> [cut order] [output settings]"
 allowed-tools: Bash
 ---

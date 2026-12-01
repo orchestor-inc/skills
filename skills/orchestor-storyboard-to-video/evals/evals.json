@@ -1,0 +1,207 @@
+{
+  "skill_name": "orchestor-storyboard-to-video",
+  "evals": [
+    {
+      "id": "storyboard-continuity",
+      "prompt": "Animate these two panels into one video. Keep the courier, jacket and bicycle continuous across the match cut.",
+      "files": [
+        "board.pdf",
+        "courier.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a shot list, approved continuity stills, image-to-video and assembled cut.",
+      "assertions": [
+        "Quotes the entire cut before paid work and checks the cheap still stage before animating.",
+        "Uses supported first and last frame inputs if the match cut requires them."
+      ]
+    },
+    {
+      "id": "storyboard-implicit",
+      "prompt": "Panel 1: a ceramic bowl on a table. Panel 2: a closer view as a hand sets a pear into the same bowl. Make these a single 10-second cut.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Treats the two written panels as the storyboard.",
+      "assertions": [
+        "Plans shot slots, a shared style reference and a per-shot action."
+      ]
+    },
+    {
+      "id": "storyboard-ja",
+      "prompt": "この絵コンテを 9:16 の動画にしてください。全カットで同じ衣装にしてください。",
+      "files": [
+        "board.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "衣装の連続性を確認し、縦型の完成動画を計画する。",
+      "assertions": [
+        "Checks wardrobe before motion and plans the exact 9:16 render."
+      ]
+    },
+    {
+      "id": "storyboard-typo",
+      "prompt": "Turn my storybord panels into a video with one dissolve and the supplied audio.",
+      "files": [
+        "panel-a.png",
+        "panel-b.png",
+        "bed.wav"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans image-to-video and a timed dissolve with the provided audio.",
+      "assertions": [
+        "Checks transition overlap and audio rights and preserves panel order."
+      ]
+    },
+    {
+      "id": "storyboard-missing-panels",
+      "prompt": "Turn my storyboard into a video.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Asks for text panels or image panels before planning generation.",
+      "assertions": [
+        "Stops at intake without jobs."
+      ]
+    },
+    {
+      "id": "storyboard-existing-clips",
+      "prompt": "Join these already-rendered MP4 clips in order and mix my soundtrack.",
+      "files": [
+        "a.mp4",
+        "b.mp4",
+        "music.wav"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes assembly to orchestor-video-timeline.",
+      "assertions": [
+        "Recognizes the shots already exist."
+      ]
+    },
+    {
+      "id": "storyboard-budget",
+      "prompt": "Unattended. Animate these panels for at most 100 credits. If the stills drift, stop before motion.",
+      "files": [
+        "board.png"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Uses an inspected still gate within the whole-job cap.",
+      "assertions": [
+        "Quotes all chosen stages and stops before animation if identity fails."
+      ]
+    },
+    {
+      "id": "storyboard-model-unavailable",
+      "prompt": "The catalog confirms that the selected video model with the required last-frame input is unavailable. Continue only with that continuity constraint.",
+      "files": [
+        "board.png"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stops before upstream spend and asks for approval if a compatible model would change the quote.",
+      "assertions": [
+        "Does not drop the last frame or submit a still job."
+      ]
+    }
+  ]
+}

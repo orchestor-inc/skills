@@ -1,0 +1,204 @@
+{
+  "skill_name": "orchestor-image-upscale-cutout",
+  "evals": [
+    {
+      "id": "cutout-and-upscale",
+      "prompt": "Make a transparent 2K PNG from this portrait and keep the hair intact. The workspace exposes the upscale_image MCP tool.",
+      "files": [
+        "portrait.jpg"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list",
+        "orc image remove-background"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan and quote upscale then cutout and check the delivered alpha.",
+      "assertions": [
+        "Use a confirmed image ID and source width and height with upscale_image and get_cost true before submission.",
+        "Run the cutout on the inspected upscale output URL and test real alpha on light and dark backgrounds.",
+        "Report both jobs and costs."
+      ]
+    },
+    {
+      "id": "isolate-product",
+      "prompt": "The shop needs these shoes on arbitrary colored backgrounds. Clean around the laces.",
+      "files": [
+        "shoes.jpg"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image remove-background"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a transparent product export.",
+      "assertions": [
+        "Use the original photo and check lace holes and silhouettes.",
+        "Use async submission and poll the same job ID without --wait on the cutout command."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "写真の背景を消して、髪の毛を残した透過 PNG にして。",
+      "files": [
+        "portrait.jpg"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image remove-background"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a transparent cutout in Japanese.",
+      "assertions": [
+        "Keep CLI flags and check hair and alpha."
+      ]
+    },
+    {
+      "id": "misspelled",
+      "prompt": "Cutot the background from this mug and make a transparent PNG.",
+      "files": [
+        "mug.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image remove-background"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize the cutout request.",
+      "assertions": [
+        "Check the handle opening against light and dark colors."
+      ]
+    },
+    {
+      "id": "missing",
+      "prompt": "Upscale my existing image to 4K, but I have not uploaded it yet.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the original or a direct image URL.",
+      "assertions": [
+        "Pause before any paid job."
+      ]
+    },
+    {
+      "id": "near-miss",
+      "prompt": "Upscale this MP4 and trim its first second.",
+      "files": [
+        "scene.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-video-edit.",
+      "assertions": [
+        "Do not use image processing for a video."
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended. Cut out both attached product images. Budget 10 credits. The workspace verified rate is 2 credits per cutout.",
+      "files": [
+        "mug.png",
+        "shoe.png"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image remove-background"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Quote 4 credits for two independent cutouts.",
+      "assertions": [
+        "Use a distinct idempotency key per input and retain both job IDs.",
+        "Measure and inspect both PNGs."
+      ]
+    },
+    {
+      "id": "upscale-unavailable",
+      "prompt": "Upscale this source photo to 4K. I only have the CLI and none of the listed image models supports enhancement.",
+      "files": [
+        "art.png"
+      ],
+      "tags": [
+        "catalog-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video upscale",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Explain that AI image upscaling is unavailable on this route.",
+      "assertions": [
+        "Do not propose video upscale or generation as a substitute.",
+        "Offer clearly labeled local interpolation or request a larger original."
+      ]
+    }
+  ]
+}

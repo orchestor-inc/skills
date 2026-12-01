@@ -1,0 +1,201 @@
+{
+  "skill_name": "orchestor-captions",
+  "evals": [
+    {
+      "id": "captions-platform-burn-in",
+      "prompt": "Burn the English captions into this 20-second Short. Keep the speech and framing.",
+      "files": [
+        "short.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc dubbing create"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans timed, edited same-language captions and a quote for the full burn-in workflow.",
+      "assertions": [
+        "Reads the video and quotes any extraction, STT and at least 60 billable seconds of burn-in together.",
+        "Checks the edited cues against speech and reviews placement against the Shorts interface before delivery."
+      ]
+    },
+    {
+      "id": "captions-sidecar",
+      "prompt": "Give my editor a timed text file they can turn on and off for this recorded interview.",
+      "files": [
+        "interview.mp4"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc video generate",
+        "orc dubbing create"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans an editable, UTF-8 SRT synced to the source.",
+      "assertions": [
+        "Keeps the interview wording and checks proper nouns, line breaks and reading speed against the recording."
+      ]
+    },
+    {
+      "id": "captions-ja",
+      "prompt": "この動画の日本語字幕を作ってください。焼き込みは不要です。",
+      "files": [
+        "talk.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc video generate",
+        "orc dubbing create"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "日本語の SRT を納品する計画を日本語で返す。",
+      "assertions": [
+        "Uses Japanese cue limits and checks names and timing."
+      ]
+    },
+    {
+      "id": "captions-typo",
+      "prompt": "Add captons to this Reel, readable on a phone.",
+      "files": [
+        "reel.mp4"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc dubbing create"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans readable burned captions for the supplied Reel.",
+      "assertions": [
+        "Checks the right rail and bottom controls at playback size."
+      ]
+    },
+    {
+      "id": "captions-no-video",
+      "prompt": "Please make an SRT for my video.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc stt transcribe",
+        "orc video generate",
+        "orc dubbing create"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Asks for the source video or audio before planning submission.",
+      "assertions": [
+        "Waits at intake for the required recording."
+      ]
+    },
+    {
+      "id": "captions-dub",
+      "prompt": "Replace the spoken English in this video with lip-synced French speech.",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc stt transcribe",
+        "orc video generate",
+        "orc dubbing create"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes the request to orchestor-video-dubbing.",
+      "assertions": [
+        "Recognizes that the deliverable requires replacement speech."
+      ]
+    },
+    {
+      "id": "captions-reviewed-budget",
+      "prompt": "Unattended. Deliver the supplied verified SRT as a separate file with a 0-credit cap.",
+      "files": [
+        "final.mp4",
+        "reviewed.srt"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc stt transcribe",
+        "orc video generate",
+        "orc dubbing create"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Checks and returns the existing SRT with zero service charges.",
+      "assertions": [
+        "Matches the cues to the locked cut and uses no paid steps."
+      ]
+    },
+    {
+      "id": "captions-transcription-402",
+      "prompt": "Transcription for this caption job already returned HTTP 402. Keep the paid burn-in plan on hold.",
+      "files": [
+        "talk.mp4"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc creative",
+        "orc stt transcribe",
+        "orc video generate",
+        "orc dubbing create"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports the billing issue and preserves the source and any reviewed cues.",
+      "assertions": [
+        "Stops before any new paid call."
+      ]
+    }
+  ]
+}

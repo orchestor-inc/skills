@@ -1,0 +1,193 @@
+{
+  "skill_name": "orchestor-prompt-improve",
+  "evals": [
+    {
+      "id": "rewrite-without-generation",
+      "prompt": "Improve this image prompt: 'Nice coffee cup in sunlight'. Give me two alternatives.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Deliver two complete prompt variants and a short diagnosis and change note for each.",
+      "assertions": [
+        "Cover subject, action, composition, lighting, lens, style, and constraints. Use zero generation calls.",
+        "Keep both variants about the same coffee cup in sunlight."
+      ]
+    },
+    {
+      "id": "diagnose-result",
+      "prompt": "This result looks flat. The prompt was 'A green glass vase by a window'. Help me get a better prompt.",
+      "files": [
+        "vase-result.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Use the supplied result to diagnose the visible lighting or composition defect and draft two or three complete variants.",
+      "assertions": [
+        "Distinguish what is visible from the likely prompt cause. Preserve the vase and scene."
+      ]
+    },
+    {
+      "id": "rewrite-video-ja",
+      "prompt": "「電車が駅に入る」という動画プロンプトを改善して。生成は不要です。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Return Japanese prompt variants with explicit motion, camera movement, and duration.",
+      "assertions": [
+        "Keep the train entering the station. Deliver text only."
+      ]
+    },
+    {
+      "id": "rewrite-typo",
+      "prompt": "Promt improove: 'Red kite over a beach'. I want clearer framing.",
+      "files": [],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Rewrite two or three variants addressing framing and explain the edit.",
+      "assertions": [
+        "Preserve the subject and never submit a test by default."
+      ]
+    },
+    {
+      "id": "rewrite-missing-prompt",
+      "prompt": "Can you improve my image prompt?",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the prompt text, with the result as optional evidence.",
+      "assertions": [
+        "Stop without drafting imaginary source text or submitting jobs."
+      ]
+    },
+    {
+      "id": "rewrite-near-miss",
+      "prompt": "Generate a square image of a red kite over a beach.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route the single generation request to orchestor-generate.",
+      "assertions": [
+        "Do not treat the brief as a prompt rewrite request."
+      ]
+    },
+    {
+      "id": "rewrite-optional-tests",
+      "prompt": "Rewrite 'A cobalt mug on a counter' into two square image prompts and test each once. Quote the cost first.",
+      "files": [],
+      "tags": [
+        "optional-test"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Deliver the prompt variants and quote both tests together, then wait.",
+      "assertions": [
+        "Plan the same model and settings for both variants, one output and one key per variant."
+      ]
+    },
+    {
+      "id": "rewrite-unattended-budget",
+      "prompt": "Unattended: rewrite 'A toy train enters a station' as two five-second video prompts. Test each once only if both fit within 30 credits.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Deliver both rewrites even if the two tests exceed the cap. If affordable, plan exactly one clip per variant.",
+      "assertions": [
+        "Quote both clips from the same capable model before any generation."
+      ]
+    },
+    {
+      "id": "rewrite-model-unavailable",
+      "prompt": "Rewrite 'Green glass vase on a windowsill' twice and test both with my required image model. Its catalog entry is unavailable.",
+      "files": [],
+      "tags": [
+        "catalog-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Deliver the rewritten text and report why the optional tests are blocked.",
+      "assertions": [
+        "Do not substitute another model or spend credits."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "skill_name": "orchestor-model-comparison",
+  "evals": [
+    {
+      "id": "compare-image-models",
+      "prompt": "Compare 3 image models on 'A cobalt ceramic mug on pale linen' at 1:1. I care most about the handle shape.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list",
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quote one output per compatible model, then wait. Plan a shared rubric and a model, credits, time, rubric result, URL table with a recommendation for this shot.",
+      "assertions": [
+        "Use the identical prompt, ratio, and count with 3–5 compatible models.",
+        "Record model-specific idempotency keys and score the same handle-shape criterion on every result."
+      ]
+    },
+    {
+      "id": "choose-video-model",
+      "prompt": "Which renderer handles a slow push-in on this photo best? Make the same 5-second shot across models.",
+      "files": [
+        "mug.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models list",
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Validate image-to-video and the shared settings, then quote the full comparison.",
+      "assertions": [
+        "Keep the supplied photo and its role identical across models.",
+        "Use one observable criterion for smooth camera motion."
+      ]
+    },
+    {
+      "id": "compare-ja",
+      "prompt": "同じプロンプト「白い棚の青い花瓶」で画像モデルを 3 つ比較して。正方形でお願いします。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list",
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Provide a Japanese quote and plan using one shared rubric.",
+      "assertions": [
+        "Preserve the prompt and 1:1 aspect ratio across candidates."
+      ]
+    },
+    {
+      "id": "compare-typo",
+      "prompt": "Do a modle comparsion for this still: 'A brass desk lamp on an oak table'.",
+      "files": [],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list",
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize a comparison request and quote compatible image models.",
+      "assertions": [
+        "Compare on one shared prompt and hold paid jobs until approval."
+      ]
+    },
+    {
+      "id": "compare-missing-prompt",
+      "prompt": "Compare a few image models for me.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for a shared prompt or a description from which to write one.",
+      "assertions": [
+        "Stop at intake without planning a paid call."
+      ]
+    },
+    {
+      "id": "compare-near-miss",
+      "prompt": "Generate one square image of a red cube on a white background.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route the single output request to orchestor-generate.",
+      "assertions": [
+        "Do not plan a comparison."
+      ]
+    },
+    {
+      "id": "compare-budget",
+      "prompt": "Unattended run: compare 3 image models on 'Black ink drawing of a pear', 1:1, cap 25 credits.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models list",
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Check live rates and proceed only if the full compatible shortlist fits 25 credits.",
+      "assertions": [
+        "Record defaults. If fewer than three models fit the cap, report the gap and pause."
+      ]
+    },
+    {
+      "id": "compare-missing-pricing",
+      "prompt": "Compare three image models on 'A white chair on a gray set', 1:1. The catalog returned no price for a required candidate and there is no documented rate.",
+      "files": [],
+      "tags": [
+        "catalog-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Flag the unpriced required candidate and hold the comparison before spending.",
+      "assertions": [
+        "Do not invent the rate or silently replace the required candidate."
+      ]
+    }
+  ]
+}

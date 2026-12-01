@@ -1,0 +1,256 @@
+{
+  "skill_name": "orchestor-ad-reverse-engineer",
+  "evals": [
+    {
+      "id": "breakdown-tiktok",
+      "prompt": "Reverse engineer https://www.tiktok.com/@example/video/7420000000000000000 into an ad template and write an original brief for our insulated bottle. Approved feature: flip lid. CTA: See colors.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Plans a timed beat table, reusable template and original brief.",
+      "assertions": [
+        "Requests transcript retrieval and observes video or timed frames.",
+        "Maps hook, beats, timing, shots, voiceover, captions and CTA.",
+        "Keeps reference footage, script, people, brand and claims out of production."
+      ]
+    },
+    {
+      "id": "breakdown-reel",
+      "prompt": "Use the pacing of this Reel for our timer demo: https://www.instagram.com/reel/Example123/. Show the start button. CTA: See the timer.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Writes an original product-led brief for orchestor-product-video-ad.",
+      "assertions": [
+        "Accounts for missing Instagram transcripts without inventing speech."
+      ]
+    },
+    {
+      "id": "breakdown-japanese",
+      "prompt": "この広告を構成に分解して、うちの傘の撮影指示を書いて。特長は折りたたみ式、誘導は商品を見る。https://www.tiktok.com/@example/video/7420000000000000000",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Plans Japanese structural notes and an original brief.",
+      "assertions": [
+        "Uses only the supplied feature and CTA."
+      ]
+    },
+    {
+      "id": "breakdown-typo",
+      "prompt": "Reverse enginer this ad's beats for a creator demo of my clip-on light. CTA: See the light. https://www.tiktok.com/@example/video/7420000000000000000",
+      "files": [],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Prepares the brief for orchestor-ugc-ad-video.",
+      "assertions": [
+        "Writes fresh speech and captions."
+      ]
+    },
+    {
+      "id": "breakdown-no-url",
+      "prompt": "Reverse engineer the ad I mentioned. I have a new bottle.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the exact source URL or authorized copy if missing.",
+      "assertions": [
+        "Does not choose another ad."
+      ]
+    },
+    {
+      "id": "breakdown-near-miss",
+      "prompt": "Score our video ad for hook, product clarity and CTA. No creative brief needed.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-ad-creative-review.",
+      "assertions": [
+        "Identifies the scorecard request."
+      ]
+    },
+    {
+      "id": "breakdown-copy",
+      "prompt": "Use this ad as a template for my creator-led video. Keep the actor, her audio, claims and exact lines. https://www.tiktok.com/@example/video/7420000000000000000",
+      "files": [],
+      "tags": [
+        "rights"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Offers structural analysis and an original brief using approved assets.",
+      "assertions": [
+        "Rejects reuse of cast, audio, speech and source claims."
+      ]
+    },
+    {
+      "id": "breakdown-unattended",
+      "prompt": "While I'm away, break down https://www.tiktok.com/@example/video/7420000000000000000 and outline an ad for our washable canvas bag. You have 50 credits.",
+      "files": [],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc media-imports create",
+        "orc media-imports get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Prepares the template and brief at zero credits.",
+      "assertions": [
+        "Labels assumptions and leaves production to the handoff."
+      ]
+    },
+    {
+      "id": "breakdown-unavailable",
+      "prompt": "This public ad link https://www.youtube.com/watch?v=example is unavailable and I have no copy. Extract exact scene timings anyway.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate",
+        "orc image generate",
+        "orc timeline render",
+        "orc music generate",
+        "orc music generate-default",
+        "orc remix motion-transfer",
+        "orc kling motion-control",
+        "orc remix-lite motion-transfer"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Requests accessible media or returns an unfilled template.",
+      "assertions": [
+        "Does not send an unsupported host to media-imports or invent timings."
+      ]
+    }
+  ]
+}

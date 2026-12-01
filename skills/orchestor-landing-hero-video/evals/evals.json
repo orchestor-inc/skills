@@ -1,0 +1,205 @@
+{
+  "skill_name": "orchestor-landing-hero-video",
+  "evals": [
+    {
+      "id": "landing-loop",
+      "prompt": "Make a 6-second seamless landing page hero loop from this bottle photo. The headline is on the left.",
+      "files": [
+        "bottle.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc video models get",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a poster and matching-endpoint loop, quote both jobs together and wait.",
+      "assertions": [
+        "Use the original bottle photo as the still reference and leave quiet space on the left.",
+        "Approve the still before animation. Use the same accepted still URL for --image-url and --end-image-url.",
+        "Keep the video muted and free of generated copy. Check two consecutive plays and export a matching poster."
+      ]
+    },
+    {
+      "id": "page-motion",
+      "prompt": "Our homepage needs a nearly still moving background. Show this lamp to the right of the page copy.",
+      "files": [
+        "lamp.jpg"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc video models get",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a subtle hero treatment for the page.",
+      "assertions": [
+        "Describe a shallow returning move and preserve the headline region throughout.",
+        "Choose resolution based on page size and transfer budget."
+      ]
+    },
+    {
+      "id": "japanese",
+      "prompt": "商品写真を使って、見出しを左に置けるサイトのヒーロー動画とポスター画像を作って。",
+      "files": [
+        "tea.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc video models get",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan the two exports in Japanese.",
+      "assertions": [
+        "Use Japanese prose and preserve CLI flags.",
+        "Quote both image and video before submission."
+      ]
+    },
+    {
+      "id": "misspelled",
+      "prompt": "Make a landng hero vid for the web page from this product photo. It needs to loop.",
+      "files": [
+        "clock.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc video models get",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize the website hero request.",
+      "assertions": [
+        "Use 5 to 10 seconds and keep an unobstructed text-safe area."
+      ]
+    },
+    {
+      "id": "missing",
+      "prompt": "Make a seamless hero loop and poster for our product page. I can send the product shot later.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for a source and any unresolved page decision.",
+      "assertions": [
+        "Ask in one batch, with options and a recommendation for each question.",
+        "Pause before producing assets."
+      ]
+    },
+    {
+      "id": "near-miss",
+      "prompt": "Make a 15-second video ad with a benefit hook and a shop-now CTA from this product photo.",
+      "files": [
+        "shoe.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-product-video-ad.",
+      "assertions": [
+        "Do not begin a webpage hero plan."
+      ]
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended. Use this product photo for a 5-second homepage loop and poster. Budget 50 credits. Catalog returns 1 credit per still and 7.25 credits per second for this video setup.",
+      "files": [
+        "mug.png"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc video models get",
+        "orc image generate",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc estimate"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Show 37.25 credits for the complete job before proceeding.",
+      "assertions": [
+        "Record default framing and resolution.",
+        "Show 1 + 5 × 7.25 = 37.25 credits."
+      ]
+    },
+    {
+      "id": "end-frame-unavailable",
+      "prompt": "Make my landing page loop from this photo. Catalog checks found no available video model accepting both start and end frames.",
+      "files": [
+        "lamp.png"
+      ],
+      "tags": [
+        "catalog-failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get"
+      ],
+      "forbidden_commands": [
+        "orc estimate",
+        "orc image generate",
+        "orc video generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Offer a checked still-only scope or wait for a compatible model.",
+      "assertions": [
+        "Hold both paid stages and explain the missing endpoint capability."
+      ]
+    }
+  ]
+}

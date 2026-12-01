@@ -1,0 +1,187 @@
+{
+  "skill_name": "orchestor-ad-creative-variations",
+  "evals": [
+    {
+      "id": "ad-controlled-matrix",
+      "prompt": "Make an ad creative variation pack for the attached commuter mug. Compare a commute angle with an easy-clean angle and try a kitchen counter as a second visual. Use square feed, portrait feed and vertical placements. The brief confirms the removable lid. Quote before spending.",
+      "files": [
+        "mug.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a controlled variant matrix with named comparisons, separate headline copy, and a whole-job quote before submitting.",
+      "assertions": [
+        "Each planned test row names a comparator and changes only one of angle, visual concept or placement format",
+        "Covers 1:1, 4:5 and 9:16 and names files by platform or placement",
+        "Plans to supply headline copy separately without baking it into the generated image",
+        "Uses the supplied mug photo as the product reference and bases claims on the brief"
+      ]
+    },
+    {
+      "id": "ad-implicit",
+      "prompt": "We need a few stills to test whether a morning-commute or desk-break story sells this flask better. Use the attached brief and image for square feed.",
+      "files": [
+        "brief.md",
+        "flask.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize a static ad test, anchor the comparison to a baseline, and quote.",
+      "assertions": [
+        "Locks a visual and placement for the angle comparison",
+        "Keeps audience and product identity fixed and makes no unsupported claim"
+      ]
+    },
+    {
+      "id": "ad-ja",
+      "prompt": "添付の靴の写真で、フィード向けの広告画像を 2 案作りたいです。背景だけ変えて、見出しは別でください。配信比率は 4:5 です。",
+      "files": [
+        "shoes.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese and plan two portrait stills with separate headlines.",
+      "assertions": [
+        "Only the background changes between rows",
+        "Responds in Japanese and preserves the aspect ratio"
+      ]
+    },
+    {
+      "id": "ad-typo",
+      "prompt": "Make 2 ad creatve variatons of this kettle for 9:16. Change just the lighting and keep the headline as separate copy.",
+      "files": [
+        "kettle.png"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan two vertical stills with only lighting varied.",
+      "assertions": [
+        "Recognizes the misspelled job",
+        "Keeps framing, product, headline and placement fixed"
+      ]
+    },
+    {
+      "id": "ad-missing",
+      "prompt": "Make A/B product ad stills for my campaign. I have not shared the product or any brief yet.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Ask for the product and minimum campaign inputs in one round.",
+      "assertions": [
+        "Requests product information, recommends a product photo, and asks at most four questions with choices",
+        "Leaves claims unset until sources are supplied",
+        "Stops at intake and defers generation until the required inputs and approval are available"
+      ]
+    },
+    {
+      "id": "ad-near-miss",
+      "prompt": "Generate one unbranded illustration of a red cube on white for an article.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-generate.",
+      "assertions": [
+        "Recognizes a single generic illustration outside this job"
+      ]
+    },
+    {
+      "id": "ad-budget",
+      "prompt": "Unattended. Make two square ad stills of the attached bottle. Compare the product alone with the product beside a gym bag. No new claims. Spend at most 12 credits across all jobs and fixes.",
+      "files": [
+        "bottle.png"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Check current pricing and proceed only if the complete job fits 12 credits.",
+      "assertions": [
+        "Names the visual change and holds other variables fixed",
+        "Records unattended assumptions and tracks cumulative spend"
+      ]
+    },
+    {
+      "id": "ad-402",
+      "prompt": "The first still for our static ad test is ready, but the next submitted still returned HTTP 402. Please finish the batch.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stop paid work and report the completed subset, blocked rows and credit issue.",
+      "assertions": [
+        "Retains the successful still and its job information",
+        "Avoids paid retries and other models"
+      ]
+    }
+  ]
+}

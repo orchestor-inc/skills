@@ -1,0 +1,22 @@
+[
+  {
+    "prompt": "Turn these product photos into a product video ad with hero, detail, in-use and end-card shots.",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "Make a product launch video from my kettle photos for wide, vertical and square placements.",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "商品写真から商品紹介動画の横長版と縦型版を作って。",
+    "expected_skill": "orchestor-product-video-ad"
+  },
+  {
+    "prompt": "Make lifestyle product stills for this bottle. I only need images.",
+    "expected_skill": "orchestor-product-photoshoot"
+  },
+  {
+    "prompt": "Upscale my finished product video and keep the same edit.",
+    "expected_skill": "orchestor-video-edit"
+  }
+]

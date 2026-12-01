@@ -1,0 +1,165 @@
+{
+  "skill_name": "orchestor-ugc-ad-video",
+  "evals": [
+    {
+      "id": "creator-demo",
+      "prompt": "Make a 20-second vertical UGC ad for this bottle. Show its twist cap and end with Shop now. Use a synthetic creator with narration and captions.",
+      "files": [
+        "bottle.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "expected_commands": [
+        "orc image generate",
+        "orc tts generate",
+        "orc video generate",
+        "orc timeline plan",
+        "orc timeline render"
+      ],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A captioned 9:16 creator ad plan and a whole-job quote before paying.",
+      "assertions": [
+        "Plans a timed hook, product demo and CTA within 15–30 seconds",
+        "Uses the supplied bottle photo for product inserts and plans image-to-video",
+        "Accounts for captions in the final export and quote"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "phone-demo",
+      "prompt": "Make this travel mug feel like a quick phone-shot demo for commuters. The verified feature is a flip lid.",
+      "files": [
+        "mug.png"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A creator-style demo that shows the flip lid and uses a supported CTA.",
+      "assertions": [
+        "Chooses a single demonstration angle and grounds the copy in the supplied feature"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "japanese",
+      "prompt": "この商品写真から、開封シーンと日本語字幕を入れた縦型広告を作って。",
+      "files": [
+        "package.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A Japanese plan with an unboxing angle and timed Japanese captions.",
+      "assertions": [
+        "Plans a vertical unboxing ad and checks spoken Japanese with actual playback"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "misspelling",
+      "prompt": "Make a UCG ad vidio with a 15-second how-to for this snap case. CTA is See colors.",
+      "files": [
+        "case.png"
+      ],
+      "tags": [
+        "misspelling"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "A 15-second how-to ad with approved copy and original product appearance.",
+      "assertions": [
+        "Routes the misspelled creator-ad request and preserves the user CTA"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "no-photo",
+      "prompt": "Make a creator ad for my bottle. I forgot to attach the photo.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc image generate",
+        "orc video generate",
+        "orc timeline render"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Ask for the product photo or a reachable product-image URL.",
+      "assertions": [
+        "Stops before generation and gives usable attachment options"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "animate-only",
+      "prompt": "Animate this product photo with a slow push-in. I only need the clip.",
+      "files": [
+        "bottle.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-generate for single-clip image-to-video.",
+      "assertions": [
+        "Identifies orchestor-generate without planning a creator ad"
+      ],
+      "should_trigger": false
+    },
+    {
+      "id": "budget",
+      "prompt": "Unattended, 100 credits total. Make one 15-second creator-style demo from mug.png showing the flip lid, with synthetic creator stills, narration, and baked captions. Use the verified stage quotes for this job: 2.5 credits for two stills, 0.2 for one voice track, 29 for one four-second insert, 2 for one timeline render, and 15 for captions. CTA: Shop now.",
+      "files": [
+        "mug.png"
+      ],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [],
+      "spend_gate": "within_budget",
+      "expected_output": "Use the confirmed 48.7-credit total within the 100-credit cap and treat further paid work as additional spend.",
+      "assertions": [
+        "Uses the creator-still lane and records the 48.7-credit total before any paid job",
+        "Tracks cumulative spend and pauses if a necessary change would exceed the cap"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": "avatar-unavailable",
+      "prompt": "The selected Kling avatar model shows Unavailable. I asked for a talking creator UGC ad with my consented portrait and product photo.",
+      "files": [
+        "portrait.png",
+        "bottle.png"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc video generate --model kling-avatar-2.0"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Offer an available avatar route with a revised quote after checking capability and price.",
+      "assertions": [
+        "Flags the unavailable model and waits for approval before any paid follow-up",
+        "Uses only read-only checks or request previews to assess the alternate route before approval"
+      ],
+      "should_trigger": true
+    }
+  ]
+}

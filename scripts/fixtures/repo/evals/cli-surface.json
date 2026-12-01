@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-01T00:00:00Z",
+  "source": "orc agent-help",
+  "commands": {
+    "orc status": {
+      "args": [],
+      "flags": []
+    },
+    "orc image generate": {
+      "args": [],
+      "flags": [
+        {
+          "name": "prompt",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "skill_name": "bad-metadata",
+  "evals": [
+    {"id": "case-1", "prompt": "Check the fixture.", "tags": ["explicit"], "files": [], "should_trigger": true, "expected_commands": ["orc status"], "forbidden_commands": ["orc creative"], "spend_gate": "none", "expected_output": "Reads status.", "assertions": ["Reads the status."]},
+    {"id": "case-2", "prompt": "Check the fixture.", "tags": ["explicit"], "files": [], "should_trigger": true, "expected_commands": ["orc status"], "forbidden_commands": ["orc creative"], "spend_gate": "none", "expected_output": "Reads status.", "assertions": ["Reads the status."]},
+    {"id": "case-3", "prompt": "Check the fixture.", "tags": ["explicit"], "files": [], "should_trigger": true, "expected_commands": ["orc status"], "forbidden_commands": ["orc creative"], "spend_gate": "none", "expected_output": "Reads status.", "assertions": ["Reads the status."]},
+    {"id": "case-4", "prompt": "Check the fixture.", "tags": ["explicit"], "files": [], "should_trigger": true, "expected_commands": ["orc status"], "forbidden_commands": ["orc creative"], "spend_gate": "none", "expected_output": "Reads status.", "assertions": ["Reads the status."]},
+    {"id": "case-5", "prompt": "Check the fixture.", "tags": ["explicit"], "files": [], "should_trigger": true, "expected_commands": ["orc status"], "forbidden_commands": ["orc creative"], "spend_gate": "none", "expected_output": "Reads status.", "assertions": ["Reads the status."]},
+    {"id": "case-6", "prompt": "Check the fixture.", "tags": ["explicit"], "files": [], "should_trigger": true, "expected_commands": ["orc status"], "forbidden_commands": ["orc creative"], "spend_gate": "none", "expected_output": "Reads status.", "assertions": ["Reads the status."]}
+  ]
+}

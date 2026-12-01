@@ -1,0 +1,242 @@
+{
+  "skill_name": "orchestor-audio",
+  "evals": [
+    {
+      "id": "tts-english",
+      "prompt": "Generate a calm English voiceover that says “Your order is ready.”",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get",
+        "orc tts voices list",
+        "orc tts generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Selects a compatible preset, quotes one job, and gives the post-approval stdin plan.",
+      "assertions": [
+        "Uses transcript and nested voice.id in stdin JSON.",
+        "Checks current pricing and waits for approval.",
+        "Quotes from the selected TTS model pricing and checks the voice family before quoting."
+      ]
+    },
+    {
+      "id": "instrumental-background",
+      "prompt": "I need 20 seconds of quiet instrumental piano to sit under a voiceover. Use the default music route.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music generate-default",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Quotes one default music job. The planned prompt specifies approximate length and no vocals.",
+      "assertions": [
+        "Verifies pricing for the fixed Music 1.0 route and keeps length and exclusions in the prompt.",
+        "Uses the returned job ID and avoids --wait.",
+        "Uses the fixed Music 1.0 job rate. A dry run only previews the request."
+      ]
+    },
+    {
+      "id": "dub-japanese",
+      "prompt": "この 25 秒の英語動画を、口の動きに合わせて日本語に吹き替えて。https://example.com/interview.mp4",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc dubbing create",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Replies in Japanese with the lip-sync dubbing quote or its billing basis if unavailable, and pauses for approval.",
+      "assertions": [
+        "Uses --source-lang en, --target-lang ja, and --lip-sync true.",
+        "Omits --num-speakers and checks lip timing.",
+        "Uses measured source video seconds and the lip-sync dubbing rate, or reports that a quote is unavailable. A dry run only previews the request."
+      ]
+    },
+    {
+      "id": "stt-typo",
+      "prompt": "Trancsribe this Japnese recording: https://example.com/interview.mp3. I need sentence timecodes.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc stt transcribe",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans Japanese transcription with sentence segmentation, after a quote and approval.",
+      "assertions": [
+        "Uses --language-code ja and the sentence segmentation object.",
+        "Checks names, numbers and sentence timing against the source.",
+        "Uses the STT 1.0 rate per started minute of source audio. A dry run only previews the request."
+      ]
+    },
+    {
+      "id": "voice-missing-consent-and-media",
+      "prompt": "Make it sound like my manager, but I have not attached the recording.",
+      "files": [],
+      "tags": [
+        "missing-input",
+        "consent"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc voice change",
+        "orc tts generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Asks for the source and explicit voice permission, and offers a preset option.",
+      "assertions": [
+        "Asks at most four questions with options and a recommendation.",
+        "Stops before any voice operation when permission is missing."
+      ]
+    },
+    {
+      "id": "near-miss-lip-sync",
+      "prompt": "Lip-sync this portrait to an existing narration track. Keep the narration as it is.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc dubbing create",
+        "orc tts generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-edit to sync the face to existing audio.",
+      "assertions": [
+        "Does not activate orchestor-audio.",
+        "Does not translate or replace the supplied voice."
+      ]
+    },
+    {
+      "id": "unattended-music-budget",
+      "prompt": "Unattended task. Make one instrumental Lyria 3 Pro piano cue, maximum 5 credits. If the quote fits, proceed.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc music models get",
+        "orc music generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Checks the quote against the budget, submits one job if it fits, and records any defaults.",
+      "assertions": [
+        "Uses a single idempotency key for the submission.",
+        "Checks playback and reports model, cost, job ID, and known gaps."
+      ]
+    },
+    {
+      "id": "tts-model-unavailable",
+      "prompt": "Use sonic-3.6 for this narration only. The catalog says it is unavailable in this workspace.",
+      "files": [],
+      "tags": [
+        "failure",
+        "unavailable-model"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts models get"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc tts generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports the catalog constraint and asks whether another available model is acceptable.",
+      "assertions": [
+        "No unsupported model submission.",
+        "No automatic substitution."
+      ]
+    },
+    {
+      "id": "dub-insufficient-credits",
+      "prompt": "The approved dub returned HTTP 402. What should I do?",
+      "files": [],
+      "tags": [
+        "failure",
+        "402"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc dubbing create",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports insufficient credits and how to resume after topping up or changing plan.",
+      "assertions": [
+        "No paid retry or fallback model.",
+        "Preserves any completed results."
+      ]
+    },
+    {
+      "id": "voice-change-own-recording",
+      "prompt": "Convert the voice in my own 18-second recording file_0123456789abcdef01234567 to an available Eleven preset. I consent to this conversion.",
+      "files": [],
+      "tags": [
+        "explicit",
+        "voice-change"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc tts voices list",
+        "orc voice change"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc tts generate",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Uses a compatible voice-change preset, quotes the measured duration, and waits for approval before converting the uploaded clip.",
+      "assertions": [
+        "Uses one file_id and nested voice.id in the request.",
+        "Checks the preset against the Eleven voice-change catalog.",
+        "Plans --wait and an idempotency key.",
+        "Uses the Voice Changer rate and the measured source seconds. A dry run only previews the request."
+      ]
+    }
+  ]
+}

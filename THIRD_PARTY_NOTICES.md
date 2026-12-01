@@ -1,9 +1,6 @@
 # Third-party notices
 
-The repository structure, authoring guidance, and discovery implementation are
-adapted from [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278),
-which declares the MIT license. This notice applies to `AGENTS.md`,
-`scripts/build-discovery-index.mjs`, and `.github/workflows/agent-skills-discovery.yml`.
+`scripts/build-discovery-index.mjs` and `.github/workflows/agent-skills-discovery.yml` include code distributed under the MIT license:
 
 Copyright (c) Vercel
 

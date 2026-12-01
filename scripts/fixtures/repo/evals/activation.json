@@ -1,0 +1,26 @@
+[
+  {
+    "prompt": "Fixture for good-skill",
+    "expected_skill": "good-skill"
+  },
+  {
+    "prompt": "Fixture for bad-metadata",
+    "expected_skill": "bad-metadata"
+  },
+  {
+    "prompt": "Fixture for bad-references",
+    "expected_skill": "bad-references"
+  },
+  {
+    "prompt": "Fixture for bad-examples",
+    "expected_skill": "bad-examples"
+  },
+  {
+    "prompt": "Fixture for missing-skill",
+    "expected_skill": "missing-skill"
+  },
+  {
+    "prompt": "",
+    "expected_skill": null
+  }
+]

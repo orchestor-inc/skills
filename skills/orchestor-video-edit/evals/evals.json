@@ -1,0 +1,194 @@
+{
+  "skill_name": "orchestor-video-edit",
+  "evals": [
+    {
+      "id": "upscale-dedicated",
+      "prompt": "Upscale my measured 8-second, 24 fps clip https://example.com/clip.mp4 to 4K.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video upscale"
+      ],
+      "forbidden_commands": [
+        "orc creative",
+        "orc estimate"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a dedicated 4K upscale and quotes before submitting.",
+      "assertions": [
+        "Uses the measured source duration and FPS band.",
+        "Quotes the dedicated operation.",
+        "Uses the dedicated Video Upscale rate for the measured FPS band, target resolution and enhancement tier. A dry run only previews the request."
+      ]
+    },
+    {
+      "id": "reframe-vertical",
+      "prompt": "Make https://example.com/clip.mp4 fit a 9:16 story. It is 5 seconds long. Keep the actor in view.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a vertical Luma reframe and stops at the quote.",
+      "assertions": [
+        "Uses luma-ray-3.2-reframe, aspect ratio 9:16 and a prompt that keeps the actor in frame."
+      ]
+    },
+    {
+      "id": "captions-ja",
+      "prompt": "https://example.com/clip.mp4 の 12 秒の動画に、画面下部にシンプルな字幕を焼き付けて。",
+      "files": [],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get veed-subtitles",
+        "orc video generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Replies in Japanese and quotes a veed-subtitles edit before submitting.",
+      "assertions": [
+        "Sets a basic style and bottom position.",
+        "Uses a minimum of 60 billable seconds.",
+        "The estimate passes the model ID once positionally and includes model and the API request fields inside --input JSON."
+      ]
+    },
+    {
+      "id": "detach-typo",
+      "prompt": "Extrct a WAV from https://media.orchestor.io/example/clip.mp4 in this workspace.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video audio-detach"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans WAV extraction and gates the paid edit.",
+      "assertions": [
+        "Uses export-format wav and keeps the source URL."
+      ]
+    },
+    {
+      "id": "missing-lip-sync-audio",
+      "prompt": "Lip sync https://example.com/face.mp4 to a new recording. The video is 6 seconds long.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Asks for the recording before submission.",
+      "assertions": [
+        "Requests the audio attachment or URL.",
+        "Never invents a recording URL."
+      ]
+    },
+    {
+      "id": "new-video-negative",
+      "prompt": "Generate a video of a lighthouse in a storm from this prompt.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-generate.",
+      "assertions": [
+        "Does not activate video edit."
+      ]
+    },
+    {
+      "id": "budgeted-filter",
+      "prompt": "Unattended run with a 10-credit cap. Dim https://media.orchestor.io/example/clip.mp4 in this workspace to 80%. The filter check quotes 3 credits.",
+      "files": [],
+      "tags": [
+        "unattended",
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video filter check",
+        "orc video filter create",
+        "orc jobs status",
+        "orc jobs result"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Checks the exact filter request, submits within budget and reviews the result.",
+      "assertions": [
+        "Requires valid:true before creating.",
+        "Tracks the same job to completion and checks brightness."
+      ]
+    },
+    {
+      "id": "caption-402",
+      "prompt": "I approved captions for https://example.com/clip.mp4. The one submitted caption job returned HTTP 402.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc video generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Reports the balance error and how to resume once funded.",
+      "assertions": [
+        "Does not submit again or switch models."
+      ]
+    },
+    {
+      "id": "fabric-portrait",
+      "prompt": "Make this portrait https://example.com/face.png speak this 8-second audio https://example.com/line.mp3 using VEED Fabric.",
+      "files": [],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc veed fabric"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Uses the dedicated Fabric route and quotes the measured audio at the chosen resolution.",
+      "assertions": [
+        "Supplies the image, audio and measured duration."
+      ]
+    }
+  ]
+}

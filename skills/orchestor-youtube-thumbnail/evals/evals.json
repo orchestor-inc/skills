@@ -1,0 +1,184 @@
+{
+  "skill_name": "orchestor-youtube-thumbnail",
+  "evals": [
+    {
+      "id": "thumbnail-frameworks",
+      "prompt": "Make a YouTube thumbnail for my video on repairing a leaking tap. The attached photo shows the tap. The video shows the loose washer and the fixed tap. Quote before generating.",
+      "files": [
+        "tap.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Write 3–5 concepts with different frameworks, recommend a truthful winner and quote a 16:9 still before spending.",
+      "assertions": [
+        "Plans a 1280×720 export or larger equivalent 16:9 master",
+        "Reserves clear space for a separate 3–5 word overlay and preserves the tap reference",
+        "Judges at small mobile size for contrast, legibility and a single focal point",
+        "Plans one change per repair and at most three rounds"
+      ]
+    },
+    {
+      "id": "thumbnail-implicit",
+      "prompt": "My upload is about why the first sourdough loaf collapsed. I need a picture people can read in the video feed. The video shows the sunken loaf and a good retry.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize a thumbnail job and compare truthful concepts before spending.",
+      "assertions": [
+        "Uses the supplied video facts",
+        "Plans a 16:9 still with one focal point and a mobile preview"
+      ]
+    },
+    {
+      "id": "thumbnail-ja",
+      "prompt": "「机の配線を片付ける方法」の YouTube サムネイルを作ってください。添付に片付け前と後の写真があります。縦長のカバーも欲しいです。",
+      "files": [
+        "before.png",
+        "after.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Respond in Japanese and quote a wide thumbnail plus the requested vertical cover.",
+      "assertions": [
+        "Offers 3–5 concepts",
+        "Plans both 16:9 and 9:16 and checks the vertical framing independently"
+      ]
+    },
+    {
+      "id": "thumbnail-typo",
+      "prompt": "Make a Youtbe thumnail for How I sharpen a kitchen knife. I show the knife and a paper test.",
+      "files": [],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize the thumbnail job and plan a clean, topic-accurate wide still.",
+      "assertions": [
+        "Suggests 3–5 distinct thumbnail concepts",
+        "Keeps overlay copy outside generation by default"
+      ]
+    },
+    {
+      "id": "thumbnail-missing",
+      "prompt": "Make a YouTube thumbnail. I have not given you a title, topic or video yet.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Ask for a title or topic and what the video actually shows.",
+      "assertions": [
+        "Recommends sharing title plus a short summary or the video",
+        "Treats a face or product photo as optional"
+      ]
+    },
+    {
+      "id": "thumbnail-near-miss",
+      "prompt": "Make a 16:9 drawing of a mountain for my desktop wallpaper.",
+      "files": [],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-generate.",
+      "assertions": [
+        "Recognizes that 16:9 alone does not make it a thumbnail task"
+      ]
+    },
+    {
+      "id": "thumbnail-budget",
+      "prompt": "Unattended. Make a YouTube thumbnail for my desk makeover video. I show before and after. Use the two photos and spend no more than 6 credits for the whole job.",
+      "files": [
+        "before.png",
+        "after.png"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Plan concepts, choose and record one recommendation, and submit only within the cap.",
+      "assertions": [
+        "Checks the actual quote including any paid follow-up",
+        "Uses only the requested wide output and records unattended choices"
+      ]
+    },
+    {
+      "id": "thumbnail-402",
+      "prompt": "We approved a YouTube thumbnail, but its job returned HTTP 402. Try again.",
+      "files": [],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stop paid work and explain how to resolve the workspace credit issue.",
+      "assertions": [
+        "Does not retry or switch models",
+        "Does not claim a thumbnail was produced"
+      ]
+    }
+  ]
+}

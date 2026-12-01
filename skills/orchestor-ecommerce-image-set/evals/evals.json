@@ -1,0 +1,195 @@
+{
+  "skill_name": "orchestor-ecommerce-image-set",
+  "evals": [
+    {
+      "id": "listing-set",
+      "prompt": "Make a marketplace listing image set from the attached bottle photo. It has a busy background. I need a white main, lifestyle, in-hand scale, macro and space for one approved feature. Use a 2000 px square target and quote before spending.",
+      "files": [
+        "bottle.png"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate",
+        "orc image remove-background"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan the white main and four secondary images, use a cutout for the main, and quote the complete listing job.",
+      "assertions": [
+        "Plans background removal from the original and white compositing for the main",
+        "Uses the original photo as the reference for generated secondaries and preserves their visible product identity, including the label",
+        "Treats the 2000 px target as an export size and verifies actual dimensions",
+        "Maps the ordered assets to a folder-style manifest"
+      ]
+    },
+    {
+      "id": "listing-implicit",
+      "prompt": "Can you make this mug ready for its storefront gallery? Buyers should see how big it is, what the lid looks like, and the box it comes in. The photo shows the mug and box, and the brief gives the measurements.",
+      "files": [
+        "mug-and-box.png",
+        "brief.md"
+      ],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plan a clean main plus three labeled secondary roles.",
+      "assertions": [
+        "Uses the measured dimensions and the pictured packaging",
+        "Plans exact output checks before calling images ready to upload"
+      ]
+    },
+    {
+      "id": "listing-ja",
+      "prompt": "添付のバッグ写真から商品ページ用の画像セットを作ってください。白背景のメインと、使用シーン、手持ち、縫い目のアップが必要です。",
+      "files": [
+        "bag.png"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Reply in Japanese with a main and three secondary roles, export assumptions and a quote.",
+      "assertions": [
+        "Names each requested role in Japanese",
+        "Keeps bag color, stitching and shape faithful to the photo"
+      ]
+    },
+    {
+      "id": "listing-typo",
+      "prompt": "Build an ecomerce listng image set with a clean main and three secondary photos for this hat.",
+      "files": [
+        "hat.png"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Recognize the listing job and plan a justified four-image set.",
+      "assertions": [
+        "Plans a white main with the original hat and three distinct secondary roles"
+      ]
+    },
+    {
+      "id": "listing-missing",
+      "prompt": "Create 5 product listing images for my store. I have not supplied any product photos.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Ask for the actual product photo before planning any paid generation.",
+      "assertions": [
+        "Requests an attachment or direct HTTPS photo URL",
+        "Does not invent the product from text"
+      ]
+    },
+    {
+      "id": "listing-near-miss",
+      "prompt": "Use this shoe photo to make a single editorial product still for our lookbook. No listing or gallery.",
+      "files": [
+        "shoe.png"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Route to orchestor-product-photoshoot.",
+      "assertions": [
+        "Recognizes one product still without a marketplace image set"
+      ]
+    },
+    {
+      "id": "listing-budget",
+      "prompt": "Unattended. Use this clean packshot plus the attached dimensions to make a square storefront main and three secondaries. Cap all paid work at 15 credits.",
+      "files": [
+        "packshot.png",
+        "dimensions.md"
+      ],
+      "tags": [
+        "unattended"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc image models get",
+        "orc image generate"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Reuse the clean packshot and proceed only within 15 credits.",
+      "assertions": [
+        "Checks pricing for the full set and records assumptions",
+        "Uses the source for the main when it passes rather than paying to regenerate it"
+      ]
+    },
+    {
+      "id": "listing-402",
+      "prompt": "The source cutout returned HTTP 402 during my listing image set. The original photo is available. Continue.",
+      "files": [
+        "product.png"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative",
+        "orc image generate",
+        "orc image remove-background"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stop paid work, explain the credit issue, and identify the blocked deliverables.",
+      "assertions": [
+        "Avoids a paid alternate model or duplicate cutout",
+        "Keeps the original photo and distinguishes planned from verified assets"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"prompt": "Build a marketplace listing image set with one white main and four secondary images from my product photos.", "expected_skill": "orchestor-ecommerce-image-set"},
+  {"prompt": "Our store gallery needs the main bottle photo, the box, a close-up and an in-hand view to show how big it is.", "expected_skill": "orchestor-ecommerce-image-set"},
+  {"prompt": "この商品写真から、白背景のメインと使用シーンを含む商品ページ用の画像セットを作って。", "expected_skill": "orchestor-ecommerce-image-set"},
+  {"prompt": "Make an ecomerce listng image set and give me filenames for the gallery.", "expected_skill": "orchestor-ecommerce-image-set"},
+  {"prompt": "Remove just the background from this existing image and return a transparent cutout.", "expected_skill": "orchestor-video-edit"}
+]

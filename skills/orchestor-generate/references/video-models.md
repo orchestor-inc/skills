@@ -26,6 +26,7 @@ The snapshot is from December 1, 2026. Use cases are based on the listed operati
 | `seedance-2` | Generation with frames or reference media, including a 4K option | text, first frame, end frame, refs image (9)/video (3)/audio. generated audio. up to `4k`. 4–15 s | 5.15 |
 | `seedance-2-fast` | 480p or 720p generation with frames or references | text, first frame, end frame, refs image (9)/video (3)/audio. generated audio. `480p`, `720p`. 4–15 s | 3.8 |
 | `kling-3` | Text prompts at up to 4K | text. generated audio. `720p`, `1080p`, `4k`. 3–15 s | 4.5 |
+| `happywan` | Text, frames, or media references | First and last frame, image/video/audio references, optional generated audio. `480p`, `720p`, `1080p`. 2–45 s | Use estimate |
 | `wan-3.0` | Longer clips from text, frames, or references | text, first frame, end frame, refs image (10)/video (5)/audio. generated audio. `480p`, `720p`, `1080p`. 2–30 s | 2.4 |
 | `grok-imagine-video-1.5` | Short clips with image and audio guidance | text, first frame, refs image (7)/audio. generated audio. `480p`, `720p`, `1080p`. 1–15 s | 2.4 |
 | `minimax-h3` | Text, keyframe, or reference clips with a 2K option | text, first frame, end frame, refs image (9)/video (3)/audio. generated audio. `2k`, `768p`. 4–15 s | 2.75 |
@@ -70,6 +71,7 @@ The snapshot is from December 1, 2026. Use cases are based on the listed operati
 | `hailuo-2.3-fast` | Photo animation on the fast variant | first frame. Duration unlisted | Rate unlisted |
 | `happy-horse-1.0` | Text or photo clips in wide and vertical formats | text, first frame. `720p`, `1080p`. 3–15 s | Rate unlisted |
 | `happy-horse-1.1` | Wide or vertical clips with image references | text, first frame, refs image. `720p`, `1080p`. 3–15 s | Rate unlisted |
+| `happywan-prime` | Faster HappyWan variant | Text, first and last frame, image/audio references, optional generated audio. `480p`, `720p`, `1080p`. 2–45 s | Use estimate |
 | `wan-3.0-prime` | Longer clips with frames, reference media, and audio | text, first frame, end frame, refs image (10)/video (5)/audio. generated audio. `480p`, `720p`, `1080p`. 2–30 s | 4.5 |
 
 ### Editing, enhancement, and motion transfer
